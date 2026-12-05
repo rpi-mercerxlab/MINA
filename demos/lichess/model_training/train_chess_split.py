@@ -31,6 +31,7 @@ REVISION = "d83b3256d94a086f074a66db52f3a5b5d4c28847"
 CHECKPOINT = Path("chess_split_mlp_fp32.pt")
 EPOCHS = 20
 LEARNING_RATE = 1e-3
+COSINE_DECAY = True  # decay LR to 1% of LEARNING_RATE over the whole run
 BATCH_SIZE = 1024
 POSITIONS_PER_EPOCH = 1_000_000
 VALIDATION_SIZE = 5_000
@@ -113,6 +114,14 @@ def train(source):
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=LEARNING_RATE, weight_decay=1e-4
     )
+    steps_per_epoch = math.ceil(POSITIONS_PER_EPOCH / BATCH_SIZE)
+    scheduler = (
+        torch.optim.lr_scheduler.CosineAnnealingLR(
+            optimizer, T_max=EPOCHS * steps_per_epoch, eta_min=LEARNING_RATE * 0.01
+        )
+        if COSINE_DECAY
+        else None
+    )
     print(f"{' -> '.join(map(str, WIDTHS))} on {device}", flush=True)
 
     validation = fixed_validation(source)
@@ -155,6 +164,8 @@ def train(source):
                 raise RuntimeError("Non-finite training loss")
             loss.backward()
             optimizer.step()
+            if scheduler is not None:
+                scheduler.step()
             previous = count
             count += len(records)
             total_loss += loss.item() * len(records)
@@ -176,7 +187,8 @@ def train(source):
         )
         print(
             f"Epoch {epoch + 1}/{EPOCHS} | Rows {count:,} | Train MSE {total_loss / count:.6f} | "
-            f"Val MSE {val_mse:.6f} | INT8 MAE vs clipped targets {clipped_mae:.1f} cp",
+            f"Val MSE {val_mse:.6f} | INT8 MAE vs clipped targets {clipped_mae:.1f} cp | "
+            f"LR {optimizer.param_groups[0]['lr']:.2e}",
             flush=True,
         )
         if eligible:
