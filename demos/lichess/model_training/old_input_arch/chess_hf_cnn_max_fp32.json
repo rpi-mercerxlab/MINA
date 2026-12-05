@@ -1,0 +1,203 @@
+{
+  "format_version": 2,
+  "model_name": "cnn-max",
+  "architecture": {
+    "type": "cnn",
+    "input_channels": 6,
+    "convolution_channels": [
+      16,
+      16,
+      16,
+      16
+    ],
+    "kernel_size": [
+      3,
+      3
+    ],
+    "stride": [
+      1,
+      1
+    ],
+    "padding": [
+      1,
+      1
+    ],
+    "feature_map_shape_H_W_C": [
+      8,
+      8,
+      16
+    ],
+    "dense_flatten_layout": "NHWC: index=(row*8+file)*16+channel",
+    "dense_head": [
+      1024,
+      24,
+      1
+    ],
+    "bias": false
+  },
+  "bias": false,
+  "hidden_activation": {
+    "name": "clipped_relu",
+    "min": 0.0,
+    "max": 1.0
+  },
+  "input": {
+    "shape": [
+      8,
+      8,
+      6
+    ],
+    "layout": "channels_last; flat=(row*8+file)*6+plane",
+    "plane_order": [
+      "king",
+      "queen",
+      "rook",
+      "bishop",
+      "knight",
+      "pawn"
+    ],
+    "moving_side_sign": 1,
+    "ordinary_piece_magnitude": 1,
+    "king_with_any_castling_right_magnitude": 2,
+    "row_zero": "moving_side_back_rank",
+    "file_order": "a,b,c,d,e,f,g,h",
+    "black_to_move_transform": "flip ranks, preserve files",
+    "integer_codes": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "desired_quantized_input_scale": 1.0,
+    "desired_quantized_input_zero_point": 0
+  },
+  "output": {
+    "perspective": "side_to_move",
+    "positive_means": "advantage for side to move",
+    "dtype": "int8",
+    "minimum": -127,
+    "maximum": 127,
+    "cp_per_unit": 10.0,
+    "normalized_float_scale_cp": 1270.0,
+    "encoding": "clip(round(float_prediction * 127), -127, 127)",
+    "decoding": "centipawns = signed_int8_score * cp_per_unit",
+    "desired_quantized_output_scale": 0.007874015748031496,
+    "desired_quantized_output_zero_point": 0,
+    "rounding": "nearest, ties to even"
+  },
+  "storage": {
+    "int8_weights_unpadded_bytes": 32376,
+    "int8_weights_8x8_tiled_bytes": 32576,
+    "int32_bias_bytes": 0,
+    "weight_ram_bytes": 32768,
+    "spare_bytes_after_weights_and_biases": 192,
+    "packing_assumption": "K and N padded to 8; no extra skew padding",
+    "layers": [
+      {
+        "name": "convs.0",
+        "type": "conv2d",
+        "input_width_K": 54,
+        "output_width_N": 16,
+        "int8_weight_bytes": 864,
+        "padded_matrix_shape_K_N": [
+          56,
+          16
+        ],
+        "int8_weight_bytes_8x8_tiled": 896,
+        "int32_bias_bytes": 0
+      },
+      {
+        "name": "convs.1",
+        "type": "conv2d",
+        "input_width_K": 144,
+        "output_width_N": 16,
+        "int8_weight_bytes": 2304,
+        "padded_matrix_shape_K_N": [
+          144,
+          16
+        ],
+        "int8_weight_bytes_8x8_tiled": 2304,
+        "int32_bias_bytes": 0
+      },
+      {
+        "name": "convs.2",
+        "type": "conv2d",
+        "input_width_K": 144,
+        "output_width_N": 16,
+        "int8_weight_bytes": 2304,
+        "padded_matrix_shape_K_N": [
+          144,
+          16
+        ],
+        "int8_weight_bytes_8x8_tiled": 2304,
+        "int32_bias_bytes": 0
+      },
+      {
+        "name": "convs.3",
+        "type": "conv2d",
+        "input_width_K": 144,
+        "output_width_N": 16,
+        "int8_weight_bytes": 2304,
+        "padded_matrix_shape_K_N": [
+          144,
+          16
+        ],
+        "int8_weight_bytes_8x8_tiled": 2304,
+        "int32_bias_bytes": 0
+      },
+      {
+        "name": "fc1",
+        "type": "linear",
+        "input_width_K": 1024,
+        "output_width_N": 24,
+        "int8_weight_bytes": 24576,
+        "padded_matrix_shape_K_N": [
+          1024,
+          24
+        ],
+        "int8_weight_bytes_8x8_tiled": 24576,
+        "int32_bias_bytes": 0
+      },
+      {
+        "name": "fc2",
+        "type": "linear",
+        "input_width_K": 24,
+        "output_width_N": 1,
+        "int8_weight_bytes": 24,
+        "padded_matrix_shape_K_N": [
+          24,
+          8
+        ],
+        "int8_weight_bytes_8x8_tiled": 192,
+        "int32_bias_bytes": 0
+      }
+    ]
+  },
+  "checkpoint_weights": "FP32 state_dict; INT8 weight quantization is a subsequent step",
+  "training": {
+    "best_epoch": 15,
+    "validation_mse": 0.04105831222534179,
+    "validation_int8_mae_cp": 174.286,
+    "score_pov_in_source": "white",
+    "seed": 42,
+    "source_file": "hf://datasets/mateuszgrzyb/lichess-stockfish-normalized",
+    "counts": {
+      "train": 1000000,
+      "validation": 5000
+    },
+    "initial_weights": null,
+    "huggingface": {
+      "dataset": "mateuszgrzyb/lichess-stockfish-normalized",
+      "config": null,
+      "split": "train",
+      "revision": "main",
+      "streaming": true,
+      "positions_per_epoch": 1000000,
+      "shuffle_buffer": 10000,
+      "validation_fraction": 0.1,
+      "validation_size_actual": 5000,
+      "split_rule": "hash actual encoded input; exclude entire validation partition from training"
+    }
+  }
+}
