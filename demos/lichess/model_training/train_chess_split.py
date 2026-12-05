@@ -28,7 +28,7 @@ from chess_split_mlp import (
 
 DATASET = "mateuszgrzyb/lichess-stockfish-normalized"
 REVISION = "d83b3256d94a086f074a66db52f3a5b5d4c28847"
-CHECKPOINT = Path("chess_split_mlp_fp32.pt")
+CHECKPOINT = Path("chess_split_mlp_fp32_further_training.pt")
 EPOCHS = 20
 LEARNING_RATE = 1e-3
 COSINE_DECAY = True  # decay LR to 1% of LEARNING_RATE over the whole run
@@ -40,6 +40,8 @@ VALIDATION_SCAN_ROWS = (
 )
 SHUFFLE_BUFFER = 100_000  # larger buffer = better local mixing (costs RAM)
 SEED = 42
+INIT_FROM = Path("chess_split_mlp_fp32.pt")
+RESUME_SKIP_ROWS = 0  # extra source rows to skip so a resumed run sees new data
 
 MATERIAL_VALUES = torch.tensor([0, 900, 500, 330, 320, 100])  # K Q R B N P
 
@@ -111,6 +113,9 @@ def train(source):
     torch.manual_seed(SEED)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = ChessSplitMLP().to(device)
+    if INIT_FROM is not None:
+        model.load_state_dict(torch.load(INIT_FROM, map_location=device))
+        print(f"Loaded weights from {INIT_FROM}", flush=True)
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=LEARNING_RATE, weight_decay=1e-4
     )
@@ -142,7 +147,7 @@ def train(source):
     source.set_epoch(0)
     training = (
         record
-        for record in positions(source.skip(VALIDATION_SCAN_ROWS))
+        for record in positions(source.skip(VALIDATION_SCAN_ROWS + RESUME_SKIP_ROWS))
         if not is_validation(record[2])
     )
 
