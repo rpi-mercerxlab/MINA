@@ -5,18 +5,15 @@ import numpy as np
 import torch
 from torch import nn
 
+
 WIDTHS = (784, 32, 32, 32, 16, 8, 1)
 BOARD_VALUES = 8 * 8 * 12
 SCORE_LIMIT = 127
 CP_PER_UNIT = 10
 MAX_CP = SCORE_LIMIT * CP_PER_UNIT
 PIECE_TO_PLANE = {
-    chess.KING: 0,
-    chess.QUEEN: 1,
-    chess.ROOK: 2,
-    chess.BISHOP: 3,
-    chess.KNIGHT: 4,
-    chess.PAWN: 5,
+    chess.KING: 0, chess.QUEEN: 1, chess.ROOK: 2,
+    chess.BISHOP: 3, chess.KNIGHT: 4, chess.PAWN: 5,
 }
 
 
@@ -36,20 +33,13 @@ def encode_board(board):
         plane = PIECE_TO_PLANE[piece.piece_type]
         if piece.color != board.turn:
             plane += 6
-        has_castling = piece.piece_type == chess.KING and board.has_castling_rights(
-            piece.color
-        )
+        has_castling = piece.piece_type == chess.KING and board.has_castling_rights(piece.color)
         planes[row, chess.square_file(square), plane] = 2 if has_castling else 1
     return encoded
 
 
 def to_int8(prediction):
-    return (
-        (prediction * SCORE_LIMIT)
-        .round()
-        .clamp(-SCORE_LIMIT, SCORE_LIMIT)
-        .to(torch.int8)
-    )
+    return (prediction * SCORE_LIMIT).round().clamp(-SCORE_LIMIT, SCORE_LIMIT).to(torch.int8)
 
 
 class ChessSplitMLP(nn.Module):
@@ -68,3 +58,4 @@ class ChessSplitMLP(nn.Module):
     @torch.no_grad()
     def predict_int8(self, boards):
         return to_int8(self(boards))
+

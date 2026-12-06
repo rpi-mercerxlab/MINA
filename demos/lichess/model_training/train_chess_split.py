@@ -29,15 +29,13 @@ from chess_split_mlp import (
 DATASET = "mateuszgrzyb/lichess-stockfish-normalized"
 REVISION = "d83b3256d94a086f074a66db52f3a5b5d4c28847"
 CHECKPOINT = Path("chess_split_mlp_fp32_further_training.pt")
-EPOCHS = 20
-LEARNING_RATE = 1e-3
+EPOCHS = 100
+LEARNING_RATE = 5e-5
 COSINE_DECAY = True  # decay LR to 1% of LEARNING_RATE over the whole run
 BATCH_SIZE = 1024
 POSITIONS_PER_EPOCH = 1_000_000
 VALIDATION_SIZE = 5_000
-VALIDATION_SCAN_ROWS = (
-    1_000_000  # source rows scanned for validation, then skipped for training
-)
+VALIDATION_SCAN_ROWS = 1_000_000  # source rows scanned for validation, then skipped for training
 SHUFFLE_BUFFER = 100_000  # larger buffer = better local mixing (costs RAM)
 SEED = 42
 INIT_FROM = Path("chess_split_mlp_fp32.pt")
