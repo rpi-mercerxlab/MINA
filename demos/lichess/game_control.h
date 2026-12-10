@@ -7,7 +7,7 @@
 #include "alpha_beta.h"
 #include "drivers.h"
 
-#define MAX_THINK_TIME 25000u  // 25 seconds
+#define MAX_THINK_TIME 60000u  // 25 seconds
 #define SUBMISSION_MARGIN 250u // Time left for submitting the move.
 #define RESERVE_TIME 2000u     // Preserve the last two seconds on the clock.
 
@@ -18,7 +18,7 @@
 /* Depth in plies for predicting the opponent's move. Zero disables pondering.
  */
 #ifndef GAME_PONDER_PREDICTION_DEPTH
-#define GAME_PONDER_PREDICTION_DEPTH 2
+#define GAME_PONDER_PREDICTION_DEPTH 4
 #endif
 
 typedef struct {

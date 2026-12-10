@@ -3,7 +3,11 @@
 #include <limits.h>
 #include <string.h>
 
-enum { STABLE_DEPTHS = 5 };
+#ifdef MINA_CHESS_LOGS
+#include "uart.h"
+#endif
+
+enum { STABLE_DEPTHS = 4 };
 
 struct chessboard current_board;
 opponent_move last_move;
@@ -32,6 +36,15 @@ typedef enum {
   PONDER_STOPPED
 } ponder_phase;
 
+typedef enum {
+  SEARCH_CONTINUE,
+  STOP_DEADLINE,
+  STOP_STABLE_MOVE,
+  STOP_DEPTH_FORECAST,
+  STOP_SEARCH_DONE,
+  STOP_SEARCH_ERROR,
+} search_stop_reason;
+
 static turn_search turn;
 static uint32_t turn_budget_ms;
 static ponder_phase pondering;
@@ -39,6 +52,113 @@ static struct chessboard ponder_board;
 static chess_history played_positions;
 
 static uint32_t clock_ms(void) { return (uint32_t)TIMER_TO_MS(read_time()); }
+
+#ifdef MINA_CHESS_LOGS
+static int prediction_logged_depth;
+static uint32_t prediction_started_ms;
+
+/* Use this from the main loop. Each command/payload pair shares the buffered
+ * UART stream with any future protocol messages. */
+static void log_byte(char byte) {
+  uart_putc((char)0xAAu);
+  uart_putc(byte);
+}
+
+static void log_text(const char *text) {
+  while (*text)
+    log_byte(*text++);
+}
+
+static void log_uint(uint32_t value) {
+  char digits[10];
+  unsigned count = 0;
+  do {
+    digits[count++] = (char)('0' + value % 10u);
+    value /= 10u;
+  } while (value != 0);
+  while (count != 0)
+    log_byte(digits[--count]);
+}
+
+static void log_move(alpha_beta_move move) {
+  static const char promotions[] = "  nbrq";
+  log_byte((char)('a' + move.from_file));
+  log_byte((char)('1' + move.from_rank));
+  log_byte((char)('a' + move.to.file));
+  log_byte((char)('1' + move.to.rank));
+  if (move.to.promotion >= CHESS_KNIGHT && move.to.promotion <= CHESS_QUEEN)
+    log_byte(promotions[move.to.promotion]);
+}
+
+static void log_result(alpha_beta_result result) {
+  log_text(" depth=");
+  log_uint((uint32_t)result.depth);
+  log_text(" best=");
+  if (result.has_move)
+    log_move(result.move);
+  else
+    log_text("none");
+  log_text(" score_cp=");
+  if (result.depth == 0) {
+    log_text("n/a");
+  } else if (result.score < 0) {
+    log_byte('-');
+    log_uint(0u - (uint32_t)result.score);
+  } else {
+    log_uint((uint32_t)result.score);
+  }
+}
+
+static void log_iteration(const char *stage, uint32_t elapsed_ms,
+                          alpha_beta_result result) {
+  log_text(stage);
+  log_text(" iteration_ms=");
+  log_uint(elapsed_ms);
+  log_result(result);
+  log_byte('\n');
+}
+
+/* Match the controller's 25% margin. Saturate huge estimates for display. */
+static uint32_t log_next_depth_ms(void) {
+  const uint32_t older = turn.iteration_ms[2];
+  const uint32_t recent = turn.iteration_ms[0];
+  const uint32_t growth = recent > older ? recent : older;
+  const uint64_t cost = (uint64_t)turn.iteration_ms[1] * growth;
+  const uint64_t divisor = (uint64_t)older * 4u;
+  if (divisor == 0)
+    return 0;
+  const uint64_t whole = cost / divisor;
+  if (whole >= UINT32_MAX / 5u)
+    return UINT32_MAX;
+  return (uint32_t)(whole * 5u +
+                    ((cost % divisor) * 5u + divisor - 1u) / divisor);
+}
+
+static void log_turn_finished(search_stop_reason reason,
+                              alpha_beta_result result,
+                              uint3 *UART_TX_FIFO = (uint8_t)c;
+                              2_t forecast_ms) {
+  static const char *const reasons[] = {
+      [STOP_DEADLINE] = "out_of_time",
+      [STOP_STABLE_MOVE] = "stable_move",
+      [STOP_DEPTH_FORECAST] = "next_depth_forecast",
+      [STOP_SEARCH_DONE] = "search_complete",
+      [STOP_SEARCH_ERROR] = "search_error",
+  };
+  log_text(result.has_move ? "play reason=" : "stop reason=");
+  log_text(reasons[reason]);
+  log_text(" elapsed_ms=");
+  log_uint(time_moving);
+  log_text(" budget_ms=");
+  log_uint(turn_budget_ms);
+  if (reason == STOP_DEPTH_FORECAST) {
+    log_text(" predicted_next_ms=");
+    log_uint(forecast_ms);
+  }
+  log_result(result);
+  log_byte('\n');
+}
+#endif
 
 static void reset_search(void) {
   cancel_alpha_beta();
@@ -107,11 +227,19 @@ void update_game_state(opponent_move om, int time, uint8_t promotion) {
       current_board = next;
       last_move = om;
       ++num_moves;
-      if (!ponder_hit())
+      const bool hit = ponder_hit();
+      if (!hit)
         reset_search();
       pondering = PONDER_IDLE;
       start_turn_clock(time, received_ms);
       my_move = true;
+#ifdef MINA_CHESS_LOGS
+      log_text(hit ? "ponder hit actual=" : "ponder miss actual=");
+      log_move(accepted);
+      log_text(" reused_depth=");
+      log_uint((uint32_t)turn.best.depth);
+      log_byte('\n');
+#endif
       return;
     }
   } while (candidate.rank >= 0);
@@ -193,7 +321,13 @@ static bool find_fallback_move(alpha_beta_move *move) {
   return has_fallback;
 }
 
-static void finish_turn(void) {
+static void finish_turn(search_stop_reason reason) {
+#ifdef MINA_CHESS_LOGS
+  const uint32_t forecast_ms =
+      reason == STOP_DEPTH_FORECAST ? log_next_depth_ms() : 0u;
+#else
+  (void)reason;
+#endif
   alpha_beta_result result = turn.best;
   reset_search();
   if (result.depth == 0)
@@ -210,8 +344,12 @@ static void finish_turn(void) {
     move_to_play = result;
     move_ready = true;
   } else {
+    result.has_move = false;
     game_started = false;
   }
+#ifdef MINA_CHESS_LOGS
+  log_turn_finished(reason, result, forecast_ms);
+#endif
 }
 
 static void record_iteration(alpha_beta_result result, uint32_t now_ms) {
@@ -223,6 +361,9 @@ static void record_iteration(alpha_beta_result result, uint32_t now_ms) {
   turn.iteration_ms[1] = turn.iteration_ms[0];
   turn.iteration_ms[0] = now_ms - turn.iteration_started_ms;
   turn.iteration_pending = true;
+#ifdef MINA_CHESS_LOGS
+  log_iteration(my_move ? "own" : "ponder", turn.iteration_ms[0], result);
+#endif
 }
 
 static bool next_iteration_fits(uint32_t remaining_ms) {
@@ -239,14 +380,16 @@ static bool next_iteration_fits(uint32_t remaining_ms) {
          (uint64_t)remaining_ms * older * 4u / 5u;
 }
 
-static bool should_stop(void) {
+static search_stop_reason turn_stop_reason(void) {
   if (time_moving >= turn_budget_ms)
-    return true;
+    return STOP_DEADLINE;
   if (turn.stable_depths >= STABLE_DEPTHS &&
       time_moving >= turn_budget_ms * 4u / 5u)
-    return true;
-  return turn.iteration_pending &&
-         !next_iteration_fits(turn_budget_ms - time_moving);
+    return STOP_STABLE_MOVE;
+  if (turn.iteration_pending &&
+      !next_iteration_fits(turn_budget_ms - time_moving))
+    return STOP_DEPTH_FORECAST;
+  return SEARCH_CONTINUE;
 }
 
 static void start_reply_search(struct chessboard board,
@@ -268,8 +411,12 @@ static uint32_t advance_reply_search(uint32_t now_ms) {
 
   alpha_beta_result result;
   if ((!my_move || now_ms - last_update_gametime <= turn_budget_ms) &&
-      get_alpha_beta_result(&result) && result.depth > turn.best.depth)
+      get_alpha_beta_result(&result) && result.depth > turn.best.depth) {
     record_iteration(result, now_ms);
+#ifdef MINA_CHESS_LOGS
+    now_ms = clock_ms();
+#endif
+  }
 
   return now_ms;
 }
@@ -280,8 +427,9 @@ void act_on_my_time(void) {
 
   const uint32_t now_ms = clock_ms();
   time_moving = now_ms - last_update_gametime;
-  if (should_stop()) {
-    finish_turn();
+  search_stop_reason reason = turn_stop_reason();
+  if (reason != SEARCH_CONTINUE) {
+    finish_turn(reason);
     return;
   }
 
@@ -289,8 +437,14 @@ void act_on_my_time(void) {
     start_reply_search(current_board, &played_positions);
   if (turn.status == ALPHA_BETA_RUNNING)
     time_moving = advance_reply_search(now_ms) - last_update_gametime;
-  if (turn.status != ALPHA_BETA_RUNNING || should_stop())
-    finish_turn();
+  if (turn.status == ALPHA_BETA_DONE)
+    reason = STOP_SEARCH_DONE;
+  else if (turn.status != ALPHA_BETA_RUNNING)
+    reason = STOP_SEARCH_ERROR;
+  else
+    reason = turn_stop_reason();
+  if (reason != SEARCH_CONTINUE)
+    finish_turn(reason);
 }
 
 void ponder(void) {
@@ -299,6 +453,10 @@ void ponder(void) {
 
   switch (pondering) {
   case PONDER_IDLE:
+#ifdef MINA_CHESS_LOGS
+    prediction_logged_depth = 0;
+    prediction_started_ms = clock_ms();
+#endif
     pondering = start_alpha_beta_with_history(current_board,
                                               GAME_PONDER_PREDICTION_DEPTH,
                                               &played_positions)
@@ -307,15 +465,29 @@ void ponder(void) {
     return;
 
   case PONDER_PREDICTING: {
-    if (run_next_step() == ALPHA_BETA_RUNNING)
+    const alpha_beta_status status = run_next_step();
+    alpha_beta_result prediction;
+#ifdef MINA_CHESS_LOGS
+    if (get_alpha_beta_result(&prediction) &&
+        prediction.depth > prediction_logged_depth) {
+      prediction_logged_depth = prediction.depth;
+      log_iteration("predict", clock_ms() - prediction_started_ms, prediction);
+      prediction_started_ms = clock_ms();
+    }
+#endif
+    if (status == ALPHA_BETA_RUNNING)
       return;
 
     pondering = PONDER_STOPPED;
-    alpha_beta_result prediction;
     if (get_alpha_beta_result(&prediction) && prediction.has_move &&
         chessboard_try_generated_move(&current_board, prediction.move.from_rank,
                                       prediction.move.from_file,
                                       prediction.move.to, &ponder_board)) {
+#ifdef MINA_CHESS_LOGS
+      log_text("ponder assumed=");
+      log_move(prediction.move);
+      log_byte('\n');
+#endif
       chess_history predicted_positions = played_positions;
       chess_history_record(&predicted_positions, &current_board,
                            prediction.move, &ponder_board);

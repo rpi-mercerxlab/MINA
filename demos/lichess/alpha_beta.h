@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "MINA_score.h"
 #include "chess_board.h"
 
 #ifndef ALPHA_BETA_HASH_MAP_CAPACITY

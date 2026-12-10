@@ -170,7 +170,8 @@ static bool push_frame(struct chessboard cb, int depth, int alpha, int beta,
   const uint64_t key = chessboard_repetition_key(&cb);
   *node = initial_node(cb, depth, alpha, beta, key);
   node->irreversible = irreversible;
-  node->repeated_threefold = !irreversible && !stack_empty() && is_threefold(key);
+  node->repeated_threefold =
+      !irreversible && !stack_empty() && is_threefold(key);
   if (push_move(node))
     return true;
 
@@ -206,8 +207,8 @@ bool start_alpha_beta_with_history(struct chessboard cb, int max_depth,
     search.history.count = 0;
   search.max_depth = max_depth;
   search.iteration_depth = max_depth == 0 ? 0 : 1;
-  if (!push_frame(cb, search.iteration_depth, -SEARCH_INFINITY,
-                  SEARCH_INFINITY, false)) {
+  if (!push_frame(cb, search.iteration_depth, -SEARCH_INFINITY, SEARCH_INFINITY,
+                  false)) {
     search.status = ALPHA_BETA_ERROR;
     return false;
   }
@@ -250,7 +251,8 @@ void set_host_evaluator(int (*evaluate)(const struct chessboard *)) {
 
 static int get_score(const move_node *node) {
   const struct chessboard *cb = &node->cb;
-  const uint64_t hash = cb->ep == 0 ? node->repetition_key : chessboard_hash(cb);
+  const uint64_t hash =
+      cb->ep == 0 ? node->repetition_key : chessboard_hash(cb);
   uint32_t cached_score;
   if (hash_map_get(&hm, hash, &cached_score)) {
     int32_t score;
@@ -267,7 +269,16 @@ static int get_score(const move_node *node) {
     return score;
   }
 #endif
-  /* TODO: Get the score from the NPU, relative to the side to move. */
+
+#ifdef MINA_SCORE
+
+  int32_t score = MINA_get_score(cb);
+  memcpy(&cached_score, &score, sizeof cached_score);
+  hash_map_put(&hm, hash, cached_score);
+  return score;
+
+#endif
+
   return 0;
 }
 
