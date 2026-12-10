@@ -362,3 +362,69 @@ bool chessboard_try_generated_move(const struct chessboard *cb, int from_rank,
     *next = child;
   return true;
 }
+
+bool chessboard_move_is_irreversible(const struct chessboard *before,
+                                     int from_rank, int from_file,
+                                     struct chess_move move,
+                                     const struct chessboard *after) {
+  const uint8_t castling = CHESS_CASTLE_WHITE_KINGSIDE |
+                           CHESS_CASTLE_WHITE_QUEENSIDE |
+                           CHESS_CASTLE_BLACK_KINGSIDE |
+                           CHESS_CASTLE_BLACK_QUEENSIDE;
+  return (piece_at(before, from_rank, from_file) & CHESS_TYPE_MASK) ==
+             CHESS_PAWN ||
+         piece_at(before, move.rank, move.file) != CHESS_EMPTY ||
+         ((before->flags ^ after->flags) & castling) != 0;
+}
+
+uint64_t chessboard_repetition_key(const struct chessboard *cb) {
+  if (cb->ep == 0)
+    return chessboard_hash(cb);
+
+  const bool black = (cb->flags & CHESS_BLACK_TO_MOVE) != 0;
+  const int rank = black ? 3 : 4;
+  const int to_rank = black ? 2 : 5;
+  const int to_file = (int)cb->ep - (int)CHESS_EN_PASSANT_BASE;
+  const uint8_t pawn = CHESS_PAWN | (black ? CHESS_BLACK : CHESS_WHITE);
+  for (int offset = -1; offset <= 1; offset += 2) {
+    const int file = to_file + offset;
+    if (!on_board(rank, file) || piece_at(cb, rank, file) != pawn)
+      continue;
+    struct chess_move candidate = destination(rank, file, CHESS_EMPTY);
+    do {
+      candidate = get_new_move(cb, rank, file, candidate.rank, candidate.file,
+                               candidate.promotion);
+      if (candidate.rank == to_rank && candidate.file == to_file &&
+          chessboard_try_generated_move(cb, rank, file, candidate, NULL))
+        return chessboard_hash(cb);
+    } while (candidate.rank >= 0);
+  }
+
+  struct chessboard canonical = *cb;
+  canonical.ep = 0;
+  return chessboard_hash(&canonical);
+}
+
+uint64_t chessboard_hash(const struct chessboard *cb) {
+  const uint64_t prime = UINT64_C(0x100000001b3);
+  uint64_t key = UINT64_C(0xcbf29ce484222325);
+
+  /* FNV-1a over the 32 packed piece bytes and two position-state bytes. */
+  for (size_t i = 0; i < sizeof cb->squares; ++i)
+    key = (key ^ cb->squares[i]) * prime;
+
+  const unsigned position_flags =
+      CHESS_CASTLE_WHITE_KINGSIDE | CHESS_CASTLE_WHITE_QUEENSIDE |
+      CHESS_CASTLE_BLACK_KINGSIDE | CHESS_CASTLE_BLACK_QUEENSIDE |
+      CHESS_BLACK_TO_MOVE;
+  const unsigned ep = cb->ep >= CHESS_EN_PASSANT_BASE ? cb->ep : 0u;
+  key = (key ^ (cb->flags & position_flags)) * prime;
+  key = (key ^ ep) * prime;
+
+  /* MurmurHash3's finalizer mixes bits before power-of-two table indexing. */
+  key ^= key >> 33;
+  key *= UINT64_C(0xff51afd7ed558ccd);
+  key ^= key >> 33;
+  key *= UINT64_C(0xc4ceb9fe1a85ec53);
+  return key ^ (key >> 33);
+}

@@ -1,4 +1,4 @@
-"""Compare CPU model inference with an INT8 reference and drive the C search."""
+"""Compare model inference with an INT8 reference and drive the C search."""
 
 import argparse
 import ctypes as ct
@@ -12,6 +12,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 import numpy as np
+
 
 INPUT_SIZE = 784
 PLANES = 12
@@ -108,9 +109,15 @@ def encode_packed_board(board):
 class Int8Evaluator:
     """Symmetric per-layer weights and fixed-point scaling for software tests."""
 
-    def __init__(self, weights, score_limit, cp_per_unit):
+    def __init__(self, weights, score_limit, cp_per_unit, tensor_device=None):
         self.score_limit = score_limit
         self.cp_per_unit = cp_per_unit
+        self.tensor_device = tensor_device
+        if tensor_device is not None:
+            import torch
+
+            self.torch = torch
+
         self.layers = []
         input_scale = 1.0  # The trainer uses the input bytes directly.
         output_scale = 1.0 / score_limit
@@ -134,24 +141,53 @@ class Int8Evaluator:
                     "Weights are too large for the simulation's fixed-point scaling."
                 )
             lower = -score_limit if index == len(weights) - 1 else 0
+            if tensor_device is not None:
+                matrix = self.torch.from_numpy(matrix).to(tensor_device)
             self.layers.append((matrix, multiplier, lower))
             input_scale = output_scale
 
-    def __call__(self, encoded):
-        activations = encoded.astype(np.int32)
+    def requantize(self, scaled, lower):
+        quotient = scaled >> REQUANT_SHIFT
+        remainder = scaled & (REQUANT_DIVISOR - 1)
         midpoint = REQUANT_DIVISOR // 2
+        # Round ties to even, including for negative output scores.
+        round_up = (remainder > midpoint) | (
+            (remainder == midpoint) & ((quotient & 1) != 0)
+        )
+        return (quotient + round_up).clip(lower, self.score_limit)
+
+    def __call__(self, encoded):
+        if self.tensor_device is not None:
+            return self.score_tensor(encoded)
+
+        activations = encoded.astype(np.int32)
         for matrix, multiplier, lower in self.layers:
             accumulator = matrix @ activations
             scaled = accumulator.astype(np.int64) * multiplier
-            quotient, remainder = np.divmod(scaled, REQUANT_DIVISOR)
-            # Round ties to even, including for negative output scores.
-            round_up = (remainder > midpoint) | (
-                (remainder == midpoint) & ((quotient & 1) != 0)
-            )
-            activations = (
-                (quotient + round_up).clip(lower, self.score_limit).astype(np.int32)
-            )
+            activations = self.requantize(scaled, lower).astype(np.int32)
         return int(activations.item()) * self.cp_per_unit
+
+    def score_tensor(self, encoded):
+        torch = self.torch
+        activations = torch.as_tensor(
+            encoded, dtype=torch.int32, device=self.tensor_device
+        )
+        for matrix, multiplier, lower in self.layers:
+            # A multiply and row reduction keep accumulation in INT32 on CUDA.
+            accumulator = (matrix * activations).sum(dim=1, dtype=torch.int32)
+            scaled = accumulator.to(torch.int64) * multiplier
+            activations = self.requantize(scaled, lower).to(torch.int32)
+        return int(activations.item()) * self.cp_per_unit
+
+
+def select_device(torch, requested):
+    if requested == "cpu":
+        return torch.device("cpu")
+    if torch.cuda.is_available():
+        return torch.device("cuda")
+    if requested == "cuda":
+        raise ValueError("CUDA is unavailable to this PyTorch installation.")
+    return torch.device("cpu")
 
 
 def load_model_definition(checkpoint):
@@ -302,6 +338,12 @@ def main():
     parser.add_argument(
         "--fp32", action="store_true", help="use FP32 layers during search"
     )
+    parser.add_argument(
+        "--device",
+        choices=("auto", "cpu", "cuda"),
+        default="auto",
+        help="device for both evaluators (default: CUDA when available, otherwise CPU)",
+    )
     args = parser.parse_args()
     if not 0 <= args.depth <= 2**31 - 1 or args.plies < 1:
         parser.error(
@@ -314,8 +356,9 @@ def main():
     import torch
 
     try:
+        device = select_device(torch, args.device)
         model_definition = load_model_definition(args.checkpoint)
-    except (FileNotFoundError, ImportError) as exc:
+    except (FileNotFoundError, ImportError, ValueError) as exc:
         parser.error(str(exc))
 
     try:
@@ -330,18 +373,22 @@ def main():
     model.load_state_dict(
         torch.load(args.checkpoint, map_location="cpu", weights_only=True)
     )
-    model.eval()
     weights = [
         layer.weight.detach().numpy()
         for layer in model.layers
         if isinstance(layer, torch.nn.Linear)
     ]
     int8_score = Int8Evaluator(
-        weights, model_definition.SCORE_LIMIT, model_definition.CP_PER_UNIT
+        weights,
+        model_definition.SCORE_LIMIT,
+        model_definition.CP_PER_UNIT,
+        tensor_device=device if device.type == "cuda" else None,
     )
+    model.to(device).eval()
+    print(f"Evaluator device: {device}")
 
     def fp32_score(encoded):
-        output = model.predict_int8(torch.from_numpy(encoded))
+        output = model.predict_int8(torch.from_numpy(encoded).to(device))
         return int(output.item()) * model_definition.CP_PER_UNIT
 
     def report_scores(packed):

@@ -49,6 +49,13 @@ static inline void chessboard_set_piece(struct chessboard *board, unsigned rank,
   *packed = (uint8_t)((*packed & ~mask) | shifted_piece);
 }
 
+/* 64-bit position key for the pieces, turn, castling rights, and ep file. */
+uint64_t chessboard_hash(const struct chessboard *cb);
+
+/* Positions are equivalent for repetition if their legal en passant rights
+ * match. A double pawn push with no legal capture leaves no such right. */
+uint64_t chessboard_repetition_key(const struct chessboard *cb);
+
 struct chess_move {
   int8_t rank;
   int8_t file;
@@ -67,5 +74,12 @@ bool chessboard_in_check(const struct chessboard *cb, unsigned color);
 bool chessboard_try_generated_move(const struct chessboard *cb, int from_rank,
                                    int from_file, struct chess_move move,
                                    struct chessboard *next);
+
+/* Both boards must be related by a legal move. Pawn moves, captures, and
+ * changes to castling rights prevent any earlier position from recurring. */
+bool chessboard_move_is_irreversible(const struct chessboard *before,
+                                     int from_rank, int from_file,
+                                     struct chess_move move,
+                                     const struct chessboard *after);
 
 #endif

@@ -2,14 +2,71 @@
 #define ALPHA_BETA_H
 
 #include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
 
 #include "chess_board.h"
+
+#ifndef ALPHA_BETA_HASH_MAP_CAPACITY
+#define ALPHA_BETA_HASH_MAP_CAPACITY 1024u
+#endif
+
+#if ALPHA_BETA_HASH_MAP_CAPACITY == 0u ||                                      \
+    (ALPHA_BETA_HASH_MAP_CAPACITY & (ALPHA_BETA_HASH_MAP_CAPACITY - 1u)) != 0u
+#error "ALPHA_BETA_HASH_MAP_CAPACITY must be a positive power of two"
+#endif
+
+typedef struct {
+  uint64_t hash;
+  uint32_t score;
+} hash_map_entry;
+
+#if ALPHA_BETA_HASH_MAP_CAPACITY <= UINT16_MAX
+typedef uint16_t hash_map_slot;
+#else
+typedef size_t hash_map_slot;
+#endif
+
+typedef struct {
+  hash_map_entry entries[ALPHA_BETA_HASH_MAP_CAPACITY];
+  /* Bucket heads and links hold one-based entry slots, with zero as the end. */
+  hash_map_slot bucket_heads[ALPHA_BETA_HASH_MAP_CAPACITY];
+  hash_map_slot next[ALPHA_BETA_HASH_MAP_CAPACITY];
+  hash_map_slot next_slot; /* Zero-based index of the next insertion. */
+  bool full;
+} hash_map;
+
+/* Zero-initialize the map or clear it before first use. */
+void hash_map_clear(hash_map *map);
+
+/* Returns true on a hit. Pass NULL for score to check membership. */
+bool hash_map_get(const hash_map *map, uint64_t hash, uint32_t *score);
+
+/* Update a score in place, or evict the oldest entry if inserting when full. */
+void hash_map_put(hash_map *map, uint64_t hash, uint32_t score);
+
+extern hash_map hm;
 
 typedef struct {
   int from_rank;
   int from_file;
   struct chess_move to;
 } alpha_beta_move;
+
+/* A standard game can go at most 150 plies between pawn moves or captures
+ * before the automatic 75-move draw. These are positions before the root. */
+#define CHESS_HISTORY_CAPACITY 150u
+typedef struct {
+  uint64_t keys[CHESS_HISTORY_CAPACITY];
+  unsigned count;
+  unsigned next;
+} chess_history;
+
+/* Zero-initialize at game start. Record each legal move once. */
+void chess_history_record(chess_history *history,
+                          const struct chessboard *before, alpha_beta_move move,
+                          const struct chessboard *after);
+unsigned chess_history_occurrences(const chess_history *history, uint64_t key);
 
 typedef struct {
   alpha_beta_move move;
@@ -35,6 +92,9 @@ typedef struct move_node {
   int best_score;
   alpha_beta_move best_move;
   bool has_move;
+  uint64_t repetition_key;
+  bool irreversible;
+  bool repeated_threefold;
 } move_node;
 
 typedef struct move_node_stack_wrapper {
@@ -59,9 +119,18 @@ move_node *pop_move(void);
 
 bool stack_empty(void);
 
+#ifdef CHESS_HOST_EVAL
+/* Set the side-to-move evaluator and clear its cached scores. */
+void set_host_evaluator(int (*evaluate)(const struct chessboard *));
+#endif
+
 /* Start a new search on a copy of cb, replacing any active search.
  * Searches depths 1 through max_depth, or just evaluates at depth zero. */
 bool start_alpha_beta(struct chessboard cb, int max_depth);
+
+/* Like start_alpha_beta, with a snapshot of positions before cb. */
+bool start_alpha_beta_with_history(struct chessboard cb, int max_depth,
+                                   const chess_history *history);
 
 /* Consider at most one pseudo-legal move or finish one frame. */
 alpha_beta_status run_next_step(void);
