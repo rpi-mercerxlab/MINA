@@ -52,7 +52,7 @@
 
 (* X_CORE_INFO = "axi_uart_bootloader_wrapper,Vivado 2025.2" *)
 (* CHECK_LICENSE_TYPE = "design_1_axi_uart_bootloader_1_0,axi_uart_bootloader_wrapper,{}" *)
-(* CORE_GENERATION_INFO = "design_1_axi_uart_bootloader_1_0,axi_uart_bootloader_wrapper,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=axi_uart_bootloader_wrapper,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,CLK_FREQ=100000000,BAUD_RATE=115200,AXI_ADDR_WIDTH=32,FIFO_DEPTH=16,BRAM_ADDR_WIDTH=14,NPU_HOST_ADDR_WIDTH=16}" *)
+(* CORE_GENERATION_INFO = "design_1_axi_uart_bootloader_1_0,axi_uart_bootloader_wrapper,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=axi_uart_bootloader_wrapper,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,CLK_FREQ=100000000,BAUD_RATE=115200,AXI_ADDR_WIDTH=32,FIFO_DEPTH=16,BRAM_ADDR_WIDTH=13,NPU_HOST_ADDR_WIDTH=16}" *)
 (* IP_DEFINITION_SOURCE = "module_ref" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
 module design_1_axi_uart_bootloader_1_0 (
@@ -150,7 +150,7 @@ output wire s_axi_rvalid;
 input wire s_axi_rready;
 output wire bram_en;
 output wire [3 : 0] bram_we;
-output wire [13 : 0] bram_addr;
+output wire [12 : 0] bram_addr;
 output wire [31 : 0] bram_din;
 output wire npu_boot_active;
 input wire npu_ready;
@@ -169,7 +169,7 @@ output wire [31 : 0] npu_scratchpad_din;
     .BAUD_RATE(115200),
     .AXI_ADDR_WIDTH(32),
     .FIFO_DEPTH(16),
-    .BRAM_ADDR_WIDTH(14),
+    .BRAM_ADDR_WIDTH(13),
     .NPU_HOST_ADDR_WIDTH(16)
   ) inst (
     .s_axi_aclk(s_axi_aclk),

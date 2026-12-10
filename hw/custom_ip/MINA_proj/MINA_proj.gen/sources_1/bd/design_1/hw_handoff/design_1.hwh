@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Thu Nov 19 12:38:03 2026" VIVADOVERSION="2025.2">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Thu Dec 10 16:50:01 2026" VIVADOVERSION="2025.2">
 
   <SYSTEMINFO ARCH="spartan7" BOARD="digilentinc.com:arty-s7-50:part0:1.1" DEVICE="7s50" NAME="design_1" PACKAGE="csga324" SPEEDGRADE="-1"/>
 
@@ -110,8 +110,8 @@
         <CONNECTION INSTANCE="peripherals_smartconnect_1" PORT="aresetn"/>
         <CONNECTION INSTANCE="peripherals_axi_quad_spi_0" PORT="s_axi_aresetn"/>
         <CONNECTION INSTANCE="peripherals_plic_axil_wrapper_0" PORT="S_AXI_ARESETN"/>
-        <CONNECTION INSTANCE="peripherals_axi_uart_bootloader_1" PORT="s_axi_aresetn"/>
         <CONNECTION INSTANCE="peripherals_axil_timer_64_0" PORT="S_AXI_ARESETN"/>
+        <CONNECTION INSTANCE="peripherals_axi_uart_bootloader_1" PORT="s_axi_aresetn"/>
         <CONNECTION INSTANCE="instr_ram_axi_bram_ctrl_0" PORT="s_axi_aresetn"/>
         <CONNECTION INSTANCE="instr_ram_axi_bram_ctrl_1" PORT="s_axi_aresetn"/>
         <CONNECTION INSTANCE="smartconnect_0" PORT="aresetn"/>
@@ -1889,7 +1889,7 @@
         </BUSINTERFACE>
       </BUSINTERFACES>
       <MEMORYMAP>
-        <MEMRANGE ADDRESSBLOCK="Mem0" BASENAME="C_S_AXI_BASEADDR" BASEVALUE="0x00000000" HIGHNAME="C_S_AXI_HIGHADDR" HIGHVALUE="0x00003FFF" INSTANCE="instr_ram_axi_bram_ctrl_1" IS_DATA="TRUE" IS_INSTRUCTION="TRUE" MASTERBUSINTERFACE="M_AXI" MEMTYPE="MEMORY" SLAVEBUSINTERFACE="S_AXI"/>
+        <MEMRANGE ADDRESSBLOCK="Mem0" BASENAME="C_S_AXI_BASEADDR" BASEVALUE="0x00000000" HIGHNAME="C_S_AXI_HIGHADDR" HIGHVALUE="0x00007FFF" INSTANCE="instr_ram_axi_bram_ctrl_1" IS_DATA="TRUE" IS_INSTRUCTION="TRUE" MASTERBUSINTERFACE="M_AXI" MEMTYPE="MEMORY" SLAVEBUSINTERFACE="S_AXI"/>
         <MEMRANGE ADDRESSBLOCK="reg0" BASENAME="C_BASEADDR" BASEVALUE="0x10000000" HIGHNAME="C_HIGHADDR" HIGHVALUE="0x1000FFFF" INSTANCE="axi_ram_0" IS_DATA="TRUE" IS_INSTRUCTION="TRUE" MASTERBUSINTERFACE="M_AXI" MEMTYPE="REGISTER" SLAVEBUSINTERFACE="s_axi"/>
         <MEMRANGE ADDRESSBLOCK="reg0" BASENAME="C_BASEADDR" BASEVALUE="0x20000000" HIGHNAME="C_HIGHADDR" HIGHVALUE="0x20000FFF" INSTANCE="peripherals_plic_axil_wrapper_0" IS_DATA="TRUE" IS_INSTRUCTION="TRUE" MASTERBUSINTERFACE="M_AXI" MEMTYPE="REGISTER" SLAVEBUSINTERFACE="S_AXI"/>
         <MEMRANGE ADDRESSBLOCK="reg0" BASENAME="C_BASEADDR" BASEVALUE="0x20001000" HIGHNAME="C_HIGHADDR" HIGHVALUE="0x20001FFF" INSTANCE="peripherals_axil_timer_64_0" IS_DATA="TRUE" IS_INSTRUCTION="TRUE" MASTERBUSINTERFACE="M_AXI" MEMTYPE="REGISTER" SLAVEBUSINTERFACE="S_AXI"/>
@@ -2766,8 +2766,8 @@
             <CONNECTION INSTANCE="peripherals_axi_quad_spi_0" PORT="s_axi_aclk"/>
             <CONNECTION INSTANCE="peripherals_axi_quad_spi_0" PORT="ext_spi_clk"/>
             <CONNECTION INSTANCE="peripherals_plic_axil_wrapper_0" PORT="S_AXI_ACLK"/>
-            <CONNECTION INSTANCE="peripherals_axi_uart_bootloader_1" PORT="s_axi_aclk"/>
             <CONNECTION INSTANCE="peripherals_axil_timer_64_0" PORT="S_AXI_ACLK"/>
+            <CONNECTION INSTANCE="peripherals_axi_uart_bootloader_1" PORT="s_axi_aclk"/>
             <CONNECTION INSTANCE="cpu_reset_controller_negation_0" PORT="clk"/>
             <CONNECTION INSTANCE="cpu_reset_controller_negation_1" PORT="clk"/>
             <CONNECTION INSTANCE="cpu_reset_controller_basic_or_0" PORT="clk"/>
@@ -3717,18 +3717,18 @@
         </ADDRESSBLOCK>
       </ADDRESSBLOCKS>
       <PARAMETERS>
-        <PARAMETER NAME="C_BRAM_ADDR_WIDTH" VALUE="12"/>
+        <PARAMETER NAME="C_BRAM_ADDR_WIDTH" VALUE="13"/>
         <PARAMETER NAME="C_BRAM_INST_MODE" VALUE="EXTERNAL"/>
         <PARAMETER NAME="C_ECC" VALUE="0"/>
         <PARAMETER NAME="C_ECC_ONOFF_RESET_VALUE" VALUE="0"/>
         <PARAMETER NAME="C_ECC_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_FAMILY" VALUE="spartan7"/>
         <PARAMETER NAME="C_FAULT_INJECT" VALUE="0"/>
-        <PARAMETER NAME="C_MEMORY_DEPTH" VALUE="4096"/>
+        <PARAMETER NAME="C_MEMORY_DEPTH" VALUE="8192"/>
         <PARAMETER NAME="C_RD_CMD_OPTIMIZATION" VALUE="0"/>
         <PARAMETER NAME="C_READ_LATENCY" VALUE="1"/>
         <PARAMETER NAME="C_SINGLE_PORT_BRAM" VALUE="1"/>
-        <PARAMETER NAME="C_S_AXI_ADDR_WIDTH" VALUE="14"/>
+        <PARAMETER NAME="C_S_AXI_ADDR_WIDTH" VALUE="15"/>
         <PARAMETER NAME="C_S_AXI_CTRL_ADDR_WIDTH" VALUE="32"/>
         <PARAMETER NAME="C_S_AXI_CTRL_DATA_WIDTH" VALUE="32"/>
         <PARAMETER NAME="C_S_AXI_DATA_WIDTH" VALUE="32"/>
@@ -3742,7 +3742,7 @@
         <PARAMETER NAME="ECC_TYPE" VALUE="0"/>
         <PARAMETER NAME="FAULT_INJECT" VALUE="0"/>
         <PARAMETER NAME="ID_WIDTH" VALUE="0"/>
-        <PARAMETER NAME="MEM_DEPTH" VALUE="4096"/>
+        <PARAMETER NAME="MEM_DEPTH" VALUE="8192"/>
         <PARAMETER NAME="PROTOCOL" VALUE="AXI4"/>
         <PARAMETER NAME="RD_CMD_OPTIMIZATION" VALUE="0"/>
         <PARAMETER NAME="READ_LATENCY" VALUE="1"/>
@@ -3752,10 +3752,10 @@
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
         <PARAMETER NAME="EDK_SPECIAL" VALUE="BRAM_CTRL"/>
         <PARAMETER NAME="C_S_AXI_BASEADDR" VALUE="0x00000000"/>
-        <PARAMETER NAME="C_S_AXI_HIGHADDR" VALUE="0x00003FFF"/>
+        <PARAMETER NAME="C_S_AXI_HIGHADDR" VALUE="0x00007FFF"/>
       </PARAMETERS>
       <PORTS>
-        <PORT DIR="O" LEFT="13" NAME="bram_addr_a" RIGHT="0" SIGIS="undef" SIGNAME="instr_ram_axi_bram_ctrl_1_bram_addr_a">
+        <PORT DIR="O" LEFT="14" NAME="bram_addr_a" RIGHT="0" SIGIS="undef" SIGNAME="instr_ram_axi_bram_ctrl_1_bram_addr_a">
           <CONNECTIONS>
             <CONNECTION INSTANCE="instr_ram_xlslice_1" PORT="Din"/>
           </CONNECTIONS>
@@ -3787,7 +3787,7 @@
             <CONNECTION INSTANCE="clk_wiz_0" PORT="clk_out1"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="13" NAME="s_axi_araddr" RIGHT="0" SIGIS="undef" SIGNAME="instr_ram_axi_bram_ctrl_1_s_axi_araddr">
+        <PORT DIR="I" LEFT="14" NAME="s_axi_araddr" RIGHT="0" SIGIS="undef" SIGNAME="instr_ram_axi_bram_ctrl_1_s_axi_araddr">
           <CONNECTIONS>
             <CONNECTION INSTANCE="smartconnect_0" PORT="M00_AXI_araddr"/>
           </CONNECTIONS>
@@ -3837,7 +3837,7 @@
             <CONNECTION INSTANCE="smartconnect_0" PORT="M00_AXI_arvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="13" NAME="s_axi_awaddr" RIGHT="0" SIGIS="undef" SIGNAME="instr_ram_axi_bram_ctrl_1_s_axi_awaddr">
+        <PORT DIR="I" LEFT="14" NAME="s_axi_awaddr" RIGHT="0" SIGIS="undef" SIGNAME="instr_ram_axi_bram_ctrl_1_s_axi_awaddr">
           <CONNECTIONS>
             <CONNECTION INSTANCE="smartconnect_0" PORT="M00_AXI_awaddr"/>
           </CONNECTIONS>
@@ -3950,7 +3950,7 @@
       </PORTS>
       <BUSINTERFACES>
         <BUSINTERFACE BUSNAME="smartconnect_0_M00_AXI" DATAWIDTH="32" NAME="S_AXI" TYPE="SLAVE" VLNV="xilinx.com:interface:aximm:1.0">
-          <PARAMETER NAME="ADDR_WIDTH" VALUE="14"/>
+          <PARAMETER NAME="ADDR_WIDTH" VALUE="15"/>
           <PARAMETER NAME="ARUSER_WIDTH" VALUE="0"/>
           <PARAMETER NAME="AWUSER_WIDTH" VALUE="0"/>
           <PARAMETER NAME="BUSER_WIDTH" VALUE="0"/>
@@ -4018,7 +4018,7 @@
         <BUSINTERFACE BUSNAME="__NOC__" NAME="BRAM_PORTA" TYPE="INITIATOR" VLNV="xilinx.com:interface:bram:1.0">
           <PARAMETER NAME="MASTER_TYPE" VALUE="BRAM_CTRL"/>
           <PARAMETER NAME="MEM_ECC" VALUE="NONE"/>
-          <PARAMETER NAME="MEM_SIZE" VALUE="16384"/>
+          <PARAMETER NAME="MEM_SIZE" VALUE="32768"/>
           <PARAMETER NAME="MEM_WIDTH" VALUE="32"/>
           <PARAMETER NAME="READ_LATENCY" VALUE="1"/>
           <PARAMETER NAME="READ_WRITE_MODE" VALUE="READ_WRITE"/>
@@ -4037,13 +4037,13 @@
     <MODULE COREREVISION="1" FULLNAME="/instr_ram/muxed_dual_port_ram_0" HWVERSION="1.0" INSTANCE="instr_ram_muxed_dual_port_ram_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="muxed_dual_port_ram" VLNV="xilinx.com:module_ref:muxed_dual_port_ram:1.0">
       <DOCUMENTS/>
       <PARAMETERS>
-        <PARAMETER NAME="ADDR_WIDTH" VALUE="12"/>
+        <PARAMETER NAME="ADDR_WIDTH" VALUE="13"/>
         <PARAMETER NAME="DATA_WIDTH" VALUE="32"/>
         <PARAMETER NAME="Component_Name" VALUE="design_1_muxed_dual_port_ram_0_0"/>
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
       </PARAMETERS>
       <PORTS>
-        <PORT DIR="I" LEFT="11" NAME="axi_a_addr" RIGHT="0" SIGIS="undef" SIGNAME="instr_ram_xlslice_0_Dout">
+        <PORT DIR="I" LEFT="12" NAME="axi_a_addr" RIGHT="0" SIGIS="undef" SIGNAME="instr_ram_xlslice_0_Dout">
           <CONNECTIONS>
             <CONNECTION INSTANCE="instr_ram_xlslice_0" PORT="Dout"/>
           </CONNECTIONS>
@@ -4068,7 +4068,7 @@
             <CONNECTION INSTANCE="instr_ram_axi_bram_ctrl_0" PORT="bram_we_a"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="11" NAME="axi_b_addr" RIGHT="0" SIGIS="undef" SIGNAME="instr_ram_xlslice_1_Dout">
+        <PORT DIR="I" LEFT="12" NAME="axi_b_addr" RIGHT="0" SIGIS="undef" SIGNAME="instr_ram_xlslice_1_Dout">
           <CONNECTIONS>
             <CONNECTION INSTANCE="instr_ram_xlslice_1" PORT="Dout"/>
           </CONNECTIONS>
@@ -4103,7 +4103,7 @@
             <CONNECTION INSTANCE="negation_2" PORT="b"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="11" NAME="raw_b_addr" RIGHT="0" SIGIS="undef" SIGNAME="peripherals_axi_uart_bootloader_1_bram_addr">
+        <PORT DIR="I" LEFT="12" NAME="raw_b_addr" RIGHT="0" SIGIS="undef" SIGNAME="peripherals_axi_uart_bootloader_1_bram_addr">
           <CONNECTIONS>
             <CONNECTION INSTANCE="peripherals_axi_uart_bootloader_1" PORT="bram_addr"/>
           </CONNECTIONS>
@@ -6835,7 +6835,7 @@
       <PARAMETERS>
         <PARAMETER NAME="AXI_ADDR_WIDTH" VALUE="32"/>
         <PARAMETER NAME="BAUD_RATE" VALUE="115200"/>
-        <PARAMETER NAME="BRAM_ADDR_WIDTH" VALUE="14"/>
+        <PARAMETER NAME="BRAM_ADDR_WIDTH" VALUE="13"/>
         <PARAMETER NAME="CLK_FREQ" VALUE="100000000"/>
         <PARAMETER NAME="FIFO_DEPTH" VALUE="16"/>
         <PARAMETER NAME="NPU_HOST_ADDR_WIDTH" VALUE="16"/>
@@ -6850,7 +6850,7 @@
             <CONNECTION INSTANCE="negation_2" PORT="b"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="13" NAME="bram_addr" RIGHT="0" SIGIS="undef" SIGNAME="peripherals_axi_uart_bootloader_1_bram_addr">
+        <PORT DIR="O" LEFT="12" NAME="bram_addr" RIGHT="0" SIGIS="undef" SIGNAME="peripherals_axi_uart_bootloader_1_bram_addr">
           <CONNECTIONS>
             <CONNECTION INSTANCE="instr_ram_muxed_dual_port_ram_0" PORT="raw_b_addr"/>
           </CONNECTIONS>
@@ -9128,7 +9128,7 @@
         <PARAMETER NAME="EDK_IPTYPE" VALUE="BUS"/>
       </PARAMETERS>
       <PORTS>
-        <PORT DIR="O" LEFT="13" NAME="M00_AXI_araddr" RIGHT="0" SIGIS="undef" SIGNAME="instr_ram_axi_bram_ctrl_1_s_axi_araddr">
+        <PORT DIR="O" LEFT="14" NAME="M00_AXI_araddr" RIGHT="0" SIGIS="undef" SIGNAME="instr_ram_axi_bram_ctrl_1_s_axi_araddr">
           <CONNECTIONS>
             <CONNECTION INSTANCE="instr_ram_axi_bram_ctrl_1" PORT="s_axi_araddr"/>
           </CONNECTIONS>
@@ -9173,7 +9173,7 @@
             <CONNECTION INSTANCE="instr_ram_axi_bram_ctrl_1" PORT="s_axi_arvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="13" NAME="M00_AXI_awaddr" RIGHT="0" SIGIS="undef" SIGNAME="instr_ram_axi_bram_ctrl_1_s_axi_awaddr">
+        <PORT DIR="O" LEFT="14" NAME="M00_AXI_awaddr" RIGHT="0" SIGIS="undef" SIGNAME="instr_ram_axi_bram_ctrl_1_s_axi_awaddr">
           <CONNECTIONS>
             <CONNECTION INSTANCE="instr_ram_axi_bram_ctrl_1" PORT="s_axi_awaddr"/>
           </CONNECTIONS>
@@ -10297,7 +10297,7 @@
           </PORTMAPS>
         </BUSINTERFACE>
         <BUSINTERFACE BUSNAME="smartconnect_0_M00_AXI" DATAWIDTH="32" NAME="M00_AXI" TYPE="MASTER" VLNV="xilinx.com:interface:aximm:1.0">
-          <PARAMETER NAME="ADDR_WIDTH" VALUE="14"/>
+          <PARAMETER NAME="ADDR_WIDTH" VALUE="15"/>
           <PARAMETER NAME="ARUSER_WIDTH" VALUE="0"/>
           <PARAMETER NAME="AWUSER_WIDTH" VALUE="0"/>
           <PARAMETER NAME="BUSER_WIDTH" VALUE="0"/>

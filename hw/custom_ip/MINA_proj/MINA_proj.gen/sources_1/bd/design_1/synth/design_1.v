@@ -2,7 +2,7 @@
 //Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
-//Date        : Thu Nov 19 12:37:59 2026
+//Date        : Thu Dec 10 16:49:55 2026
 //Host        : ryan-21k8s14n00 running 64-bit EndeavourOS Linux
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -106,7 +106,7 @@ module design_1
   wire [0:0]SPI_0_0_ss_i;
   wire [0:0]SPI_0_0_ss_o;
   wire SPI_0_0_ss_t;
-  wire [13:0]S_AXI_DATA_1_ARADDR;
+  wire [14:0]S_AXI_DATA_1_ARADDR;
   wire [1:0]S_AXI_DATA_1_ARBURST;
   wire [3:0]S_AXI_DATA_1_ARCACHE;
   wire [7:0]S_AXI_DATA_1_ARLEN;
@@ -115,7 +115,7 @@ module design_1
   wire S_AXI_DATA_1_ARREADY;
   wire [2:0]S_AXI_DATA_1_ARSIZE;
   wire S_AXI_DATA_1_ARVALID;
-  wire [13:0]S_AXI_DATA_1_AWADDR;
+  wire [14:0]S_AXI_DATA_1_AWADDR;
   wire [1:0]S_AXI_DATA_1_AWBURST;
   wire [3:0]S_AXI_DATA_1_AWCACHE;
   wire [7:0]S_AXI_DATA_1_AWLEN;
@@ -229,7 +229,7 @@ module design_1
   wire npu_axil_wrapper_0_interrupt;
   wire npu_axil_wrapper_0_raw_mem_ready;
   wire peripherals_IRQ;
-  wire [13:0]peripherals_bram_addr;
+  wire [12:0]peripherals_bram_addr;
   wire [31:0]peripherals_bram_d;
   wire peripherals_bram_en;
   wire [3:0]peripherals_bram_we;
@@ -961,7 +961,7 @@ module instr_ram_imp_1811FLP
     ram_we,
     s_axi_aclk,
     s_axi_aresetn);
-  input [13:0]S_AXI_DATA_araddr;
+  input [14:0]S_AXI_DATA_araddr;
   input [1:0]S_AXI_DATA_arburst;
   input [3:0]S_AXI_DATA_arcache;
   input [7:0]S_AXI_DATA_arlen;
@@ -970,7 +970,7 @@ module instr_ram_imp_1811FLP
   output S_AXI_DATA_arready;
   input [2:0]S_AXI_DATA_arsize;
   input S_AXI_DATA_arvalid;
-  input [13:0]S_AXI_DATA_awaddr;
+  input [14:0]S_AXI_DATA_awaddr;
   input [1:0]S_AXI_DATA_awburst;
   input [3:0]S_AXI_DATA_awcache;
   input [7:0]S_AXI_DATA_awlen;
@@ -1008,7 +1008,7 @@ module instr_ram_imp_1811FLP
   input S_AXI_INST_rready;
   output [1:0]S_AXI_INST_rresp;
   output S_AXI_INST_rvalid;
-  input [13:0]ram_addr;
+  input [12:0]ram_addr;
   input ram_clk;
   input [31:0]ram_din;
   output [31:0]ram_dout;
@@ -1018,7 +1018,7 @@ module instr_ram_imp_1811FLP
   input s_axi_aclk;
   input s_axi_aresetn;
 
-  wire [13:0]S_AXI_DATA_araddr;
+  wire [14:0]S_AXI_DATA_araddr;
   wire [1:0]S_AXI_DATA_arburst;
   wire [3:0]S_AXI_DATA_arcache;
   wire [7:0]S_AXI_DATA_arlen;
@@ -1027,7 +1027,7 @@ module instr_ram_imp_1811FLP
   wire S_AXI_DATA_arready;
   wire [2:0]S_AXI_DATA_arsize;
   wire S_AXI_DATA_arvalid;
-  wire [13:0]S_AXI_DATA_awaddr;
+  wire [14:0]S_AXI_DATA_awaddr;
   wire [1:0]S_AXI_DATA_awburst;
   wire [3:0]S_AXI_DATA_awcache;
   wire [7:0]S_AXI_DATA_awlen;
@@ -1069,13 +1069,13 @@ module instr_ram_imp_1811FLP
   wire axi_bram_ctrl_0_bram_en_a;
   wire [3:0]axi_bram_ctrl_0_bram_we_a;
   wire [31:0]axi_bram_ctrl_0_bram_wrdata_a;
-  wire [13:0]axi_bram_ctrl_1_bram_addr_a;
+  wire [14:0]axi_bram_ctrl_1_bram_addr_a;
   wire axi_bram_ctrl_1_bram_en_a;
   wire [3:0]axi_bram_ctrl_1_bram_we_a;
   wire [31:0]axi_bram_ctrl_1_bram_wrdata_a;
   wire [31:0]muxed_dual_port_ram_0_axi_a_dout;
   wire [31:0]muxed_dual_port_ram_0_axi_b_dout;
-  wire [13:0]ram_addr;
+  wire [12:0]ram_addr;
   wire ram_clk;
   wire [31:0]ram_din;
   wire [31:0]ram_dout;
@@ -1165,19 +1165,19 @@ module instr_ram_imp_1811FLP
         .s_axi_wstrb(S_AXI_DATA_wstrb),
         .s_axi_wvalid(S_AXI_DATA_wvalid));
   design_1_muxed_dual_port_ram_0_0 muxed_dual_port_ram_0
-       (.axi_a_addr(xlslice_0_Dout),
+       (.axi_a_addr({1'b0,xlslice_0_Dout}),
         .axi_a_din(axi_bram_ctrl_0_bram_wrdata_a),
         .axi_a_dout(muxed_dual_port_ram_0_axi_a_dout),
         .axi_a_en(axi_bram_ctrl_0_bram_en_a),
         .axi_a_we(axi_bram_ctrl_0_bram_we_a),
-        .axi_b_addr(xlslice_1_Dout),
+        .axi_b_addr({1'b0,xlslice_1_Dout}),
         .axi_b_din(axi_bram_ctrl_1_bram_wrdata_a),
         .axi_b_dout(muxed_dual_port_ram_0_axi_b_dout),
         .axi_b_en(axi_bram_ctrl_1_bram_en_a),
         .axi_b_we(axi_bram_ctrl_1_bram_we_a),
         .clk(ram_clk),
         .mode_pin(ram_mux_select),
-        .raw_b_addr(ram_addr[11:0]),
+        .raw_b_addr(ram_addr),
         .raw_b_din(ram_din),
         .raw_b_dout(ram_dout),
         .raw_b_en(ram_en),
@@ -1186,7 +1186,7 @@ module instr_ram_imp_1811FLP
        (.Din(axi_bram_ctrl_0_bram_addr_a),
         .Dout(xlslice_0_Dout));
   design_1_xlslice_0_1 xlslice_1
-       (.Din(axi_bram_ctrl_1_bram_addr_a),
+       (.Din(axi_bram_ctrl_1_bram_addr_a[13:0]),
         .Dout(xlslice_1_Dout));
 endmodule
 
@@ -1335,7 +1335,7 @@ module peripherals_imp_1BOSXT5
   input axi_clk;
   input axi_resetn;
   input boot_mode;
-  output [13:0]bram_addr;
+  output [12:0]bram_addr;
   output [31:0]bram_d;
   output bram_en;
   output [3:0]bram_we;
@@ -1422,7 +1422,7 @@ module peripherals_imp_1BOSXT5
   wire axi_resetn;
   wire axi_uart_bootloader_1_uart_irq;
   wire boot_mode;
-  wire [13:0]bram_addr;
+  wire [12:0]bram_addr;
   wire [31:0]bram_d;
   wire bram_en;
   wire [3:0]bram_we;

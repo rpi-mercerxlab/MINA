@@ -2,7 +2,7 @@
 // Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
-// Date        : Mon Nov 16 09:45:34 2026
+// Date        : Thu Dec 10 16:48:35 2026
 // Host        : ryan-21k8s14n00 running 64-bit EndeavourOS Linux
 // Command     : write_verilog -force -mode funcsim
 //               /home/ryanb/Documents/MINA/hw/custom_ip/MINA_proj/MINA_proj.gen/sources_1/bd/design_1/ip/design_1_axi_uart_bootloader_1_0/design_1_axi_uart_bootloader_1_0_sim_netlist.v
@@ -80,7 +80,7 @@ module design_1_axi_uart_bootloader_1_0
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 s_axi RREADY" *) input s_axi_rready;
   output bram_en;
   output [3:0]bram_we;
-  output [13:0]bram_addr;
+  output [12:0]bram_addr;
   output [31:0]bram_din;
   output npu_boot_active;
   input npu_ready;
@@ -96,7 +96,7 @@ module design_1_axi_uart_bootloader_1_0
 
   wire \<const0> ;
   wire boot_mode;
-  wire [13:0]bram_addr;
+  wire [12:0]bram_addr;
   wire [31:0]bram_din;
   wire bram_en;
   wire [2:2]\^bram_we ;
@@ -251,7 +251,7 @@ module design_1_axi_uart_bootloader_1_0_axi_uart_bootloader
   output [7:0]s_axi_rdata;
   output [0:0]s_axi_rresp;
   output bram_en;
-  output [13:0]bram_addr;
+  output [12:0]bram_addr;
   output [31:0]bram_din;
   output [15:0]npu_scratchpad_addr;
   output [35:0]npu_instr_din;
@@ -344,7 +344,7 @@ module design_1_axi_uart_bootloader_1_0_axi_uart_bootloader
   wire \boot_state_reg_n_0_[1] ;
   wire \boot_state_reg_n_0_[2] ;
   wire \boot_state_reg_n_0_[3] ;
-  wire [13:0]bram_addr;
+  wire [12:0]bram_addr;
   wire [0:0]bram_addr_reg;
   wire [31:0]bram_din;
   wire bram_en;
@@ -778,7 +778,7 @@ module design_1_axi_uart_bootloader_1_0_axi_uart_bootloader
     .INIT(1'b0)) 
     \boot_address_reg[10] 
        (.C(s_axi_aclk),
-        .CE(boot_address__0[15]),
+        .CE(boot_address__0[14]),
         .D(phy_rx_data[2]),
         .Q(boot_address[10]),
         .R(boot_checksum));
@@ -786,7 +786,7 @@ module design_1_axi_uart_bootloader_1_0_axi_uart_bootloader
     .INIT(1'b0)) 
     \boot_address_reg[11] 
        (.C(s_axi_aclk),
-        .CE(boot_address__0[15]),
+        .CE(boot_address__0[14]),
         .D(phy_rx_data[3]),
         .Q(boot_address[11]),
         .R(boot_checksum));
@@ -794,7 +794,7 @@ module design_1_axi_uart_bootloader_1_0_axi_uart_bootloader
     .INIT(1'b0)) 
     \boot_address_reg[12] 
        (.C(s_axi_aclk),
-        .CE(boot_address__0[15]),
+        .CE(boot_address__0[14]),
         .D(phy_rx_data[4]),
         .Q(boot_address[12]),
         .R(boot_checksum));
@@ -802,7 +802,7 @@ module design_1_axi_uart_bootloader_1_0_axi_uart_bootloader
     .INIT(1'b0)) 
     \boot_address_reg[13] 
        (.C(s_axi_aclk),
-        .CE(boot_address__0[15]),
+        .CE(boot_address__0[14]),
         .D(phy_rx_data[5]),
         .Q(boot_address[13]),
         .R(boot_checksum));
@@ -810,7 +810,7 @@ module design_1_axi_uart_bootloader_1_0_axi_uart_bootloader
     .INIT(1'b0)) 
     \boot_address_reg[14] 
        (.C(s_axi_aclk),
-        .CE(boot_address__0[15]),
+        .CE(boot_address__0[14]),
         .D(phy_rx_data[6]),
         .Q(boot_address[14]),
         .R(boot_checksum));
@@ -818,7 +818,7 @@ module design_1_axi_uart_bootloader_1_0_axi_uart_bootloader
     .INIT(1'b0)) 
     \boot_address_reg[15] 
        (.C(s_axi_aclk),
-        .CE(boot_address__0[15]),
+        .CE(boot_address__0[14]),
         .D(phy_rx_data[7]),
         .Q(boot_address[15]),
         .R(boot_checksum));
@@ -1010,7 +1010,7 @@ module design_1_axi_uart_bootloader_1_0_axi_uart_bootloader
     .INIT(1'b0)) 
     \boot_address_reg[8] 
        (.C(s_axi_aclk),
-        .CE(boot_address__0[15]),
+        .CE(boot_address__0[14]),
         .D(phy_rx_data[0]),
         .Q(boot_address[8]),
         .R(boot_checksum));
@@ -1018,7 +1018,7 @@ module design_1_axi_uart_bootloader_1_0_axi_uart_bootloader
     .INIT(1'b0)) 
     \boot_address_reg[9] 
        (.C(s_axi_aclk),
-        .CE(boot_address__0[15]),
+        .CE(boot_address__0[14]),
         .D(phy_rx_data[1]),
         .Q(boot_address[9]),
         .R(boot_checksum));
@@ -1698,14 +1698,6 @@ module design_1_axi_uart_bootloader_1_0_axi_uart_bootloader
         .CE(bram_addr_reg),
         .D(boot_address[14]),
         .Q(bram_addr[12]),
-        .R(uart_inst_n_1));
-  FDRE #(
-    .INIT(1'b0)) 
-    \bram_addr_reg_reg[13] 
-       (.C(s_axi_aclk),
-        .CE(bram_addr_reg),
-        .D(boot_address[15]),
-        .Q(bram_addr[13]),
         .R(uart_inst_n_1));
   FDRE #(
     .INIT(1'b0)) 
@@ -3731,7 +3723,7 @@ module design_1_axi_uart_bootloader_1_0_axi_uart_bootloader
         .\boot_state_reg[1]_2 (uart_inst_n_52),
         .\boot_state_reg[1]_3 (uart_inst_n_53),
         .\boot_state_reg[2] (uart_inst_n_21),
-        .\boot_state_reg[2]_0 ({boot_address__0[31],boot_address__0[23],boot_address__0[15],boot_address__0[0]}),
+        .\boot_state_reg[2]_0 ({boot_address__0[31],boot_address__0[23],boot_address__0[14],boot_address__0[0]}),
         .\boot_state_reg[2]_1 (uart_inst_n_46),
         .\boot_state_reg[3] (uart_inst_n_47),
         .\bram_din_reg_reg[0] (bram_en_reg_i_3_n_0),
@@ -3941,7 +3933,7 @@ module design_1_axi_uart_bootloader_1_0_axi_uart_bootloader_wrapper
   output [7:0]s_axi_rdata;
   output [0:0]s_axi_rresp;
   output bram_en;
-  output [13:0]bram_addr;
+  output [12:0]bram_addr;
   output [31:0]bram_din;
   output [15:0]npu_scratchpad_addr;
   output [35:0]npu_instr_din;
@@ -3970,7 +3962,7 @@ module design_1_axi_uart_bootloader_1_0_axi_uart_bootloader_wrapper
   input s_axi_rready;
 
   wire boot_mode;
-  wire [13:0]bram_addr;
+  wire [12:0]bram_addr;
   wire [31:0]bram_din;
   wire bram_en;
   wire [0:0]bram_we;
@@ -4797,7 +4789,7 @@ module design_1_axi_uart_bootloader_1_0_uart_phy
         .O(\boot_state[3]_i_5_n_0 ));
   LUT6 #(
     .INIT(64'h0000080000000000)) 
-    \bram_addr_reg[13]_i_1 
+    \bram_addr_reg[12]_i_1 
        (.I0(\bram_din_reg_reg[0] ),
         .I1(\bram_din_reg_reg[0]_0 ),
         .I2(\boot_checksum_reg[7] ),

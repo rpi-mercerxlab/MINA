@@ -1542,7 +1542,7 @@
           },
           "ram_addr": {
             "direction": "I",
-            "left": "13",
+            "left": "12",
             "right": "0"
           },
           "ram_din": {
@@ -1569,7 +1569,7 @@
             "has_run_ip_tcl": "true",
             "parameters": {
               "ADDR_WIDTH": {
-                "value": "12"
+                "value": "13"
               }
             },
             "reference_info": {
@@ -1609,7 +1609,7 @@
               },
               "axi_a_addr": {
                 "direction": "I",
-                "left": "11",
+                "left": "12",
                 "right": "0"
               },
               "axi_a_din": {
@@ -1632,7 +1632,7 @@
               },
               "axi_b_addr": {
                 "direction": "I",
-                "left": "11",
+                "left": "12",
                 "right": "0"
               },
               "axi_b_din": {
@@ -1655,7 +1655,7 @@
               },
               "raw_b_addr": {
                 "direction": "I",
-                "left": "11",
+                "left": "12",
                 "right": "0"
               },
               "raw_b_din": {
@@ -1976,7 +1976,7 @@
           },
           "bram_addr": {
             "direction": "O",
-            "left": "13",
+            "left": "12",
             "right": "0"
           },
           "bram_d": {
@@ -3265,6 +3265,11 @@
             "xci_path": "ip/design_1_axi_uart_bootloader_1_0/design_1_axi_uart_bootloader_1_0.xci",
             "inst_hier_path": "peripherals/axi_uart_bootloader_1",
             "has_run_ip_tcl": "true",
+            "parameters": {
+              "BRAM_ADDR_WIDTH": {
+                "value": "13"
+              }
+            },
             "reference_info": {
               "ref_type": "hdl",
               "ref_name": "axi_uart_bootloader_wrapper",
@@ -3554,7 +3559,7 @@
               },
               "bram_addr": {
                 "direction": "O",
-                "left": "13",
+                "left": "12",
                 "right": "0"
               },
               "bram_din": {
@@ -3734,8 +3739,8 @@
               "axi_quad_spi_0/s_axi_aclk",
               "axi_quad_spi_0/ext_spi_clk",
               "plic_axil_wrapper_0/S_AXI_ACLK",
-              "axi_uart_bootloader_1/s_axi_aclk",
-              "axil_timer_64_0/S_AXI_ACLK"
+              "axil_timer_64_0/S_AXI_ACLK",
+              "axi_uart_bootloader_1/s_axi_aclk"
             ]
           },
           "axi_gpio_0_ip2intc_irpt": {
@@ -3758,8 +3763,8 @@
               "smartconnect_1/aresetn",
               "axi_quad_spi_0/s_axi_aresetn",
               "plic_axil_wrapper_0/S_AXI_ARESETN",
-              "axi_uart_bootloader_1/s_axi_aresetn",
-              "axil_timer_64_0/S_AXI_ARESETN"
+              "axil_timer_64_0/S_AXI_ARESETN",
+              "axi_uart_bootloader_1/s_axi_aresetn"
             ]
           },
           "axi_uart_bootloader_1_bram_addr": {
@@ -4902,7 +4907,7 @@
               "SEG_axi_bram_ctrl_1_Mem0": {
                 "address_block": "/instr_ram/axi_bram_ctrl_1/S_AXI/Mem0",
                 "offset": "0x00000000",
-                "range": "16K"
+                "range": "32K"
               },
               "SEG_axi_cdma_0_Reg": {
                 "address_block": "/axi_cdma_0/S_AXI_LITE/Reg",

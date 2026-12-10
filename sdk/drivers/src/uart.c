@@ -20,7 +20,7 @@ void uart_isr(void) {
   if ((irq_status & IRQ_TX_EMPTY) && (*UART_IRQ_EN & IRQ_TX_EMPTY)) {
     char c;
     if (pop_rb(&tx_buffer, &c)) {
-      *UART_TX_FIFO = (uint32_t)c;
+      *UART_TX_FIFO = (uint8_t)c;
     } else {
       // Nothing left to send, turn off TX interrupt to prevent infinite looping
       *UART_IRQ_EN &= ~IRQ_TX_EMPTY;
@@ -52,7 +52,7 @@ void uart_putc(char c) {
   // 2. If the software buffer is empty AND the hardware TX FIFO is empty,
   // bypass the software buffer to kickstart the hardware transmission.
   if (tx_buffer.head == tx_buffer.tail && (*UART_STATUS & STATUS_TX_EMPTY)) {
-    *UART_TX_FIFO = (uint32_t)c;
+    *UART_TX_FIFO = (uint8_t)c;
     *UART_IRQ_EN |= IRQ_TX_EMPTY;
   } else {
     // Try to insert while TX IRQ is masked; if the 256-byte buffer is full,
@@ -64,10 +64,12 @@ void uart_putc(char c) {
   }
 }
 
+bool uart_try_getc(char *c) { return pop_rb(&rx_buffer, c); }
+
 char uart_getc(void) {
   char c;
   // Block only when the software buffer is completely empty
-  while (!pop_rb(&rx_buffer, &c)) {
+  while (!uart_try_getc(&c)) {
     // Busy wait until the ISR receives new data
   }
   return c;

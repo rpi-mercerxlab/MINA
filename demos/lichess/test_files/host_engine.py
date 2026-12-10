@@ -17,6 +17,7 @@ from simulate_chess_npu import (
     ScoreCallback,
     SearchResult,
     encode_packed_board,
+    engine_paths,
     load_model_definition,
     pack_board,
 )
@@ -40,19 +41,8 @@ class BotMove:
 
 def build_engine(directory):
     script_dir = Path(__file__).resolve().parent
-    sources = ("host_chess.c", "alpha_beta.c", "chess_board.c")
-    required_files = (
-        *sources, "game_control.c", "game_control.h", "alpha_beta.h",
-        "chess_board.h", "drivers.h",
-    )
-    for engine in (script_dir / "engine", script_dir.parent):
-        if all((engine / name).is_file() for name in required_files):
-            break
-    else:
-        raise FileNotFoundError(
-            f"Expected the C engine files together in {script_dir / 'engine'} "
-            f"or {script_dir.parent}."
-        )
+    root, source, headers = engine_paths(controller=True)
+    sources = (root / "host_chess.c", source / "alpha_beta.c", source / "chess_board.c")
 
     mac = sys.platform == "darwin"
     library = Path(directory) / ("chess_host.dylib" if mac else "chess_host.so")
@@ -63,7 +53,13 @@ def build_engine(directory):
         "-fPIC",
         "-dynamiclib" if mac else "-shared",
         "-DCHESS_HOST_EVAL",
-        *(str(engine / source) for source in sources),
+        "-I",
+        str(script_dir),
+        "-I",
+        str(headers),
+        "-I",
+        str(source),
+        *(str(path) for path in sources),
         "-o",
         str(library),
     ]
@@ -79,9 +75,7 @@ def load_int8_evaluator(checkpoint):
 
     definition = load_model_definition(checkpoint)
     model = definition.ChessSplitMLP()
-    model.load_state_dict(
-        torch.load(checkpoint, map_location="cpu", weights_only=True)
-    )
+    model.load_state_dict(torch.load(checkpoint, map_location="cpu", weights_only=True))
     weights = [
         layer.weight.detach().numpy()
         for layer in model.layers
@@ -116,6 +110,7 @@ class HostEngine:
         if evaluate is None:
             self.lib.host_use_material_evaluator()
         else:
+
             @ScoreCallback
             def score(position):
                 if self._error is not None:
@@ -178,8 +173,15 @@ class HostEngine:
             return None
 
         move = result.move
-        square_coordinates = (move.from_file, move.from_rank, move.to.file, move.to.rank)
-        if not result.has_move or any(not 0 <= coord < 8 for coord in square_coordinates):
+        square_coordinates = (
+            move.from_file,
+            move.from_rank,
+            move.to.file,
+            move.to.rank,
+        )
+        if not result.has_move or any(
+            not 0 <= coord < 8 for coord in square_coordinates
+        ):
             raise RuntimeError("The C controller returned an invalid move.")
         return BotMove(
             chess.Move(

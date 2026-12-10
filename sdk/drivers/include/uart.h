@@ -1,7 +1,8 @@
-#include <stdint.h>
-
 #ifndef UART_H
 #define UART_H
+
+#include <stdbool.h>
+#include <stdint.h>
 
 // UART Base Address
 #define UART_BASE 0x20002000
@@ -39,12 +40,14 @@ void uart_putc(char c);
 
 // get the char from rx
 char uart_getc(void);
+/* Read one buffered byte if available. Returns immediately. */
+bool uart_try_getc(char *c);
 
 // put string to tx
 void uart_puts(const char *str);
 
 void uart_isr(void);
-void uart_init();
+void uart_init(void);
 
 void uart_polled_putc(char c);
 void uart_polled_puts(const char *str);

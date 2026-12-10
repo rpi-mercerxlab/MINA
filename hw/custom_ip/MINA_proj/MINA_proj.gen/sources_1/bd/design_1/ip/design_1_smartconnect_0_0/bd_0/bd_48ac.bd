@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xFF1C6DBB320E2618",
+      "boundary_crc": "0x9BF280E71E966CF4",
       "design_src": "SBD",
       "device": "xc7s50csga324-1",
       "name": "bd_48ac",
@@ -406,7 +406,7 @@
         "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
         "parameters": {
           "ADDR_WIDTH": {
-            "value": "14",
+            "value": "15",
             "value_src": "ip_prop"
           },
           "ARUSER_WIDTH": {
@@ -4668,7 +4668,7 @@
                 "value": "0b0000000000000000000000000000000000000000000000000000000000000000"
               },
               "SEG000_SIZE": {
-                "value": "14"
+                "value": "15"
               },
               "SEG000_SUPPORTS_READ": {
                 "value": "1"
@@ -6494,7 +6494,7 @@
         "has_run_ip_tcl": "true",
         "parameters": {
           "AXI_ADDR_WIDTH": {
-            "value": "14"
+            "value": "15"
           },
           "AXI_ID_WIDTH": {
             "value": "2"
@@ -7751,7 +7751,7 @@
             "has_run_ip_tcl": "true",
             "parameters": {
               "ADDR_WIDTH": {
-                "value": "14"
+                "value": "15"
               },
               "HAS_BURST": {
                 "value": "1"

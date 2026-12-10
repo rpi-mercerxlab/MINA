@@ -73,6 +73,8 @@ class HostGame:
             winner = outcome.winner
             result = "Draw" if winner is None else f"{side_name(winner)} wins"
             self.stop(f"{result} · {reason}", now)
+        elif self.board.is_repetition(3):
+            self.stop("Draw · threefold repetition", now)
 
     def _verify_board(self):
         if not self.engine.matches(self.board):

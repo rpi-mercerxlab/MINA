@@ -13,7 +13,7 @@ module axi_uart_bootloader_wrapper #(
     parameter integer BAUD_RATE       = 115200,
     parameter integer AXI_ADDR_WIDTH  = 32,
     parameter integer FIFO_DEPTH      = 16,
-    parameter integer BRAM_ADDR_WIDTH = 14,
+    parameter integer BRAM_ADDR_WIDTH = 13,
     parameter integer NPU_HOST_ADDR_WIDTH = 16
 )(
     // Clock / reset

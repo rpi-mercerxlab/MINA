@@ -81,23 +81,23 @@ input wire clk;
 input wire mode_pin;
 input wire axi_a_en;
 input wire [3 : 0] axi_a_we;
-input wire [11 : 0] axi_a_addr;
+input wire [12 : 0] axi_a_addr;
 input wire [31 : 0] axi_a_din;
 output wire [31 : 0] axi_a_dout;
 input wire axi_b_en;
 input wire [3 : 0] axi_b_we;
-input wire [11 : 0] axi_b_addr;
+input wire [12 : 0] axi_b_addr;
 input wire [31 : 0] axi_b_din;
 output wire [31 : 0] axi_b_dout;
 input wire raw_b_en;
 input wire [3 : 0] raw_b_we;
-input wire [11 : 0] raw_b_addr;
+input wire [12 : 0] raw_b_addr;
 input wire [31 : 0] raw_b_din;
 output wire [31 : 0] raw_b_dout;
 
   muxed_dual_port_ram #(
     .DATA_WIDTH(32),
-    .ADDR_WIDTH(12)
+    .ADDR_WIDTH(13)
   ) inst (
     .clk(clk),
     .mode_pin(mode_pin),

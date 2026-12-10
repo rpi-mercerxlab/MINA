@@ -2,7 +2,7 @@
 -- Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
--- Date        : Mon Nov 16 09:45:34 2026
+-- Date        : Thu Dec 10 16:48:35 2026
 -- Host        : ryan-21k8s14n00 running 64-bit EndeavourOS Linux
 -- Command     : write_vhdl -force -mode funcsim
 --               /home/ryanb/Documents/MINA/hw/custom_ip/MINA_proj/MINA_proj.gen/sources_1/bd/design_1/ip/design_1_axi_uart_bootloader_1_0/design_1_axi_uart_bootloader_1_0_sim_netlist.vhdl
@@ -853,7 +853,7 @@ boot_reply_pending_i_5: unisim.vcomponents.LUT3
       I3 => \^rx_data_reg[7]_0\(1),
       O => \boot_state[3]_i_5_n_0\
     );
-\bram_addr_reg[13]_i_1\: unisim.vcomponents.LUT6
+\bram_addr_reg[12]_i_1\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"0000080000000000"
     )
@@ -2641,7 +2641,7 @@ entity design_1_axi_uart_bootloader_1_0_axi_uart_bootloader is
     s_axi_rdata : out STD_LOGIC_VECTOR ( 7 downto 0 );
     s_axi_rresp : out STD_LOGIC_VECTOR ( 0 to 0 );
     bram_en : out STD_LOGIC;
-    bram_addr : out STD_LOGIC_VECTOR ( 13 downto 0 );
+    bram_addr : out STD_LOGIC_VECTOR ( 12 downto 0 );
     bram_din : out STD_LOGIC_VECTOR ( 31 downto 0 );
     npu_scratchpad_addr : out STD_LOGIC_VECTOR ( 15 downto 0 );
     npu_instr_din : out STD_LOGIC_VECTOR ( 35 downto 0 );
@@ -3365,7 +3365,7 @@ boot_active_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => \boot_address__0\(15),
+      CE => \boot_address__0\(14),
       D => phy_rx_data(2),
       Q => boot_address(10),
       R => boot_checksum(0)
@@ -3376,7 +3376,7 @@ boot_active_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => \boot_address__0\(15),
+      CE => \boot_address__0\(14),
       D => phy_rx_data(3),
       Q => boot_address(11),
       R => boot_checksum(0)
@@ -3387,7 +3387,7 @@ boot_active_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => \boot_address__0\(15),
+      CE => \boot_address__0\(14),
       D => phy_rx_data(4),
       Q => boot_address(12),
       R => boot_checksum(0)
@@ -3398,7 +3398,7 @@ boot_active_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => \boot_address__0\(15),
+      CE => \boot_address__0\(14),
       D => phy_rx_data(5),
       Q => boot_address(13),
       R => boot_checksum(0)
@@ -3409,7 +3409,7 @@ boot_active_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => \boot_address__0\(15),
+      CE => \boot_address__0\(14),
       D => phy_rx_data(6),
       Q => boot_address(14),
       R => boot_checksum(0)
@@ -3420,7 +3420,7 @@ boot_active_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => \boot_address__0\(15),
+      CE => \boot_address__0\(14),
       D => phy_rx_data(7),
       Q => boot_address(15),
       R => boot_checksum(0)
@@ -3684,7 +3684,7 @@ boot_active_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => \boot_address__0\(15),
+      CE => \boot_address__0\(14),
       D => phy_rx_data(0),
       Q => boot_address(8),
       R => boot_checksum(0)
@@ -3695,7 +3695,7 @@ boot_active_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => s_axi_aclk,
-      CE => \boot_address__0\(15),
+      CE => \boot_address__0\(14),
       D => phy_rx_data(1),
       Q => boot_address(9),
       R => boot_checksum(0)
@@ -4619,17 +4619,6 @@ boot_reply_pending_reg: unisim.vcomponents.FDRE
       CE => bram_addr_reg(0),
       D => boot_address(14),
       Q => bram_addr(12),
-      R => uart_inst_n_1
-    );
-\bram_addr_reg_reg[13]\: unisim.vcomponents.FDRE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      C => s_axi_aclk,
-      CE => bram_addr_reg(0),
-      D => boot_address(15),
-      Q => bram_addr(13),
       R => uart_inst_n_1
     );
 \bram_addr_reg_reg[1]\: unisim.vcomponents.FDRE
@@ -7277,7 +7266,7 @@ uart_inst: entity work.design_1_axi_uart_bootloader_1_0_uart_phy
       \boot_state_reg[2]\ => uart_inst_n_21,
       \boot_state_reg[2]_0\(3) => \boot_address__0\(31),
       \boot_state_reg[2]_0\(2) => \boot_address__0\(23),
-      \boot_state_reg[2]_0\(1) => \boot_address__0\(15),
+      \boot_state_reg[2]_0\(1) => \boot_address__0\(14),
       \boot_state_reg[2]_0\(0) => \boot_address__0\(0),
       \boot_state_reg[2]_1\(0) => uart_inst_n_46,
       \boot_state_reg[3]\ => uart_inst_n_47,
@@ -7507,7 +7496,7 @@ entity design_1_axi_uart_bootloader_1_0_axi_uart_bootloader_wrapper is
     s_axi_rdata : out STD_LOGIC_VECTOR ( 7 downto 0 );
     s_axi_rresp : out STD_LOGIC_VECTOR ( 0 to 0 );
     bram_en : out STD_LOGIC;
-    bram_addr : out STD_LOGIC_VECTOR ( 13 downto 0 );
+    bram_addr : out STD_LOGIC_VECTOR ( 12 downto 0 );
     bram_din : out STD_LOGIC_VECTOR ( 31 downto 0 );
     npu_scratchpad_addr : out STD_LOGIC_VECTOR ( 15 downto 0 );
     npu_instr_din : out STD_LOGIC_VECTOR ( 35 downto 0 );
@@ -7544,7 +7533,7 @@ begin
 u_axi_uart_bootloader: entity work.design_1_axi_uart_bootloader_1_0_axi_uart_bootloader
      port map (
       boot_mode => boot_mode,
-      bram_addr(13 downto 0) => bram_addr(13 downto 0),
+      bram_addr(12 downto 0) => bram_addr(12 downto 0),
       bram_din(31 downto 0) => bram_din(31 downto 0),
       bram_en => bram_en,
       bram_we(0) => bram_we(0),
@@ -7610,7 +7599,7 @@ entity design_1_axi_uart_bootloader_1_0 is
     s_axi_rready : in STD_LOGIC;
     bram_en : out STD_LOGIC;
     bram_we : out STD_LOGIC_VECTOR ( 3 downto 0 );
-    bram_addr : out STD_LOGIC_VECTOR ( 13 downto 0 );
+    bram_addr : out STD_LOGIC_VECTOR ( 12 downto 0 );
     bram_din : out STD_LOGIC_VECTOR ( 31 downto 0 );
     npu_boot_active : out STD_LOGIC;
     npu_ready : in STD_LOGIC;
@@ -7724,7 +7713,7 @@ GND: unisim.vcomponents.GND
 inst: entity work.design_1_axi_uart_bootloader_1_0_axi_uart_bootloader_wrapper
      port map (
       boot_mode => boot_mode,
-      bram_addr(13 downto 0) => bram_addr(13 downto 0),
+      bram_addr(12 downto 0) => bram_addr(12 downto 0),
       bram_din(31 downto 0) => bram_din(31 downto 0),
       bram_en => bram_en,
       bram_we(0) => \^bram_we\(2),

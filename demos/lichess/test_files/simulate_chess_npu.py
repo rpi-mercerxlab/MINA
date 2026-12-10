@@ -26,7 +26,8 @@ EN_PASSANT_BASE = 248
 RUNNING, DONE = 1, 2
 REQUANT_SHIFT = 24
 REQUANT_DIVISOR = 1 << REQUANT_SHIFT
-SOURCE_FILES = ("alpha_beta.c", "alpha_beta.h", "chess_board.c", "chess_board.h")
+SEARCH_SOURCES = ("alpha_beta.c", "chess_board.c")
+SEARCH_HEADERS = ("alpha_beta.h", "chess_board.h")
 SCORE_DEFINITION = re.compile(
     r"(?m)^[ \t]*(?:static\s+)?int\s+get_score\s*\("
     r"\s*const\s+struct\s+chessboard\s*\*\s*(?P<board>[a-zA-Z_]\w*)\s*\)\s*\{"
@@ -211,14 +212,44 @@ def load_model_definition(checkpoint):
     raise FileNotFoundError(f"Could not find chess_split_mlp.py in {searched}")
 
 
-def engine_source_directory():
+def engine_paths(*, controller=False):
     script_dir = Path(__file__).resolve().parent
-    for location in (script_dir, script_dir.parent, Path.cwd()):
-        if all((location / name).is_file() for name in SOURCE_FILES):
-            return location
+    project = script_dir.parent
+    roots = (
+        (project, project / "src", project / "include"),
+        (script_dir / "engine", script_dir / "engine", script_dir / "engine"),
+        (project, project, project),
+        (script_dir, script_dir, script_dir),
+        (Path.cwd(), Path.cwd(), Path.cwd()),
+    )
+    required_sources = (
+        (*SEARCH_SOURCES, "game_control.c") if controller else SEARCH_SOURCES
+    )
+    required_headers = (
+        (*SEARCH_HEADERS, "game_control.h") if controller else SEARCH_HEADERS
+    )
+    for root, source, headers in roots:
+        if not all((source / name).is_file() for name in required_sources):
+            continue
+        if not all((headers / name).is_file() for name in required_headers):
+            continue
+        # Keep the millisecond timer shim in test_files for split builds.
+        if controller and (
+            not (root / "host_chess.c").is_file()
+            or not (
+                (script_dir / "drivers.h").is_file()
+                or (headers / "drivers.h").is_file()
+            )
+        ):
+            continue
+        return root, source, headers
     raise FileNotFoundError(
-        "Expected alpha_beta.c, alpha_beta.h, chess_board.c, and chess_board.h "
-        f"together in {script_dir}, {script_dir.parent}, or {Path.cwd()}"
+        f"Expected engine sources in {project / 'src'} and headers in "
+        f"{project / 'include'}, or a bundled engine directory. "
+        "The controller also requires host_chess.c and the host drivers.h."
+        if controller
+        else f"Expected alpha_beta.c and chess_board.c in {project / 'src'} "
+        f"with their headers in {project / 'include'}, or a flat engine directory."
     )
 
 
@@ -246,7 +277,7 @@ def host_search_source(source, directory):
 
 
 def build_engine(directory):
-    source = engine_source_directory()
+    _, source, headers = engine_paths()
     search_source = host_search_source(source / "alpha_beta.c", directory)
     suffix = ".dylib" if sys.platform == "darwin" else ".so"
     library = Path(directory) / ("chess_host" + suffix)
@@ -260,6 +291,10 @@ def build_engine(directory):
             "-fPIC",
             flags,
             "-DCHESS_HOST_EVAL",
+            "-I",
+            str(Path(__file__).resolve().parent),
+            "-I",
+            str(headers),
             "-I",
             str(source),
             str(search_source),

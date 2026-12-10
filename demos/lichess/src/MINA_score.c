@@ -84,7 +84,7 @@ static void encode_board(const struct chessboard *board,
       const bool can_castle =
           type == CHESS_KING && (board->flags & rights) != 0;
       const unsigned index = (row * BOARD_SIZE + file) * PLANES_PER_SQUARE;
-      input[index + plane] = can_castle ? 2u : 1u;
+      input[index + plane] = can_castle ? 8u : 4u;
     }
   }
 }

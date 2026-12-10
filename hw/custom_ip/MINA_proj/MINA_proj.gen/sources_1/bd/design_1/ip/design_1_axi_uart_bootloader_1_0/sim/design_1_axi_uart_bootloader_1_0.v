@@ -149,7 +149,7 @@ output wire s_axi_rvalid;
 input wire s_axi_rready;
 output wire bram_en;
 output wire [3 : 0] bram_we;
-output wire [13 : 0] bram_addr;
+output wire [12 : 0] bram_addr;
 output wire [31 : 0] bram_din;
 output wire npu_boot_active;
 input wire npu_ready;
@@ -168,7 +168,7 @@ output wire [31 : 0] npu_scratchpad_din;
     .BAUD_RATE(115200),
     .AXI_ADDR_WIDTH(32),
     .FIFO_DEPTH(16),
-    .BRAM_ADDR_WIDTH(14),
+    .BRAM_ADDR_WIDTH(13),
     .NPU_HOST_ADDR_WIDTH(16)
   ) inst (
     .s_axi_aclk(s_axi_aclk),

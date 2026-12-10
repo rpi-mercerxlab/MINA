@@ -4,7 +4,7 @@ ENTRY( _start )
 MEMORY
 {
   /* Accessible by Bootloader and CPU. The bootloader places your binary here. */
-  SHARED_RAM (rx) : ORIGIN = 0x00000000, LENGTH = 16K   /* Replace with actual values */
+  SHARED_RAM (rx) : ORIGIN = 0x00000000, LENGTH = 32K   /* Replace with actual values */
   
   /* Accessible ONLY by CPU. Used for runtime data, stack, and heap. */
   CPU_RAM (rwx)   : ORIGIN = 0x10000000, LENGTH = 64K  /* Replace with actual values */

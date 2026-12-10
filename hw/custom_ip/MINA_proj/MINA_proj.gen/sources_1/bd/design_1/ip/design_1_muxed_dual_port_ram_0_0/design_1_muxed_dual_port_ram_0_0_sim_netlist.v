@@ -2,7 +2,7 @@
 // Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
-// Date        : Thu Sep 10 20:56:00 2026
+// Date        : Thu Dec 10 16:48:33 2026
 // Host        : ryan-21k8s14n00 running 64-bit EndeavourOS Linux
 // Command     : write_verilog -force -mode funcsim
 //               /home/ryanb/Documents/MINA/hw/custom_ip/MINA_proj/MINA_proj.gen/sources_1/bd/design_1/ip/design_1_muxed_dual_port_ram_0_0/design_1_muxed_dual_port_ram_0_0_sim_netlist.v
@@ -38,26 +38,26 @@ module design_1_muxed_dual_port_ram_0_0
   input mode_pin;
   input axi_a_en;
   input [3:0]axi_a_we;
-  input [11:0]axi_a_addr;
+  input [12:0]axi_a_addr;
   input [31:0]axi_a_din;
   output [31:0]axi_a_dout;
   input axi_b_en;
   input [3:0]axi_b_we;
-  input [11:0]axi_b_addr;
+  input [12:0]axi_b_addr;
   input [31:0]axi_b_din;
   output [31:0]axi_b_dout;
   input raw_b_en;
   input [3:0]raw_b_we;
-  input [11:0]raw_b_addr;
+  input [12:0]raw_b_addr;
   input [31:0]raw_b_din;
   output [31:0]raw_b_dout;
 
-  wire [11:0]axi_a_addr;
+  wire [12:0]axi_a_addr;
   wire [31:0]axi_a_din;
   wire [31:0]axi_a_dout;
   wire axi_a_en;
   wire [3:0]axi_a_we;
-  wire [11:0]axi_b_addr;
+  wire [12:0]axi_b_addr;
   wire [31:0]axi_b_din;
   wire axi_b_en;
   wire [3:0]axi_b_we;
@@ -66,7 +66,10 @@ module design_1_muxed_dual_port_ram_0_0
   wire inst_n_1;
   wire inst_n_2;
   wire inst_n_3;
-  wire inst_n_4;
+  wire inst_n_36;
+  wire inst_n_37;
+  wire inst_n_38;
+  wire inst_n_39;
   wire inst_n_40;
   wire inst_n_41;
   wire inst_n_42;
@@ -77,7 +80,6 @@ module design_1_muxed_dual_port_ram_0_0
   wire inst_n_47;
   wire inst_n_48;
   wire inst_n_49;
-  wire inst_n_5;
   wire inst_n_50;
   wire inst_n_51;
   wire inst_n_52;
@@ -88,15 +90,13 @@ module design_1_muxed_dual_port_ram_0_0
   wire inst_n_57;
   wire inst_n_58;
   wire inst_n_59;
-  wire inst_n_6;
   wire inst_n_60;
   wire inst_n_61;
   wire inst_n_62;
   wire inst_n_63;
-  wire inst_n_7;
   wire mode_pin;
   wire port_b_en;
-  wire [11:0]raw_b_addr;
+  wire [12:0]raw_b_addr;
   wire [31:0]raw_b_din;
   wire [31:0]raw_b_dout;
   wire \raw_b_dout[0]_INST_0_i_1_n_0 ;
@@ -137,7 +137,7 @@ module design_1_muxed_dual_port_ram_0_0
 
   assign axi_b_dout[31:0] = raw_b_dout;
   design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram inst
-       (.DOADO({inst_n_0,inst_n_1,inst_n_2,inst_n_3,inst_n_4,inst_n_5,inst_n_6,inst_n_7}),
+       (.DOADO({inst_n_0,inst_n_1,inst_n_2,inst_n_3}),
         .axi_a_addr(axi_a_addr),
         .axi_a_din(axi_a_din),
         .axi_a_dout(axi_a_dout),
@@ -149,9 +149,13 @@ module design_1_muxed_dual_port_ram_0_0
         .axi_b_we(axi_b_we),
         .clk(clk),
         .mode_pin(mode_pin),
-        .ram_reg_1_0({inst_n_40,inst_n_41,inst_n_42,inst_n_43,inst_n_44,inst_n_45,inst_n_46,inst_n_47}),
-        .ram_reg_2_0({inst_n_48,inst_n_49,inst_n_50,inst_n_51,inst_n_52,inst_n_53,inst_n_54,inst_n_55}),
-        .ram_reg_3_0({inst_n_56,inst_n_57,inst_n_58,inst_n_59,inst_n_60,inst_n_61,inst_n_62,inst_n_63}),
+        .ram_reg_0_1_0({inst_n_36,inst_n_37,inst_n_38,inst_n_39}),
+        .ram_reg_1_0_0({inst_n_40,inst_n_41,inst_n_42,inst_n_43}),
+        .ram_reg_1_1_0({inst_n_44,inst_n_45,inst_n_46,inst_n_47}),
+        .ram_reg_2_0_0({inst_n_48,inst_n_49,inst_n_50,inst_n_51}),
+        .ram_reg_2_1_0({inst_n_52,inst_n_53,inst_n_54,inst_n_55}),
+        .ram_reg_3_0_0({inst_n_56,inst_n_57,inst_n_58,inst_n_59}),
+        .ram_reg_3_1_0({inst_n_60,inst_n_61,inst_n_62,inst_n_63}),
         .raw_b_addr(raw_b_addr),
         .raw_b_din(raw_b_din),
         .raw_b_dout(raw_b_dout),
@@ -193,145 +197,145 @@ module design_1_muxed_dual_port_ram_0_0
   FDRE \raw_b_dout[0]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_7),
+        .D(inst_n_3),
         .Q(\raw_b_dout[0]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[10]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_45),
+        .D(inst_n_41),
         .Q(\raw_b_dout[10]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[11]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_44),
+        .D(inst_n_40),
         .Q(\raw_b_dout[11]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[12]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_43),
+        .D(inst_n_47),
         .Q(\raw_b_dout[12]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[13]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_42),
+        .D(inst_n_46),
         .Q(\raw_b_dout[13]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[14]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_41),
+        .D(inst_n_45),
         .Q(\raw_b_dout[14]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[15]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_40),
+        .D(inst_n_44),
         .Q(\raw_b_dout[15]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[16]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_55),
+        .D(inst_n_51),
         .Q(\raw_b_dout[16]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[17]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_54),
+        .D(inst_n_50),
         .Q(\raw_b_dout[17]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[18]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_53),
+        .D(inst_n_49),
         .Q(\raw_b_dout[18]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[19]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_52),
+        .D(inst_n_48),
         .Q(\raw_b_dout[19]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[1]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_6),
+        .D(inst_n_2),
         .Q(\raw_b_dout[1]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[20]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_51),
+        .D(inst_n_55),
         .Q(\raw_b_dout[20]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[21]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_50),
+        .D(inst_n_54),
         .Q(\raw_b_dout[21]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[22]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_49),
+        .D(inst_n_53),
         .Q(\raw_b_dout[22]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[23]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_48),
+        .D(inst_n_52),
         .Q(\raw_b_dout[23]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[24]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_63),
+        .D(inst_n_59),
         .Q(\raw_b_dout[24]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[25]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_62),
+        .D(inst_n_58),
         .Q(\raw_b_dout[25]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[26]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_61),
+        .D(inst_n_57),
         .Q(\raw_b_dout[26]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[27]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_60),
+        .D(inst_n_56),
         .Q(\raw_b_dout[27]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[28]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_59),
+        .D(inst_n_63),
         .Q(\raw_b_dout[28]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[29]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_58),
+        .D(inst_n_62),
         .Q(\raw_b_dout[29]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[2]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_5),
+        .D(inst_n_1),
         .Q(\raw_b_dout[2]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[30]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_57),
+        .D(inst_n_61),
         .Q(\raw_b_dout[30]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE #(
@@ -345,7 +349,7 @@ module design_1_muxed_dual_port_ram_0_0
   FDRE \raw_b_dout[31]_INST_0_i_2 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_56),
+        .D(inst_n_60),
         .Q(\raw_b_dout[31]_INST_0_i_2_n_0 ),
         .R(1'b0));
   LUT3 #(
@@ -358,43 +362,43 @@ module design_1_muxed_dual_port_ram_0_0
   FDRE \raw_b_dout[3]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_4),
+        .D(inst_n_0),
         .Q(\raw_b_dout[3]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[4]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_3),
+        .D(inst_n_39),
         .Q(\raw_b_dout[4]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[5]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_2),
+        .D(inst_n_38),
         .Q(\raw_b_dout[5]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[6]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_1),
+        .D(inst_n_37),
         .Q(\raw_b_dout[6]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[7]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_0),
+        .D(inst_n_36),
         .Q(\raw_b_dout[7]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[8]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_47),
+        .D(inst_n_43),
         .Q(\raw_b_dout[8]_INST_0_i_1_n_0 ),
         .R(1'b0));
   FDRE \raw_b_dout[9]_INST_0_i_1 
        (.C(clk),
         .CE(\raw_b_dout[31]_INST_0_i_1_n_0 ),
-        .D(inst_n_46),
+        .D(inst_n_42),
         .Q(\raw_b_dout[9]_INST_0_i_1_n_0 ),
         .R(1'b0));
 endmodule
@@ -403,9 +407,13 @@ endmodule
 module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
    (DOADO,
     axi_a_dout,
-    ram_reg_1_0,
-    ram_reg_2_0,
-    ram_reg_3_0,
+    ram_reg_0_1_0,
+    ram_reg_1_0_0,
+    ram_reg_1_1_0,
+    ram_reg_2_0_0,
+    ram_reg_2_1_0,
+    ram_reg_3_0_0,
+    ram_reg_3_1_0,
     raw_b_dout,
     clk,
     axi_a_en,
@@ -454,15 +462,19 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
     axi_b_din,
     raw_b_addr,
     axi_b_addr);
-  output [7:0]DOADO;
+  output [3:0]DOADO;
   output [31:0]axi_a_dout;
-  output [7:0]ram_reg_1_0;
-  output [7:0]ram_reg_2_0;
-  output [7:0]ram_reg_3_0;
+  output [3:0]ram_reg_0_1_0;
+  output [3:0]ram_reg_1_0_0;
+  output [3:0]ram_reg_1_1_0;
+  output [3:0]ram_reg_2_0_0;
+  output [3:0]ram_reg_2_1_0;
+  output [3:0]ram_reg_3_0_0;
+  output [3:0]ram_reg_3_1_0;
   output [31:0]raw_b_dout;
   input clk;
   input axi_a_en;
-  input [11:0]axi_a_addr;
+  input [12:0]axi_a_addr;
   input [31:0]axi_a_din;
   input [3:0]axi_a_we;
   input raw_b_dout_0_sp_1;
@@ -505,36 +517,40 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   input raw_b_en;
   input [31:0]raw_b_din;
   input [31:0]axi_b_din;
-  input [11:0]raw_b_addr;
-  input [11:0]axi_b_addr;
+  input [12:0]raw_b_addr;
+  input [12:0]axi_b_addr;
 
-  wire [7:0]DOADO;
-  wire [11:0]axi_a_addr;
+  wire [3:0]DOADO;
+  wire [12:0]axi_a_addr;
   wire [31:0]axi_a_din;
   wire [31:0]axi_a_dout;
   wire axi_a_en;
   wire [3:0]axi_a_we;
-  wire [11:0]axi_b_addr;
+  wire [12:0]axi_b_addr;
   wire [31:0]axi_b_din;
   wire axi_b_en;
   wire [3:0]axi_b_we;
   wire clk;
   wire mode_pin;
   wire [24:0]p_3_in;
-  wire [11:0]port_b_addr;
+  wire [12:0]port_b_addr;
   wire [23:0]port_b_din;
-  wire [7:0]ram_reg_1_0;
-  wire [7:0]ram_reg_2_0;
-  wire [7:0]ram_reg_3_0;
-  wire ram_reg_3_i_13_n_0;
-  wire ram_reg_3_i_14_n_0;
-  wire ram_reg_3_i_15_n_0;
-  wire ram_reg_3_i_16_n_0;
-  wire ram_reg_3_i_17_n_0;
-  wire ram_reg_3_i_18_n_0;
-  wire ram_reg_3_i_19_n_0;
-  wire ram_reg_3_i_20_n_0;
-  wire [11:0]raw_b_addr;
+  wire [3:0]ram_reg_0_1_0;
+  wire [3:0]ram_reg_1_0_0;
+  wire [3:0]ram_reg_1_1_0;
+  wire [3:0]ram_reg_2_0_0;
+  wire [3:0]ram_reg_2_1_0;
+  wire [3:0]ram_reg_3_0_0;
+  wire ram_reg_3_0_i_1_n_0;
+  wire ram_reg_3_0_i_2_n_0;
+  wire ram_reg_3_0_i_3_n_0;
+  wire ram_reg_3_0_i_4_n_0;
+  wire [3:0]ram_reg_3_1_0;
+  wire ram_reg_3_1_i_14_n_0;
+  wire ram_reg_3_1_i_15_n_0;
+  wire ram_reg_3_1_i_16_n_0;
+  wire ram_reg_3_1_i_17_n_0;
+  wire [12:0]raw_b_addr;
   wire [31:0]raw_b_din;
   wire [31:0]raw_b_dout;
   wire \raw_b_dout[0]_0 ;
@@ -572,70 +588,102 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   wire raw_b_dout_9_sn_1;
   wire raw_b_en;
   wire [3:0]raw_b_we;
-  wire NLW_ram_reg_0_CASCADEOUTA_UNCONNECTED;
-  wire NLW_ram_reg_0_CASCADEOUTB_UNCONNECTED;
-  wire NLW_ram_reg_0_DBITERR_UNCONNECTED;
-  wire NLW_ram_reg_0_INJECTDBITERR_UNCONNECTED;
-  wire NLW_ram_reg_0_INJECTSBITERR_UNCONNECTED;
-  wire NLW_ram_reg_0_SBITERR_UNCONNECTED;
-  wire [31:8]NLW_ram_reg_0_DIADI_UNCONNECTED;
-  wire [31:8]NLW_ram_reg_0_DIBDI_UNCONNECTED;
-  wire [3:1]NLW_ram_reg_0_DIPADIP_UNCONNECTED;
-  wire [3:1]NLW_ram_reg_0_DIPBDIP_UNCONNECTED;
-  wire [31:8]NLW_ram_reg_0_DOADO_UNCONNECTED;
-  wire [31:8]NLW_ram_reg_0_DOBDO_UNCONNECTED;
-  wire [3:0]NLW_ram_reg_0_DOPADOP_UNCONNECTED;
-  wire [3:0]NLW_ram_reg_0_DOPBDOP_UNCONNECTED;
-  wire [7:0]NLW_ram_reg_0_ECCPARITY_UNCONNECTED;
-  wire [8:0]NLW_ram_reg_0_RDADDRECC_UNCONNECTED;
-  wire NLW_ram_reg_1_CASCADEOUTA_UNCONNECTED;
-  wire NLW_ram_reg_1_CASCADEOUTB_UNCONNECTED;
-  wire NLW_ram_reg_1_DBITERR_UNCONNECTED;
-  wire NLW_ram_reg_1_INJECTDBITERR_UNCONNECTED;
-  wire NLW_ram_reg_1_INJECTSBITERR_UNCONNECTED;
-  wire NLW_ram_reg_1_SBITERR_UNCONNECTED;
-  wire [31:8]NLW_ram_reg_1_DIADI_UNCONNECTED;
-  wire [31:8]NLW_ram_reg_1_DIBDI_UNCONNECTED;
-  wire [3:1]NLW_ram_reg_1_DIPADIP_UNCONNECTED;
-  wire [3:1]NLW_ram_reg_1_DIPBDIP_UNCONNECTED;
-  wire [31:8]NLW_ram_reg_1_DOADO_UNCONNECTED;
-  wire [31:8]NLW_ram_reg_1_DOBDO_UNCONNECTED;
-  wire [3:0]NLW_ram_reg_1_DOPADOP_UNCONNECTED;
-  wire [3:0]NLW_ram_reg_1_DOPBDOP_UNCONNECTED;
-  wire [7:0]NLW_ram_reg_1_ECCPARITY_UNCONNECTED;
-  wire [8:0]NLW_ram_reg_1_RDADDRECC_UNCONNECTED;
-  wire NLW_ram_reg_2_CASCADEOUTA_UNCONNECTED;
-  wire NLW_ram_reg_2_CASCADEOUTB_UNCONNECTED;
-  wire NLW_ram_reg_2_DBITERR_UNCONNECTED;
-  wire NLW_ram_reg_2_INJECTDBITERR_UNCONNECTED;
-  wire NLW_ram_reg_2_INJECTSBITERR_UNCONNECTED;
-  wire NLW_ram_reg_2_SBITERR_UNCONNECTED;
-  wire [31:8]NLW_ram_reg_2_DIADI_UNCONNECTED;
-  wire [31:8]NLW_ram_reg_2_DIBDI_UNCONNECTED;
-  wire [3:1]NLW_ram_reg_2_DIPADIP_UNCONNECTED;
-  wire [3:1]NLW_ram_reg_2_DIPBDIP_UNCONNECTED;
-  wire [31:8]NLW_ram_reg_2_DOADO_UNCONNECTED;
-  wire [31:8]NLW_ram_reg_2_DOBDO_UNCONNECTED;
-  wire [3:0]NLW_ram_reg_2_DOPADOP_UNCONNECTED;
-  wire [3:0]NLW_ram_reg_2_DOPBDOP_UNCONNECTED;
-  wire [7:0]NLW_ram_reg_2_ECCPARITY_UNCONNECTED;
-  wire [8:0]NLW_ram_reg_2_RDADDRECC_UNCONNECTED;
-  wire NLW_ram_reg_3_CASCADEOUTA_UNCONNECTED;
-  wire NLW_ram_reg_3_CASCADEOUTB_UNCONNECTED;
-  wire NLW_ram_reg_3_DBITERR_UNCONNECTED;
-  wire NLW_ram_reg_3_INJECTDBITERR_UNCONNECTED;
-  wire NLW_ram_reg_3_INJECTSBITERR_UNCONNECTED;
-  wire NLW_ram_reg_3_SBITERR_UNCONNECTED;
-  wire [31:8]NLW_ram_reg_3_DIADI_UNCONNECTED;
-  wire [31:8]NLW_ram_reg_3_DIBDI_UNCONNECTED;
-  wire [3:1]NLW_ram_reg_3_DIPADIP_UNCONNECTED;
-  wire [3:1]NLW_ram_reg_3_DIPBDIP_UNCONNECTED;
-  wire [31:8]NLW_ram_reg_3_DOADO_UNCONNECTED;
-  wire [31:8]NLW_ram_reg_3_DOBDO_UNCONNECTED;
-  wire [3:0]NLW_ram_reg_3_DOPADOP_UNCONNECTED;
-  wire [3:0]NLW_ram_reg_3_DOPBDOP_UNCONNECTED;
-  wire [7:0]NLW_ram_reg_3_ECCPARITY_UNCONNECTED;
-  wire [8:0]NLW_ram_reg_3_RDADDRECC_UNCONNECTED;
+  wire NLW_ram_reg_0_0_CASCADEOUTA_UNCONNECTED;
+  wire NLW_ram_reg_0_0_CASCADEOUTB_UNCONNECTED;
+  wire NLW_ram_reg_0_0_DBITERR_UNCONNECTED;
+  wire NLW_ram_reg_0_0_INJECTDBITERR_UNCONNECTED;
+  wire NLW_ram_reg_0_0_INJECTSBITERR_UNCONNECTED;
+  wire NLW_ram_reg_0_0_SBITERR_UNCONNECTED;
+  wire [31:4]NLW_ram_reg_0_0_DOADO_UNCONNECTED;
+  wire [31:4]NLW_ram_reg_0_0_DOBDO_UNCONNECTED;
+  wire [3:0]NLW_ram_reg_0_0_DOPADOP_UNCONNECTED;
+  wire [3:0]NLW_ram_reg_0_0_DOPBDOP_UNCONNECTED;
+  wire [7:0]NLW_ram_reg_0_0_ECCPARITY_UNCONNECTED;
+  wire [8:0]NLW_ram_reg_0_0_RDADDRECC_UNCONNECTED;
+  wire NLW_ram_reg_0_1_CASCADEOUTA_UNCONNECTED;
+  wire NLW_ram_reg_0_1_CASCADEOUTB_UNCONNECTED;
+  wire NLW_ram_reg_0_1_DBITERR_UNCONNECTED;
+  wire NLW_ram_reg_0_1_INJECTDBITERR_UNCONNECTED;
+  wire NLW_ram_reg_0_1_INJECTSBITERR_UNCONNECTED;
+  wire NLW_ram_reg_0_1_SBITERR_UNCONNECTED;
+  wire [31:4]NLW_ram_reg_0_1_DOADO_UNCONNECTED;
+  wire [31:4]NLW_ram_reg_0_1_DOBDO_UNCONNECTED;
+  wire [3:0]NLW_ram_reg_0_1_DOPADOP_UNCONNECTED;
+  wire [3:0]NLW_ram_reg_0_1_DOPBDOP_UNCONNECTED;
+  wire [7:0]NLW_ram_reg_0_1_ECCPARITY_UNCONNECTED;
+  wire [8:0]NLW_ram_reg_0_1_RDADDRECC_UNCONNECTED;
+  wire NLW_ram_reg_1_0_CASCADEOUTA_UNCONNECTED;
+  wire NLW_ram_reg_1_0_CASCADEOUTB_UNCONNECTED;
+  wire NLW_ram_reg_1_0_DBITERR_UNCONNECTED;
+  wire NLW_ram_reg_1_0_INJECTDBITERR_UNCONNECTED;
+  wire NLW_ram_reg_1_0_INJECTSBITERR_UNCONNECTED;
+  wire NLW_ram_reg_1_0_SBITERR_UNCONNECTED;
+  wire [31:4]NLW_ram_reg_1_0_DOADO_UNCONNECTED;
+  wire [31:4]NLW_ram_reg_1_0_DOBDO_UNCONNECTED;
+  wire [3:0]NLW_ram_reg_1_0_DOPADOP_UNCONNECTED;
+  wire [3:0]NLW_ram_reg_1_0_DOPBDOP_UNCONNECTED;
+  wire [7:0]NLW_ram_reg_1_0_ECCPARITY_UNCONNECTED;
+  wire [8:0]NLW_ram_reg_1_0_RDADDRECC_UNCONNECTED;
+  wire NLW_ram_reg_1_1_CASCADEOUTA_UNCONNECTED;
+  wire NLW_ram_reg_1_1_CASCADEOUTB_UNCONNECTED;
+  wire NLW_ram_reg_1_1_DBITERR_UNCONNECTED;
+  wire NLW_ram_reg_1_1_INJECTDBITERR_UNCONNECTED;
+  wire NLW_ram_reg_1_1_INJECTSBITERR_UNCONNECTED;
+  wire NLW_ram_reg_1_1_SBITERR_UNCONNECTED;
+  wire [31:4]NLW_ram_reg_1_1_DOADO_UNCONNECTED;
+  wire [31:4]NLW_ram_reg_1_1_DOBDO_UNCONNECTED;
+  wire [3:0]NLW_ram_reg_1_1_DOPADOP_UNCONNECTED;
+  wire [3:0]NLW_ram_reg_1_1_DOPBDOP_UNCONNECTED;
+  wire [7:0]NLW_ram_reg_1_1_ECCPARITY_UNCONNECTED;
+  wire [8:0]NLW_ram_reg_1_1_RDADDRECC_UNCONNECTED;
+  wire NLW_ram_reg_2_0_CASCADEOUTA_UNCONNECTED;
+  wire NLW_ram_reg_2_0_CASCADEOUTB_UNCONNECTED;
+  wire NLW_ram_reg_2_0_DBITERR_UNCONNECTED;
+  wire NLW_ram_reg_2_0_INJECTDBITERR_UNCONNECTED;
+  wire NLW_ram_reg_2_0_INJECTSBITERR_UNCONNECTED;
+  wire NLW_ram_reg_2_0_SBITERR_UNCONNECTED;
+  wire [31:4]NLW_ram_reg_2_0_DOADO_UNCONNECTED;
+  wire [31:4]NLW_ram_reg_2_0_DOBDO_UNCONNECTED;
+  wire [3:0]NLW_ram_reg_2_0_DOPADOP_UNCONNECTED;
+  wire [3:0]NLW_ram_reg_2_0_DOPBDOP_UNCONNECTED;
+  wire [7:0]NLW_ram_reg_2_0_ECCPARITY_UNCONNECTED;
+  wire [8:0]NLW_ram_reg_2_0_RDADDRECC_UNCONNECTED;
+  wire NLW_ram_reg_2_1_CASCADEOUTA_UNCONNECTED;
+  wire NLW_ram_reg_2_1_CASCADEOUTB_UNCONNECTED;
+  wire NLW_ram_reg_2_1_DBITERR_UNCONNECTED;
+  wire NLW_ram_reg_2_1_INJECTDBITERR_UNCONNECTED;
+  wire NLW_ram_reg_2_1_INJECTSBITERR_UNCONNECTED;
+  wire NLW_ram_reg_2_1_SBITERR_UNCONNECTED;
+  wire [31:4]NLW_ram_reg_2_1_DOADO_UNCONNECTED;
+  wire [31:4]NLW_ram_reg_2_1_DOBDO_UNCONNECTED;
+  wire [3:0]NLW_ram_reg_2_1_DOPADOP_UNCONNECTED;
+  wire [3:0]NLW_ram_reg_2_1_DOPBDOP_UNCONNECTED;
+  wire [7:0]NLW_ram_reg_2_1_ECCPARITY_UNCONNECTED;
+  wire [8:0]NLW_ram_reg_2_1_RDADDRECC_UNCONNECTED;
+  wire NLW_ram_reg_3_0_CASCADEOUTA_UNCONNECTED;
+  wire NLW_ram_reg_3_0_CASCADEOUTB_UNCONNECTED;
+  wire NLW_ram_reg_3_0_DBITERR_UNCONNECTED;
+  wire NLW_ram_reg_3_0_INJECTDBITERR_UNCONNECTED;
+  wire NLW_ram_reg_3_0_INJECTSBITERR_UNCONNECTED;
+  wire NLW_ram_reg_3_0_SBITERR_UNCONNECTED;
+  wire [31:4]NLW_ram_reg_3_0_DOADO_UNCONNECTED;
+  wire [31:4]NLW_ram_reg_3_0_DOBDO_UNCONNECTED;
+  wire [3:0]NLW_ram_reg_3_0_DOPADOP_UNCONNECTED;
+  wire [3:0]NLW_ram_reg_3_0_DOPBDOP_UNCONNECTED;
+  wire [7:0]NLW_ram_reg_3_0_ECCPARITY_UNCONNECTED;
+  wire [8:0]NLW_ram_reg_3_0_RDADDRECC_UNCONNECTED;
+  wire NLW_ram_reg_3_1_CASCADEOUTA_UNCONNECTED;
+  wire NLW_ram_reg_3_1_CASCADEOUTB_UNCONNECTED;
+  wire NLW_ram_reg_3_1_DBITERR_UNCONNECTED;
+  wire NLW_ram_reg_3_1_INJECTDBITERR_UNCONNECTED;
+  wire NLW_ram_reg_3_1_INJECTSBITERR_UNCONNECTED;
+  wire NLW_ram_reg_3_1_SBITERR_UNCONNECTED;
+  wire [31:4]NLW_ram_reg_3_1_DOADO_UNCONNECTED;
+  wire [31:4]NLW_ram_reg_3_1_DOBDO_UNCONNECTED;
+  wire [3:0]NLW_ram_reg_3_1_DOPADOP_UNCONNECTED;
+  wire [3:0]NLW_ram_reg_3_1_DOPBDOP_UNCONNECTED;
+  wire [7:0]NLW_ram_reg_3_1_ECCPARITY_UNCONNECTED;
+  wire [8:0]NLW_ram_reg_3_1_RDADDRECC_UNCONNECTED;
 
   assign raw_b_dout_0_sn_1 = raw_b_dout_0_sp_1;
   assign raw_b_dout_10_sn_1 = raw_b_dout_10_sp_1;
@@ -669,17 +717,113 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   assign raw_b_dout_7_sn_1 = raw_b_dout_7_sp_1;
   assign raw_b_dout_8_sn_1 = raw_b_dout_8_sp_1;
   assign raw_b_dout_9_sn_1 = raw_b_dout_9_sp_1;
-  (* \MEM.PORTA.DATA_BIT_LAYOUT  = "p0_d8" *) 
-  (* \MEM.PORTB.DATA_BIT_LAYOUT  = "p0_d8" *) 
-  (* METHODOLOGY_DRC_VIOS = "{SYNTH-6 {cell *THIS*}} {SYNTH-7 {cell *THIS*}}" *) 
-  (* RTL_RAM_BITS = "131072" *) 
+  (* \MEM.PORTA.DATA_BIT_LAYOUT  = "p0_d4" *) 
+  (* \MEM.PORTB.DATA_BIT_LAYOUT  = "p0_d4" *) 
+  (* METHODOLOGY_DRC_VIOS = "{SYNTH-15 {cell *THIS*} {string {address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired.}}} {SYNTH-6 {cell *THIS*}} {SYNTH-7 {cell *THIS*}}" *) 
+  (* RTL_RAM_BITS = "262144" *) 
   (* RTL_RAM_NAME = "design_1_muxed_dual_port_ram_0_0/inst/ram_reg" *) 
   (* RTL_RAM_STYLE = "auto" *) 
   (* RTL_RAM_TYPE = "RAM_TDP" *) 
   (* ram_addr_begin = "0" *) 
-  (* ram_addr_end = "4095" *) 
+  (* ram_addr_end = "8191" *) 
   (* ram_offset = "0" *) 
   (* ram_slice_begin = "0" *) 
+  (* ram_slice_end = "3" *) 
+  RAMB36E1 #(
+    .DOA_REG(0),
+    .DOB_REG(0),
+    .EN_ECC_READ("FALSE"),
+    .EN_ECC_WRITE("FALSE"),
+    .INIT_A(36'h000000000),
+    .INIT_B(36'h000000000),
+    .RAM_EXTENSION_A("NONE"),
+    .RAM_EXTENSION_B("NONE"),
+    .RAM_MODE("TDP"),
+    .RDADDR_COLLISION_HWCONFIG("DELAYED_WRITE"),
+    .READ_WIDTH_A(4),
+    .READ_WIDTH_B(4),
+    .RSTREG_PRIORITY_A("RSTREG"),
+    .RSTREG_PRIORITY_B("RSTREG"),
+    .SIM_COLLISION_CHECK("ALL"),
+    .SIM_DEVICE("7SERIES"),
+    .SRVAL_A(36'h000000000),
+    .SRVAL_B(36'h000000000),
+    .WRITE_MODE_A("READ_FIRST"),
+    .WRITE_MODE_B("READ_FIRST"),
+    .WRITE_WIDTH_A(4),
+    .WRITE_WIDTH_B(4)) 
+    ram_reg_0_0
+       (.ADDRARDADDR({1'b1,port_b_addr,1'b1,1'b1}),
+        .ADDRBWRADDR({1'b1,axi_a_addr,1'b1,1'b1}),
+        .CASCADEINA(1'b1),
+        .CASCADEINB(1'b1),
+        .CASCADEOUTA(NLW_ram_reg_0_0_CASCADEOUTA_UNCONNECTED),
+        .CASCADEOUTB(NLW_ram_reg_0_0_CASCADEOUTB_UNCONNECTED),
+        .CLKARDCLK(clk),
+        .CLKBWRCLK(clk),
+        .DBITERR(NLW_ram_reg_0_0_DBITERR_UNCONNECTED),
+        .DIADI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,port_b_din[3:0]}),
+        .DIBDI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_a_din[3:0]}),
+        .DIPADIP({1'b0,1'b0,1'b0,1'b0}),
+        .DIPBDIP({1'b0,1'b0,1'b0,1'b0}),
+        .DOADO({NLW_ram_reg_0_0_DOADO_UNCONNECTED[31:4],DOADO}),
+        .DOBDO({NLW_ram_reg_0_0_DOBDO_UNCONNECTED[31:4],axi_a_dout[3:0]}),
+        .DOPADOP(NLW_ram_reg_0_0_DOPADOP_UNCONNECTED[3:0]),
+        .DOPBDOP(NLW_ram_reg_0_0_DOPBDOP_UNCONNECTED[3:0]),
+        .ECCPARITY(NLW_ram_reg_0_0_ECCPARITY_UNCONNECTED[7:0]),
+        .ENARDEN(1'b1),
+        .ENBWREN(axi_a_en),
+        .INJECTDBITERR(NLW_ram_reg_0_0_INJECTDBITERR_UNCONNECTED),
+        .INJECTSBITERR(NLW_ram_reg_0_0_INJECTSBITERR_UNCONNECTED),
+        .RDADDRECC(NLW_ram_reg_0_0_RDADDRECC_UNCONNECTED[8:0]),
+        .REGCEAREGCE(1'b0),
+        .REGCEB(1'b0),
+        .RSTRAMARSTRAM(1'b0),
+        .RSTRAMB(1'b0),
+        .RSTREGARSTREG(1'b0),
+        .RSTREGB(1'b0),
+        .SBITERR(NLW_ram_reg_0_0_SBITERR_UNCONNECTED),
+        .WEA({p_3_in[0],p_3_in[0],p_3_in[0],p_3_in[0]}),
+        .WEBWE({1'b0,1'b0,1'b0,1'b0,axi_a_we[0],axi_a_we[0],axi_a_we[0],axi_a_we[0]}));
+  LUT3 #(
+    .INIT(8'hAC)) 
+    ram_reg_0_0_i_1
+       (.I0(raw_b_din[3]),
+        .I1(axi_b_din[3]),
+        .I2(mode_pin),
+        .O(port_b_din[3]));
+  LUT3 #(
+    .INIT(8'hAC)) 
+    ram_reg_0_0_i_2
+       (.I0(raw_b_din[2]),
+        .I1(axi_b_din[2]),
+        .I2(mode_pin),
+        .O(port_b_din[2]));
+  LUT3 #(
+    .INIT(8'hAC)) 
+    ram_reg_0_0_i_3
+       (.I0(raw_b_din[1]),
+        .I1(axi_b_din[1]),
+        .I2(mode_pin),
+        .O(port_b_din[1]));
+  LUT3 #(
+    .INIT(8'hAC)) 
+    ram_reg_0_0_i_4
+       (.I0(raw_b_din[0]),
+        .I1(axi_b_din[0]),
+        .I2(mode_pin),
+        .O(port_b_din[0]));
+  (* \MEM.PORTA.DATA_BIT_LAYOUT  = "p0_d4" *) 
+  (* \MEM.PORTB.DATA_BIT_LAYOUT  = "p0_d4" *) 
+  (* METHODOLOGY_DRC_VIOS = "{SYNTH-15 {cell *THIS*} {string {address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired.}}} {SYNTH-6 {cell *THIS*}} {SYNTH-7 {cell *THIS*}}" *) 
+  (* RTL_RAM_BITS = "262144" *) 
+  (* RTL_RAM_NAME = "design_1_muxed_dual_port_ram_0_0/inst/ram_reg" *) 
+  (* RTL_RAM_STYLE = "auto" *) 
+  (* RTL_RAM_TYPE = "RAM_TDP" *) 
+  (* ram_addr_begin = "0" *) 
+  (* ram_addr_end = "8191" *) 
+  (* ram_offset = "0" *) 
+  (* ram_slice_begin = "4" *) 
   (* ram_slice_end = "7" *) 
   RAMB36E1 #(
     .DOA_REG(0),
@@ -692,8 +836,8 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
     .RAM_EXTENSION_B("NONE"),
     .RAM_MODE("TDP"),
     .RDADDR_COLLISION_HWCONFIG("DELAYED_WRITE"),
-    .READ_WIDTH_A(9),
-    .READ_WIDTH_B(9),
+    .READ_WIDTH_A(4),
+    .READ_WIDTH_B(4),
     .RSTREG_PRIORITY_A("RSTREG"),
     .RSTREG_PRIORITY_B("RSTREG"),
     .SIM_COLLISION_CHECK("ALL"),
@@ -702,117 +846,185 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
     .SRVAL_B(36'h000000000),
     .WRITE_MODE_A("READ_FIRST"),
     .WRITE_MODE_B("READ_FIRST"),
-    .WRITE_WIDTH_A(9),
-    .WRITE_WIDTH_B(9)) 
-    ram_reg_0
-       (.ADDRARDADDR({1'b1,port_b_addr,1'b1,1'b1,1'b1}),
-        .ADDRBWRADDR({1'b1,axi_a_addr,1'b1,1'b1,1'b1}),
+    .WRITE_WIDTH_A(4),
+    .WRITE_WIDTH_B(4)) 
+    ram_reg_0_1
+       (.ADDRARDADDR({1'b1,port_b_addr,1'b1,1'b1}),
+        .ADDRBWRADDR({1'b1,axi_a_addr,1'b1,1'b1}),
         .CASCADEINA(1'b1),
         .CASCADEINB(1'b1),
-        .CASCADEOUTA(NLW_ram_reg_0_CASCADEOUTA_UNCONNECTED),
-        .CASCADEOUTB(NLW_ram_reg_0_CASCADEOUTB_UNCONNECTED),
+        .CASCADEOUTA(NLW_ram_reg_0_1_CASCADEOUTA_UNCONNECTED),
+        .CASCADEOUTB(NLW_ram_reg_0_1_CASCADEOUTB_UNCONNECTED),
         .CLKARDCLK(clk),
         .CLKBWRCLK(clk),
-        .DBITERR(NLW_ram_reg_0_DBITERR_UNCONNECTED),
-        .DIADI({NLW_ram_reg_0_DIADI_UNCONNECTED[31:8],port_b_din[7:0]}),
-        .DIBDI({NLW_ram_reg_0_DIBDI_UNCONNECTED[31:8],axi_a_din[7:0]}),
-        .DIPADIP({NLW_ram_reg_0_DIPADIP_UNCONNECTED[3:1],1'b0}),
-        .DIPBDIP({NLW_ram_reg_0_DIPBDIP_UNCONNECTED[3:1],1'b0}),
-        .DOADO({NLW_ram_reg_0_DOADO_UNCONNECTED[31:8],DOADO}),
-        .DOBDO({NLW_ram_reg_0_DOBDO_UNCONNECTED[31:8],axi_a_dout[7:0]}),
-        .DOPADOP(NLW_ram_reg_0_DOPADOP_UNCONNECTED[3:0]),
-        .DOPBDOP(NLW_ram_reg_0_DOPBDOP_UNCONNECTED[3:0]),
-        .ECCPARITY(NLW_ram_reg_0_ECCPARITY_UNCONNECTED[7:0]),
+        .DBITERR(NLW_ram_reg_0_1_DBITERR_UNCONNECTED),
+        .DIADI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,port_b_din[7:4]}),
+        .DIBDI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_a_din[7:4]}),
+        .DIPADIP({1'b0,1'b0,1'b0,1'b0}),
+        .DIPBDIP({1'b0,1'b0,1'b0,1'b0}),
+        .DOADO({NLW_ram_reg_0_1_DOADO_UNCONNECTED[31:4],ram_reg_0_1_0}),
+        .DOBDO({NLW_ram_reg_0_1_DOBDO_UNCONNECTED[31:4],axi_a_dout[7:4]}),
+        .DOPADOP(NLW_ram_reg_0_1_DOPADOP_UNCONNECTED[3:0]),
+        .DOPBDOP(NLW_ram_reg_0_1_DOPBDOP_UNCONNECTED[3:0]),
+        .ECCPARITY(NLW_ram_reg_0_1_ECCPARITY_UNCONNECTED[7:0]),
         .ENARDEN(1'b1),
         .ENBWREN(axi_a_en),
-        .INJECTDBITERR(NLW_ram_reg_0_INJECTDBITERR_UNCONNECTED),
-        .INJECTSBITERR(NLW_ram_reg_0_INJECTSBITERR_UNCONNECTED),
-        .RDADDRECC(NLW_ram_reg_0_RDADDRECC_UNCONNECTED[8:0]),
+        .INJECTDBITERR(NLW_ram_reg_0_1_INJECTDBITERR_UNCONNECTED),
+        .INJECTSBITERR(NLW_ram_reg_0_1_INJECTSBITERR_UNCONNECTED),
+        .RDADDRECC(NLW_ram_reg_0_1_RDADDRECC_UNCONNECTED[8:0]),
         .REGCEAREGCE(1'b0),
         .REGCEB(1'b0),
         .RSTRAMARSTRAM(1'b0),
         .RSTRAMB(1'b0),
         .RSTREGARSTREG(1'b0),
         .RSTREGB(1'b0),
-        .SBITERR(NLW_ram_reg_0_SBITERR_UNCONNECTED),
-        .WEA({1'b0,1'b0,1'b0,p_3_in[0]}),
-        .WEBWE({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_a_we[0]}));
+        .SBITERR(NLW_ram_reg_0_1_SBITERR_UNCONNECTED),
+        .WEA({p_3_in[0],p_3_in[0],p_3_in[0],p_3_in[0]}),
+        .WEBWE({1'b0,1'b0,1'b0,1'b0,axi_a_we[0],axi_a_we[0],axi_a_we[0],axi_a_we[0]}));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_0_i_1
+    ram_reg_0_1_i_1
        (.I0(raw_b_din[7]),
         .I1(axi_b_din[7]),
         .I2(mode_pin),
         .O(port_b_din[7]));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_0_i_2
+    ram_reg_0_1_i_2
        (.I0(raw_b_din[6]),
         .I1(axi_b_din[6]),
         .I2(mode_pin),
         .O(port_b_din[6]));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_0_i_3
+    ram_reg_0_1_i_3
        (.I0(raw_b_din[5]),
         .I1(axi_b_din[5]),
         .I2(mode_pin),
         .O(port_b_din[5]));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_0_i_4
+    ram_reg_0_1_i_4
        (.I0(raw_b_din[4]),
         .I1(axi_b_din[4]),
         .I2(mode_pin),
         .O(port_b_din[4]));
-  LUT3 #(
-    .INIT(8'hAC)) 
-    ram_reg_0_i_5
-       (.I0(raw_b_din[3]),
-        .I1(axi_b_din[3]),
-        .I2(mode_pin),
-        .O(port_b_din[3]));
-  LUT3 #(
-    .INIT(8'hAC)) 
-    ram_reg_0_i_6
-       (.I0(raw_b_din[2]),
-        .I1(axi_b_din[2]),
-        .I2(mode_pin),
-        .O(port_b_din[2]));
-  LUT3 #(
-    .INIT(8'hAC)) 
-    ram_reg_0_i_7
-       (.I0(raw_b_din[1]),
-        .I1(axi_b_din[1]),
-        .I2(mode_pin),
-        .O(port_b_din[1]));
-  LUT3 #(
-    .INIT(8'hAC)) 
-    ram_reg_0_i_8
-       (.I0(raw_b_din[0]),
-        .I1(axi_b_din[0]),
-        .I2(mode_pin),
-        .O(port_b_din[0]));
   LUT5 #(
     .INIT(32'hCCA000A0)) 
-    ram_reg_0_i_9
+    ram_reg_0_1_i_5
        (.I0(axi_b_we[0]),
         .I1(raw_b_we[0]),
         .I2(axi_b_en),
         .I3(mode_pin),
         .I4(raw_b_en),
         .O(p_3_in[0]));
-  (* \MEM.PORTA.DATA_BIT_LAYOUT  = "p0_d8" *) 
-  (* \MEM.PORTB.DATA_BIT_LAYOUT  = "p0_d8" *) 
-  (* METHODOLOGY_DRC_VIOS = "{SYNTH-6 {cell *THIS*}} {SYNTH-7 {cell *THIS*}}" *) 
-  (* RTL_RAM_BITS = "131072" *) 
+  (* \MEM.PORTA.DATA_BIT_LAYOUT  = "p0_d4" *) 
+  (* \MEM.PORTB.DATA_BIT_LAYOUT  = "p0_d4" *) 
+  (* METHODOLOGY_DRC_VIOS = "{SYNTH-15 {cell *THIS*} {string {address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired.}}} {SYNTH-6 {cell *THIS*}} {SYNTH-7 {cell *THIS*}}" *) 
+  (* RTL_RAM_BITS = "262144" *) 
   (* RTL_RAM_NAME = "design_1_muxed_dual_port_ram_0_0/inst/ram_reg" *) 
   (* RTL_RAM_STYLE = "auto" *) 
   (* RTL_RAM_TYPE = "RAM_TDP" *) 
   (* ram_addr_begin = "0" *) 
-  (* ram_addr_end = "4095" *) 
+  (* ram_addr_end = "8191" *) 
   (* ram_offset = "0" *) 
   (* ram_slice_begin = "8" *) 
+  (* ram_slice_end = "11" *) 
+  RAMB36E1 #(
+    .DOA_REG(0),
+    .DOB_REG(0),
+    .EN_ECC_READ("FALSE"),
+    .EN_ECC_WRITE("FALSE"),
+    .INIT_A(36'h000000000),
+    .INIT_B(36'h000000000),
+    .RAM_EXTENSION_A("NONE"),
+    .RAM_EXTENSION_B("NONE"),
+    .RAM_MODE("TDP"),
+    .RDADDR_COLLISION_HWCONFIG("DELAYED_WRITE"),
+    .READ_WIDTH_A(4),
+    .READ_WIDTH_B(4),
+    .RSTREG_PRIORITY_A("RSTREG"),
+    .RSTREG_PRIORITY_B("RSTREG"),
+    .SIM_COLLISION_CHECK("ALL"),
+    .SIM_DEVICE("7SERIES"),
+    .SRVAL_A(36'h000000000),
+    .SRVAL_B(36'h000000000),
+    .WRITE_MODE_A("READ_FIRST"),
+    .WRITE_MODE_B("READ_FIRST"),
+    .WRITE_WIDTH_A(4),
+    .WRITE_WIDTH_B(4)) 
+    ram_reg_1_0
+       (.ADDRARDADDR({1'b1,port_b_addr,1'b1,1'b1}),
+        .ADDRBWRADDR({1'b1,axi_a_addr,1'b1,1'b1}),
+        .CASCADEINA(1'b1),
+        .CASCADEINB(1'b1),
+        .CASCADEOUTA(NLW_ram_reg_1_0_CASCADEOUTA_UNCONNECTED),
+        .CASCADEOUTB(NLW_ram_reg_1_0_CASCADEOUTB_UNCONNECTED),
+        .CLKARDCLK(clk),
+        .CLKBWRCLK(clk),
+        .DBITERR(NLW_ram_reg_1_0_DBITERR_UNCONNECTED),
+        .DIADI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,port_b_din[11:8]}),
+        .DIBDI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_a_din[11:8]}),
+        .DIPADIP({1'b0,1'b0,1'b0,1'b0}),
+        .DIPBDIP({1'b0,1'b0,1'b0,1'b0}),
+        .DOADO({NLW_ram_reg_1_0_DOADO_UNCONNECTED[31:4],ram_reg_1_0_0}),
+        .DOBDO({NLW_ram_reg_1_0_DOBDO_UNCONNECTED[31:4],axi_a_dout[11:8]}),
+        .DOPADOP(NLW_ram_reg_1_0_DOPADOP_UNCONNECTED[3:0]),
+        .DOPBDOP(NLW_ram_reg_1_0_DOPBDOP_UNCONNECTED[3:0]),
+        .ECCPARITY(NLW_ram_reg_1_0_ECCPARITY_UNCONNECTED[7:0]),
+        .ENARDEN(1'b1),
+        .ENBWREN(axi_a_en),
+        .INJECTDBITERR(NLW_ram_reg_1_0_INJECTDBITERR_UNCONNECTED),
+        .INJECTSBITERR(NLW_ram_reg_1_0_INJECTSBITERR_UNCONNECTED),
+        .RDADDRECC(NLW_ram_reg_1_0_RDADDRECC_UNCONNECTED[8:0]),
+        .REGCEAREGCE(1'b0),
+        .REGCEB(1'b0),
+        .RSTRAMARSTRAM(1'b0),
+        .RSTRAMB(1'b0),
+        .RSTREGARSTREG(1'b0),
+        .RSTREGB(1'b0),
+        .SBITERR(NLW_ram_reg_1_0_SBITERR_UNCONNECTED),
+        .WEA({p_3_in[8],p_3_in[8],p_3_in[8],p_3_in[8]}),
+        .WEBWE({1'b0,1'b0,1'b0,1'b0,axi_a_we[1],axi_a_we[1],axi_a_we[1],axi_a_we[1]}));
+  LUT3 #(
+    .INIT(8'hAC)) 
+    ram_reg_1_0_i_1
+       (.I0(raw_b_din[11]),
+        .I1(axi_b_din[11]),
+        .I2(mode_pin),
+        .O(port_b_din[11]));
+  LUT3 #(
+    .INIT(8'hAC)) 
+    ram_reg_1_0_i_2
+       (.I0(raw_b_din[10]),
+        .I1(axi_b_din[10]),
+        .I2(mode_pin),
+        .O(port_b_din[10]));
+  LUT3 #(
+    .INIT(8'hAC)) 
+    ram_reg_1_0_i_3
+       (.I0(raw_b_din[9]),
+        .I1(axi_b_din[9]),
+        .I2(mode_pin),
+        .O(port_b_din[9]));
+  LUT3 #(
+    .INIT(8'hAC)) 
+    ram_reg_1_0_i_4
+       (.I0(raw_b_din[8]),
+        .I1(axi_b_din[8]),
+        .I2(mode_pin),
+        .O(port_b_din[8]));
+  (* \MEM.PORTA.DATA_BIT_LAYOUT  = "p0_d4" *) 
+  (* \MEM.PORTB.DATA_BIT_LAYOUT  = "p0_d4" *) 
+  (* METHODOLOGY_DRC_VIOS = "{SYNTH-15 {cell *THIS*} {string {address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired.}}} {SYNTH-6 {cell *THIS*}} {SYNTH-7 {cell *THIS*}}" *) 
+  (* RTL_RAM_BITS = "262144" *) 
+  (* RTL_RAM_NAME = "design_1_muxed_dual_port_ram_0_0/inst/ram_reg" *) 
+  (* RTL_RAM_STYLE = "auto" *) 
+  (* RTL_RAM_TYPE = "RAM_TDP" *) 
+  (* ram_addr_begin = "0" *) 
+  (* ram_addr_end = "8191" *) 
+  (* ram_offset = "0" *) 
+  (* ram_slice_begin = "12" *) 
   (* ram_slice_end = "15" *) 
   RAMB36E1 #(
     .DOA_REG(0),
@@ -825,8 +1037,8 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
     .RAM_EXTENSION_B("NONE"),
     .RAM_MODE("TDP"),
     .RDADDR_COLLISION_HWCONFIG("DELAYED_WRITE"),
-    .READ_WIDTH_A(9),
-    .READ_WIDTH_B(9),
+    .READ_WIDTH_A(4),
+    .READ_WIDTH_B(4),
     .RSTREG_PRIORITY_A("RSTREG"),
     .RSTREG_PRIORITY_B("RSTREG"),
     .SIM_COLLISION_CHECK("ALL"),
@@ -835,117 +1047,185 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
     .SRVAL_B(36'h000000000),
     .WRITE_MODE_A("READ_FIRST"),
     .WRITE_MODE_B("READ_FIRST"),
-    .WRITE_WIDTH_A(9),
-    .WRITE_WIDTH_B(9)) 
-    ram_reg_1
-       (.ADDRARDADDR({1'b1,port_b_addr,1'b1,1'b1,1'b1}),
-        .ADDRBWRADDR({1'b1,axi_a_addr,1'b1,1'b1,1'b1}),
+    .WRITE_WIDTH_A(4),
+    .WRITE_WIDTH_B(4)) 
+    ram_reg_1_1
+       (.ADDRARDADDR({1'b1,port_b_addr,1'b1,1'b1}),
+        .ADDRBWRADDR({1'b1,axi_a_addr,1'b1,1'b1}),
         .CASCADEINA(1'b1),
         .CASCADEINB(1'b1),
-        .CASCADEOUTA(NLW_ram_reg_1_CASCADEOUTA_UNCONNECTED),
-        .CASCADEOUTB(NLW_ram_reg_1_CASCADEOUTB_UNCONNECTED),
+        .CASCADEOUTA(NLW_ram_reg_1_1_CASCADEOUTA_UNCONNECTED),
+        .CASCADEOUTB(NLW_ram_reg_1_1_CASCADEOUTB_UNCONNECTED),
         .CLKARDCLK(clk),
         .CLKBWRCLK(clk),
-        .DBITERR(NLW_ram_reg_1_DBITERR_UNCONNECTED),
-        .DIADI({NLW_ram_reg_1_DIADI_UNCONNECTED[31:8],port_b_din[15:8]}),
-        .DIBDI({NLW_ram_reg_1_DIBDI_UNCONNECTED[31:8],axi_a_din[15:8]}),
-        .DIPADIP({NLW_ram_reg_1_DIPADIP_UNCONNECTED[3:1],1'b0}),
-        .DIPBDIP({NLW_ram_reg_1_DIPBDIP_UNCONNECTED[3:1],1'b0}),
-        .DOADO({NLW_ram_reg_1_DOADO_UNCONNECTED[31:8],ram_reg_1_0}),
-        .DOBDO({NLW_ram_reg_1_DOBDO_UNCONNECTED[31:8],axi_a_dout[15:8]}),
-        .DOPADOP(NLW_ram_reg_1_DOPADOP_UNCONNECTED[3:0]),
-        .DOPBDOP(NLW_ram_reg_1_DOPBDOP_UNCONNECTED[3:0]),
-        .ECCPARITY(NLW_ram_reg_1_ECCPARITY_UNCONNECTED[7:0]),
+        .DBITERR(NLW_ram_reg_1_1_DBITERR_UNCONNECTED),
+        .DIADI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,port_b_din[15:12]}),
+        .DIBDI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_a_din[15:12]}),
+        .DIPADIP({1'b0,1'b0,1'b0,1'b0}),
+        .DIPBDIP({1'b0,1'b0,1'b0,1'b0}),
+        .DOADO({NLW_ram_reg_1_1_DOADO_UNCONNECTED[31:4],ram_reg_1_1_0}),
+        .DOBDO({NLW_ram_reg_1_1_DOBDO_UNCONNECTED[31:4],axi_a_dout[15:12]}),
+        .DOPADOP(NLW_ram_reg_1_1_DOPADOP_UNCONNECTED[3:0]),
+        .DOPBDOP(NLW_ram_reg_1_1_DOPBDOP_UNCONNECTED[3:0]),
+        .ECCPARITY(NLW_ram_reg_1_1_ECCPARITY_UNCONNECTED[7:0]),
         .ENARDEN(1'b1),
         .ENBWREN(axi_a_en),
-        .INJECTDBITERR(NLW_ram_reg_1_INJECTDBITERR_UNCONNECTED),
-        .INJECTSBITERR(NLW_ram_reg_1_INJECTSBITERR_UNCONNECTED),
-        .RDADDRECC(NLW_ram_reg_1_RDADDRECC_UNCONNECTED[8:0]),
+        .INJECTDBITERR(NLW_ram_reg_1_1_INJECTDBITERR_UNCONNECTED),
+        .INJECTSBITERR(NLW_ram_reg_1_1_INJECTSBITERR_UNCONNECTED),
+        .RDADDRECC(NLW_ram_reg_1_1_RDADDRECC_UNCONNECTED[8:0]),
         .REGCEAREGCE(1'b0),
         .REGCEB(1'b0),
         .RSTRAMARSTRAM(1'b0),
         .RSTRAMB(1'b0),
         .RSTREGARSTREG(1'b0),
         .RSTREGB(1'b0),
-        .SBITERR(NLW_ram_reg_1_SBITERR_UNCONNECTED),
-        .WEA({1'b0,1'b0,1'b0,p_3_in[8]}),
-        .WEBWE({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_a_we[1]}));
+        .SBITERR(NLW_ram_reg_1_1_SBITERR_UNCONNECTED),
+        .WEA({p_3_in[8],p_3_in[8],p_3_in[8],p_3_in[8]}),
+        .WEBWE({1'b0,1'b0,1'b0,1'b0,axi_a_we[1],axi_a_we[1],axi_a_we[1],axi_a_we[1]}));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_1_i_1
+    ram_reg_1_1_i_1
        (.I0(raw_b_din[15]),
         .I1(axi_b_din[15]),
         .I2(mode_pin),
         .O(port_b_din[15]));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_1_i_2
+    ram_reg_1_1_i_2
        (.I0(raw_b_din[14]),
         .I1(axi_b_din[14]),
         .I2(mode_pin),
         .O(port_b_din[14]));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_1_i_3
+    ram_reg_1_1_i_3
        (.I0(raw_b_din[13]),
         .I1(axi_b_din[13]),
         .I2(mode_pin),
         .O(port_b_din[13]));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_1_i_4
+    ram_reg_1_1_i_4
        (.I0(raw_b_din[12]),
         .I1(axi_b_din[12]),
         .I2(mode_pin),
         .O(port_b_din[12]));
-  LUT3 #(
-    .INIT(8'hAC)) 
-    ram_reg_1_i_5
-       (.I0(raw_b_din[11]),
-        .I1(axi_b_din[11]),
-        .I2(mode_pin),
-        .O(port_b_din[11]));
-  LUT3 #(
-    .INIT(8'hAC)) 
-    ram_reg_1_i_6
-       (.I0(raw_b_din[10]),
-        .I1(axi_b_din[10]),
-        .I2(mode_pin),
-        .O(port_b_din[10]));
-  LUT3 #(
-    .INIT(8'hAC)) 
-    ram_reg_1_i_7
-       (.I0(raw_b_din[9]),
-        .I1(axi_b_din[9]),
-        .I2(mode_pin),
-        .O(port_b_din[9]));
-  LUT3 #(
-    .INIT(8'hAC)) 
-    ram_reg_1_i_8
-       (.I0(raw_b_din[8]),
-        .I1(axi_b_din[8]),
-        .I2(mode_pin),
-        .O(port_b_din[8]));
   LUT5 #(
     .INIT(32'hCCA000A0)) 
-    ram_reg_1_i_9
+    ram_reg_1_1_i_5
        (.I0(axi_b_we[1]),
         .I1(raw_b_we[1]),
         .I2(axi_b_en),
         .I3(mode_pin),
         .I4(raw_b_en),
         .O(p_3_in[8]));
-  (* \MEM.PORTA.DATA_BIT_LAYOUT  = "p0_d8" *) 
-  (* \MEM.PORTB.DATA_BIT_LAYOUT  = "p0_d8" *) 
-  (* METHODOLOGY_DRC_VIOS = "{SYNTH-6 {cell *THIS*}} {SYNTH-7 {cell *THIS*}}" *) 
-  (* RTL_RAM_BITS = "131072" *) 
+  (* \MEM.PORTA.DATA_BIT_LAYOUT  = "p0_d4" *) 
+  (* \MEM.PORTB.DATA_BIT_LAYOUT  = "p0_d4" *) 
+  (* METHODOLOGY_DRC_VIOS = "{SYNTH-15 {cell *THIS*} {string {address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired.}}} {SYNTH-6 {cell *THIS*}} {SYNTH-7 {cell *THIS*}}" *) 
+  (* RTL_RAM_BITS = "262144" *) 
   (* RTL_RAM_NAME = "design_1_muxed_dual_port_ram_0_0/inst/ram_reg" *) 
   (* RTL_RAM_STYLE = "auto" *) 
   (* RTL_RAM_TYPE = "RAM_TDP" *) 
   (* ram_addr_begin = "0" *) 
-  (* ram_addr_end = "4095" *) 
+  (* ram_addr_end = "8191" *) 
   (* ram_offset = "0" *) 
   (* ram_slice_begin = "16" *) 
+  (* ram_slice_end = "19" *) 
+  RAMB36E1 #(
+    .DOA_REG(0),
+    .DOB_REG(0),
+    .EN_ECC_READ("FALSE"),
+    .EN_ECC_WRITE("FALSE"),
+    .INIT_A(36'h000000000),
+    .INIT_B(36'h000000000),
+    .RAM_EXTENSION_A("NONE"),
+    .RAM_EXTENSION_B("NONE"),
+    .RAM_MODE("TDP"),
+    .RDADDR_COLLISION_HWCONFIG("DELAYED_WRITE"),
+    .READ_WIDTH_A(4),
+    .READ_WIDTH_B(4),
+    .RSTREG_PRIORITY_A("RSTREG"),
+    .RSTREG_PRIORITY_B("RSTREG"),
+    .SIM_COLLISION_CHECK("ALL"),
+    .SIM_DEVICE("7SERIES"),
+    .SRVAL_A(36'h000000000),
+    .SRVAL_B(36'h000000000),
+    .WRITE_MODE_A("READ_FIRST"),
+    .WRITE_MODE_B("READ_FIRST"),
+    .WRITE_WIDTH_A(4),
+    .WRITE_WIDTH_B(4)) 
+    ram_reg_2_0
+       (.ADDRARDADDR({1'b1,port_b_addr,1'b1,1'b1}),
+        .ADDRBWRADDR({1'b1,axi_a_addr,1'b1,1'b1}),
+        .CASCADEINA(1'b1),
+        .CASCADEINB(1'b1),
+        .CASCADEOUTA(NLW_ram_reg_2_0_CASCADEOUTA_UNCONNECTED),
+        .CASCADEOUTB(NLW_ram_reg_2_0_CASCADEOUTB_UNCONNECTED),
+        .CLKARDCLK(clk),
+        .CLKBWRCLK(clk),
+        .DBITERR(NLW_ram_reg_2_0_DBITERR_UNCONNECTED),
+        .DIADI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,port_b_din[19:16]}),
+        .DIBDI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_a_din[19:16]}),
+        .DIPADIP({1'b0,1'b0,1'b0,1'b0}),
+        .DIPBDIP({1'b0,1'b0,1'b0,1'b0}),
+        .DOADO({NLW_ram_reg_2_0_DOADO_UNCONNECTED[31:4],ram_reg_2_0_0}),
+        .DOBDO({NLW_ram_reg_2_0_DOBDO_UNCONNECTED[31:4],axi_a_dout[19:16]}),
+        .DOPADOP(NLW_ram_reg_2_0_DOPADOP_UNCONNECTED[3:0]),
+        .DOPBDOP(NLW_ram_reg_2_0_DOPBDOP_UNCONNECTED[3:0]),
+        .ECCPARITY(NLW_ram_reg_2_0_ECCPARITY_UNCONNECTED[7:0]),
+        .ENARDEN(1'b1),
+        .ENBWREN(axi_a_en),
+        .INJECTDBITERR(NLW_ram_reg_2_0_INJECTDBITERR_UNCONNECTED),
+        .INJECTSBITERR(NLW_ram_reg_2_0_INJECTSBITERR_UNCONNECTED),
+        .RDADDRECC(NLW_ram_reg_2_0_RDADDRECC_UNCONNECTED[8:0]),
+        .REGCEAREGCE(1'b0),
+        .REGCEB(1'b0),
+        .RSTRAMARSTRAM(1'b0),
+        .RSTRAMB(1'b0),
+        .RSTREGARSTREG(1'b0),
+        .RSTREGB(1'b0),
+        .SBITERR(NLW_ram_reg_2_0_SBITERR_UNCONNECTED),
+        .WEA({p_3_in[16],p_3_in[16],p_3_in[16],p_3_in[16]}),
+        .WEBWE({1'b0,1'b0,1'b0,1'b0,axi_a_we[2],axi_a_we[2],axi_a_we[2],axi_a_we[2]}));
+  LUT3 #(
+    .INIT(8'hAC)) 
+    ram_reg_2_0_i_1
+       (.I0(raw_b_din[19]),
+        .I1(axi_b_din[19]),
+        .I2(mode_pin),
+        .O(port_b_din[19]));
+  LUT3 #(
+    .INIT(8'hAC)) 
+    ram_reg_2_0_i_2
+       (.I0(raw_b_din[18]),
+        .I1(axi_b_din[18]),
+        .I2(mode_pin),
+        .O(port_b_din[18]));
+  LUT3 #(
+    .INIT(8'hAC)) 
+    ram_reg_2_0_i_3
+       (.I0(raw_b_din[17]),
+        .I1(axi_b_din[17]),
+        .I2(mode_pin),
+        .O(port_b_din[17]));
+  LUT3 #(
+    .INIT(8'hAC)) 
+    ram_reg_2_0_i_4
+       (.I0(raw_b_din[16]),
+        .I1(axi_b_din[16]),
+        .I2(mode_pin),
+        .O(port_b_din[16]));
+  (* \MEM.PORTA.DATA_BIT_LAYOUT  = "p0_d4" *) 
+  (* \MEM.PORTB.DATA_BIT_LAYOUT  = "p0_d4" *) 
+  (* METHODOLOGY_DRC_VIOS = "{SYNTH-15 {cell *THIS*} {string {address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired.}}} {SYNTH-6 {cell *THIS*}} {SYNTH-7 {cell *THIS*}}" *) 
+  (* RTL_RAM_BITS = "262144" *) 
+  (* RTL_RAM_NAME = "design_1_muxed_dual_port_ram_0_0/inst/ram_reg" *) 
+  (* RTL_RAM_STYLE = "auto" *) 
+  (* RTL_RAM_TYPE = "RAM_TDP" *) 
+  (* ram_addr_begin = "0" *) 
+  (* ram_addr_end = "8191" *) 
+  (* ram_offset = "0" *) 
+  (* ram_slice_begin = "20" *) 
   (* ram_slice_end = "23" *) 
   RAMB36E1 #(
     .DOA_REG(0),
@@ -958,8 +1238,8 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
     .RAM_EXTENSION_B("NONE"),
     .RAM_MODE("TDP"),
     .RDADDR_COLLISION_HWCONFIG("DELAYED_WRITE"),
-    .READ_WIDTH_A(9),
-    .READ_WIDTH_B(9),
+    .READ_WIDTH_A(4),
+    .READ_WIDTH_B(4),
     .RSTREG_PRIORITY_A("RSTREG"),
     .RSTREG_PRIORITY_B("RSTREG"),
     .SIM_COLLISION_CHECK("ALL"),
@@ -968,117 +1248,193 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
     .SRVAL_B(36'h000000000),
     .WRITE_MODE_A("READ_FIRST"),
     .WRITE_MODE_B("READ_FIRST"),
-    .WRITE_WIDTH_A(9),
-    .WRITE_WIDTH_B(9)) 
-    ram_reg_2
-       (.ADDRARDADDR({1'b1,port_b_addr,1'b1,1'b1,1'b1}),
-        .ADDRBWRADDR({1'b1,axi_a_addr,1'b1,1'b1,1'b1}),
+    .WRITE_WIDTH_A(4),
+    .WRITE_WIDTH_B(4)) 
+    ram_reg_2_1
+       (.ADDRARDADDR({1'b1,port_b_addr,1'b1,1'b1}),
+        .ADDRBWRADDR({1'b1,axi_a_addr,1'b1,1'b1}),
         .CASCADEINA(1'b1),
         .CASCADEINB(1'b1),
-        .CASCADEOUTA(NLW_ram_reg_2_CASCADEOUTA_UNCONNECTED),
-        .CASCADEOUTB(NLW_ram_reg_2_CASCADEOUTB_UNCONNECTED),
+        .CASCADEOUTA(NLW_ram_reg_2_1_CASCADEOUTA_UNCONNECTED),
+        .CASCADEOUTB(NLW_ram_reg_2_1_CASCADEOUTB_UNCONNECTED),
         .CLKARDCLK(clk),
         .CLKBWRCLK(clk),
-        .DBITERR(NLW_ram_reg_2_DBITERR_UNCONNECTED),
-        .DIADI({NLW_ram_reg_2_DIADI_UNCONNECTED[31:8],port_b_din[23:16]}),
-        .DIBDI({NLW_ram_reg_2_DIBDI_UNCONNECTED[31:8],axi_a_din[23:16]}),
-        .DIPADIP({NLW_ram_reg_2_DIPADIP_UNCONNECTED[3:1],1'b0}),
-        .DIPBDIP({NLW_ram_reg_2_DIPBDIP_UNCONNECTED[3:1],1'b0}),
-        .DOADO({NLW_ram_reg_2_DOADO_UNCONNECTED[31:8],ram_reg_2_0}),
-        .DOBDO({NLW_ram_reg_2_DOBDO_UNCONNECTED[31:8],axi_a_dout[23:16]}),
-        .DOPADOP(NLW_ram_reg_2_DOPADOP_UNCONNECTED[3:0]),
-        .DOPBDOP(NLW_ram_reg_2_DOPBDOP_UNCONNECTED[3:0]),
-        .ECCPARITY(NLW_ram_reg_2_ECCPARITY_UNCONNECTED[7:0]),
+        .DBITERR(NLW_ram_reg_2_1_DBITERR_UNCONNECTED),
+        .DIADI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,port_b_din[23:20]}),
+        .DIBDI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_a_din[23:20]}),
+        .DIPADIP({1'b0,1'b0,1'b0,1'b0}),
+        .DIPBDIP({1'b0,1'b0,1'b0,1'b0}),
+        .DOADO({NLW_ram_reg_2_1_DOADO_UNCONNECTED[31:4],ram_reg_2_1_0}),
+        .DOBDO({NLW_ram_reg_2_1_DOBDO_UNCONNECTED[31:4],axi_a_dout[23:20]}),
+        .DOPADOP(NLW_ram_reg_2_1_DOPADOP_UNCONNECTED[3:0]),
+        .DOPBDOP(NLW_ram_reg_2_1_DOPBDOP_UNCONNECTED[3:0]),
+        .ECCPARITY(NLW_ram_reg_2_1_ECCPARITY_UNCONNECTED[7:0]),
         .ENARDEN(1'b1),
         .ENBWREN(axi_a_en),
-        .INJECTDBITERR(NLW_ram_reg_2_INJECTDBITERR_UNCONNECTED),
-        .INJECTSBITERR(NLW_ram_reg_2_INJECTSBITERR_UNCONNECTED),
-        .RDADDRECC(NLW_ram_reg_2_RDADDRECC_UNCONNECTED[8:0]),
+        .INJECTDBITERR(NLW_ram_reg_2_1_INJECTDBITERR_UNCONNECTED),
+        .INJECTSBITERR(NLW_ram_reg_2_1_INJECTSBITERR_UNCONNECTED),
+        .RDADDRECC(NLW_ram_reg_2_1_RDADDRECC_UNCONNECTED[8:0]),
         .REGCEAREGCE(1'b0),
         .REGCEB(1'b0),
         .RSTRAMARSTRAM(1'b0),
         .RSTRAMB(1'b0),
         .RSTREGARSTREG(1'b0),
         .RSTREGB(1'b0),
-        .SBITERR(NLW_ram_reg_2_SBITERR_UNCONNECTED),
-        .WEA({1'b0,1'b0,1'b0,p_3_in[16]}),
-        .WEBWE({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_a_we[2]}));
+        .SBITERR(NLW_ram_reg_2_1_SBITERR_UNCONNECTED),
+        .WEA({p_3_in[16],p_3_in[16],p_3_in[16],p_3_in[16]}),
+        .WEBWE({1'b0,1'b0,1'b0,1'b0,axi_a_we[2],axi_a_we[2],axi_a_we[2],axi_a_we[2]}));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_2_i_1
+    ram_reg_2_1_i_1
        (.I0(raw_b_din[23]),
         .I1(axi_b_din[23]),
         .I2(mode_pin),
         .O(port_b_din[23]));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_2_i_2
+    ram_reg_2_1_i_2
        (.I0(raw_b_din[22]),
         .I1(axi_b_din[22]),
         .I2(mode_pin),
         .O(port_b_din[22]));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_2_i_3
+    ram_reg_2_1_i_3
        (.I0(raw_b_din[21]),
         .I1(axi_b_din[21]),
         .I2(mode_pin),
         .O(port_b_din[21]));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_2_i_4
+    ram_reg_2_1_i_4
        (.I0(raw_b_din[20]),
         .I1(axi_b_din[20]),
         .I2(mode_pin),
         .O(port_b_din[20]));
-  LUT3 #(
-    .INIT(8'hAC)) 
-    ram_reg_2_i_5
-       (.I0(raw_b_din[19]),
-        .I1(axi_b_din[19]),
-        .I2(mode_pin),
-        .O(port_b_din[19]));
-  LUT3 #(
-    .INIT(8'hAC)) 
-    ram_reg_2_i_6
-       (.I0(raw_b_din[18]),
-        .I1(axi_b_din[18]),
-        .I2(mode_pin),
-        .O(port_b_din[18]));
-  LUT3 #(
-    .INIT(8'hAC)) 
-    ram_reg_2_i_7
-       (.I0(raw_b_din[17]),
-        .I1(axi_b_din[17]),
-        .I2(mode_pin),
-        .O(port_b_din[17]));
-  LUT3 #(
-    .INIT(8'hAC)) 
-    ram_reg_2_i_8
-       (.I0(raw_b_din[16]),
-        .I1(axi_b_din[16]),
-        .I2(mode_pin),
-        .O(port_b_din[16]));
   LUT5 #(
     .INIT(32'hCCA000A0)) 
-    ram_reg_2_i_9
+    ram_reg_2_1_i_5
        (.I0(axi_b_we[2]),
         .I1(raw_b_we[2]),
         .I2(axi_b_en),
         .I3(mode_pin),
         .I4(raw_b_en),
         .O(p_3_in[16]));
-  (* \MEM.PORTA.DATA_BIT_LAYOUT  = "p0_d8" *) 
-  (* \MEM.PORTB.DATA_BIT_LAYOUT  = "p0_d8" *) 
-  (* METHODOLOGY_DRC_VIOS = "{SYNTH-6 {cell *THIS*}} {SYNTH-7 {cell *THIS*}}" *) 
-  (* RTL_RAM_BITS = "131072" *) 
+  (* \MEM.PORTA.DATA_BIT_LAYOUT  = "p0_d4" *) 
+  (* \MEM.PORTB.DATA_BIT_LAYOUT  = "p0_d4" *) 
+  (* METHODOLOGY_DRC_VIOS = "{SYNTH-15 {cell *THIS*} {string {address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired.}}} {SYNTH-6 {cell *THIS*}} {SYNTH-7 {cell *THIS*}}" *) 
+  (* RTL_RAM_BITS = "262144" *) 
   (* RTL_RAM_NAME = "design_1_muxed_dual_port_ram_0_0/inst/ram_reg" *) 
   (* RTL_RAM_STYLE = "auto" *) 
   (* RTL_RAM_TYPE = "RAM_TDP" *) 
   (* ram_addr_begin = "0" *) 
-  (* ram_addr_end = "4095" *) 
+  (* ram_addr_end = "8191" *) 
   (* ram_offset = "0" *) 
   (* ram_slice_begin = "24" *) 
+  (* ram_slice_end = "27" *) 
+  RAMB36E1 #(
+    .DOA_REG(0),
+    .DOB_REG(0),
+    .EN_ECC_READ("FALSE"),
+    .EN_ECC_WRITE("FALSE"),
+    .INIT_A(36'h000000000),
+    .INIT_B(36'h000000000),
+    .RAM_EXTENSION_A("NONE"),
+    .RAM_EXTENSION_B("NONE"),
+    .RAM_MODE("TDP"),
+    .RDADDR_COLLISION_HWCONFIG("DELAYED_WRITE"),
+    .READ_WIDTH_A(4),
+    .READ_WIDTH_B(4),
+    .RSTREG_PRIORITY_A("RSTREG"),
+    .RSTREG_PRIORITY_B("RSTREG"),
+    .SIM_COLLISION_CHECK("ALL"),
+    .SIM_DEVICE("7SERIES"),
+    .SRVAL_A(36'h000000000),
+    .SRVAL_B(36'h000000000),
+    .WRITE_MODE_A("READ_FIRST"),
+    .WRITE_MODE_B("READ_FIRST"),
+    .WRITE_WIDTH_A(4),
+    .WRITE_WIDTH_B(4)) 
+    ram_reg_3_0
+       (.ADDRARDADDR({1'b1,port_b_addr,1'b1,1'b1}),
+        .ADDRBWRADDR({1'b1,axi_a_addr,1'b1,1'b1}),
+        .CASCADEINA(1'b1),
+        .CASCADEINB(1'b1),
+        .CASCADEOUTA(NLW_ram_reg_3_0_CASCADEOUTA_UNCONNECTED),
+        .CASCADEOUTB(NLW_ram_reg_3_0_CASCADEOUTB_UNCONNECTED),
+        .CLKARDCLK(clk),
+        .CLKBWRCLK(clk),
+        .DBITERR(NLW_ram_reg_3_0_DBITERR_UNCONNECTED),
+        .DIADI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,ram_reg_3_0_i_1_n_0,ram_reg_3_0_i_2_n_0,ram_reg_3_0_i_3_n_0,ram_reg_3_0_i_4_n_0}),
+        .DIBDI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_a_din[27:24]}),
+        .DIPADIP({1'b0,1'b0,1'b0,1'b0}),
+        .DIPBDIP({1'b0,1'b0,1'b0,1'b0}),
+        .DOADO({NLW_ram_reg_3_0_DOADO_UNCONNECTED[31:4],ram_reg_3_0_0}),
+        .DOBDO({NLW_ram_reg_3_0_DOBDO_UNCONNECTED[31:4],axi_a_dout[27:24]}),
+        .DOPADOP(NLW_ram_reg_3_0_DOPADOP_UNCONNECTED[3:0]),
+        .DOPBDOP(NLW_ram_reg_3_0_DOPBDOP_UNCONNECTED[3:0]),
+        .ECCPARITY(NLW_ram_reg_3_0_ECCPARITY_UNCONNECTED[7:0]),
+        .ENARDEN(1'b1),
+        .ENBWREN(axi_a_en),
+        .INJECTDBITERR(NLW_ram_reg_3_0_INJECTDBITERR_UNCONNECTED),
+        .INJECTSBITERR(NLW_ram_reg_3_0_INJECTSBITERR_UNCONNECTED),
+        .RDADDRECC(NLW_ram_reg_3_0_RDADDRECC_UNCONNECTED[8:0]),
+        .REGCEAREGCE(1'b0),
+        .REGCEB(1'b0),
+        .RSTRAMARSTRAM(1'b0),
+        .RSTRAMB(1'b0),
+        .RSTREGARSTREG(1'b0),
+        .RSTREGB(1'b0),
+        .SBITERR(NLW_ram_reg_3_0_SBITERR_UNCONNECTED),
+        .WEA({p_3_in[24],p_3_in[24],p_3_in[24],p_3_in[24]}),
+        .WEBWE({1'b0,1'b0,1'b0,1'b0,axi_a_we[3],axi_a_we[3],axi_a_we[3],axi_a_we[3]}));
+  LUT5 #(
+    .INIT(32'hCAC00A00)) 
+    ram_reg_3_0_i_1
+       (.I0(axi_b_we[3]),
+        .I1(raw_b_we[3]),
+        .I2(mode_pin),
+        .I3(axi_b_din[27]),
+        .I4(raw_b_din[27]),
+        .O(ram_reg_3_0_i_1_n_0));
+  LUT5 #(
+    .INIT(32'hCAC00A00)) 
+    ram_reg_3_0_i_2
+       (.I0(axi_b_we[3]),
+        .I1(raw_b_we[3]),
+        .I2(mode_pin),
+        .I3(axi_b_din[26]),
+        .I4(raw_b_din[26]),
+        .O(ram_reg_3_0_i_2_n_0));
+  LUT5 #(
+    .INIT(32'hCAC00A00)) 
+    ram_reg_3_0_i_3
+       (.I0(axi_b_we[3]),
+        .I1(raw_b_we[3]),
+        .I2(mode_pin),
+        .I3(axi_b_din[25]),
+        .I4(raw_b_din[25]),
+        .O(ram_reg_3_0_i_3_n_0));
+  LUT5 #(
+    .INIT(32'hCAC00A00)) 
+    ram_reg_3_0_i_4
+       (.I0(axi_b_we[3]),
+        .I1(raw_b_we[3]),
+        .I2(mode_pin),
+        .I3(axi_b_din[24]),
+        .I4(raw_b_din[24]),
+        .O(ram_reg_3_0_i_4_n_0));
+  (* \MEM.PORTA.DATA_BIT_LAYOUT  = "p0_d4" *) 
+  (* \MEM.PORTB.DATA_BIT_LAYOUT  = "p0_d4" *) 
+  (* METHODOLOGY_DRC_VIOS = "{SYNTH-15 {cell *THIS*} {string {address width (13) is more than optimal threshold of 12. Implementing using BWWE will require more logic and timing would be suboptimal. Please use attribute ram_decomp = power if BWWE is desired.}}} {SYNTH-6 {cell *THIS*}} {SYNTH-7 {cell *THIS*}}" *) 
+  (* RTL_RAM_BITS = "262144" *) 
+  (* RTL_RAM_NAME = "design_1_muxed_dual_port_ram_0_0/inst/ram_reg" *) 
+  (* RTL_RAM_STYLE = "auto" *) 
+  (* RTL_RAM_TYPE = "RAM_TDP" *) 
+  (* ram_addr_begin = "0" *) 
+  (* ram_addr_end = "8191" *) 
+  (* ram_offset = "0" *) 
+  (* ram_slice_begin = "28" *) 
   (* ram_slice_end = "31" *) 
   RAMB36E1 #(
     .DOA_REG(0),
@@ -1091,8 +1447,8 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
     .RAM_EXTENSION_B("NONE"),
     .RAM_MODE("TDP"),
     .RDADDR_COLLISION_HWCONFIG("DELAYED_WRITE"),
-    .READ_WIDTH_A(9),
-    .READ_WIDTH_B(9),
+    .READ_WIDTH_A(4),
+    .READ_WIDTH_B(4),
     .RSTREG_PRIORITY_A("RSTREG"),
     .RSTREG_PRIORITY_B("RSTREG"),
     .SIM_COLLISION_CHECK("ALL"),
@@ -1101,151 +1457,115 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
     .SRVAL_B(36'h000000000),
     .WRITE_MODE_A("READ_FIRST"),
     .WRITE_MODE_B("READ_FIRST"),
-    .WRITE_WIDTH_A(9),
-    .WRITE_WIDTH_B(9)) 
-    ram_reg_3
-       (.ADDRARDADDR({1'b1,port_b_addr,1'b1,1'b1,1'b1}),
-        .ADDRBWRADDR({1'b1,axi_a_addr,1'b1,1'b1,1'b1}),
+    .WRITE_WIDTH_A(4),
+    .WRITE_WIDTH_B(4)) 
+    ram_reg_3_1
+       (.ADDRARDADDR({1'b1,port_b_addr,1'b1,1'b1}),
+        .ADDRBWRADDR({1'b1,axi_a_addr,1'b1,1'b1}),
         .CASCADEINA(1'b1),
         .CASCADEINB(1'b1),
-        .CASCADEOUTA(NLW_ram_reg_3_CASCADEOUTA_UNCONNECTED),
-        .CASCADEOUTB(NLW_ram_reg_3_CASCADEOUTB_UNCONNECTED),
+        .CASCADEOUTA(NLW_ram_reg_3_1_CASCADEOUTA_UNCONNECTED),
+        .CASCADEOUTB(NLW_ram_reg_3_1_CASCADEOUTB_UNCONNECTED),
         .CLKARDCLK(clk),
         .CLKBWRCLK(clk),
-        .DBITERR(NLW_ram_reg_3_DBITERR_UNCONNECTED),
-        .DIADI({NLW_ram_reg_3_DIADI_UNCONNECTED[31:8],ram_reg_3_i_13_n_0,ram_reg_3_i_14_n_0,ram_reg_3_i_15_n_0,ram_reg_3_i_16_n_0,ram_reg_3_i_17_n_0,ram_reg_3_i_18_n_0,ram_reg_3_i_19_n_0,ram_reg_3_i_20_n_0}),
-        .DIBDI({NLW_ram_reg_3_DIBDI_UNCONNECTED[31:8],axi_a_din[31:24]}),
-        .DIPADIP({NLW_ram_reg_3_DIPADIP_UNCONNECTED[3:1],1'b0}),
-        .DIPBDIP({NLW_ram_reg_3_DIPBDIP_UNCONNECTED[3:1],1'b0}),
-        .DOADO({NLW_ram_reg_3_DOADO_UNCONNECTED[31:8],ram_reg_3_0}),
-        .DOBDO({NLW_ram_reg_3_DOBDO_UNCONNECTED[31:8],axi_a_dout[31:24]}),
-        .DOPADOP(NLW_ram_reg_3_DOPADOP_UNCONNECTED[3:0]),
-        .DOPBDOP(NLW_ram_reg_3_DOPBDOP_UNCONNECTED[3:0]),
-        .ECCPARITY(NLW_ram_reg_3_ECCPARITY_UNCONNECTED[7:0]),
+        .DBITERR(NLW_ram_reg_3_1_DBITERR_UNCONNECTED),
+        .DIADI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,ram_reg_3_1_i_14_n_0,ram_reg_3_1_i_15_n_0,ram_reg_3_1_i_16_n_0,ram_reg_3_1_i_17_n_0}),
+        .DIBDI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_a_din[31:28]}),
+        .DIPADIP({1'b0,1'b0,1'b0,1'b0}),
+        .DIPBDIP({1'b0,1'b0,1'b0,1'b0}),
+        .DOADO({NLW_ram_reg_3_1_DOADO_UNCONNECTED[31:4],ram_reg_3_1_0}),
+        .DOBDO({NLW_ram_reg_3_1_DOBDO_UNCONNECTED[31:4],axi_a_dout[31:28]}),
+        .DOPADOP(NLW_ram_reg_3_1_DOPADOP_UNCONNECTED[3:0]),
+        .DOPBDOP(NLW_ram_reg_3_1_DOPBDOP_UNCONNECTED[3:0]),
+        .ECCPARITY(NLW_ram_reg_3_1_ECCPARITY_UNCONNECTED[7:0]),
         .ENARDEN(1'b1),
         .ENBWREN(axi_a_en),
-        .INJECTDBITERR(NLW_ram_reg_3_INJECTDBITERR_UNCONNECTED),
-        .INJECTSBITERR(NLW_ram_reg_3_INJECTSBITERR_UNCONNECTED),
-        .RDADDRECC(NLW_ram_reg_3_RDADDRECC_UNCONNECTED[8:0]),
+        .INJECTDBITERR(NLW_ram_reg_3_1_INJECTDBITERR_UNCONNECTED),
+        .INJECTSBITERR(NLW_ram_reg_3_1_INJECTSBITERR_UNCONNECTED),
+        .RDADDRECC(NLW_ram_reg_3_1_RDADDRECC_UNCONNECTED[8:0]),
         .REGCEAREGCE(1'b0),
         .REGCEB(1'b0),
         .RSTRAMARSTRAM(1'b0),
         .RSTRAMB(1'b0),
         .RSTREGARSTREG(1'b0),
         .RSTREGB(1'b0),
-        .SBITERR(NLW_ram_reg_3_SBITERR_UNCONNECTED),
-        .WEA({1'b0,1'b0,1'b0,p_3_in[24]}),
-        .WEBWE({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_a_we[3]}));
+        .SBITERR(NLW_ram_reg_3_1_SBITERR_UNCONNECTED),
+        .WEA({p_3_in[24],p_3_in[24],p_3_in[24],p_3_in[24]}),
+        .WEBWE({1'b0,1'b0,1'b0,1'b0,axi_a_we[3],axi_a_we[3],axi_a_we[3],axi_a_we[3]}));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_3_i_1
-       (.I0(raw_b_addr[11]),
-        .I1(axi_b_addr[11]),
+    ram_reg_3_1_i_1
+       (.I0(raw_b_addr[12]),
+        .I1(axi_b_addr[12]),
         .I2(mode_pin),
-        .O(port_b_addr[11]));
+        .O(port_b_addr[12]));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_3_i_10
+    ram_reg_3_1_i_10
+       (.I0(raw_b_addr[3]),
+        .I1(axi_b_addr[3]),
+        .I2(mode_pin),
+        .O(port_b_addr[3]));
+  LUT3 #(
+    .INIT(8'hAC)) 
+    ram_reg_3_1_i_11
        (.I0(raw_b_addr[2]),
         .I1(axi_b_addr[2]),
         .I2(mode_pin),
         .O(port_b_addr[2]));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_3_i_11
+    ram_reg_3_1_i_12
        (.I0(raw_b_addr[1]),
         .I1(axi_b_addr[1]),
         .I2(mode_pin),
         .O(port_b_addr[1]));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_3_i_12
+    ram_reg_3_1_i_13
        (.I0(raw_b_addr[0]),
         .I1(axi_b_addr[0]),
         .I2(mode_pin),
         .O(port_b_addr[0]));
   LUT5 #(
     .INIT(32'hCAC00A00)) 
-    ram_reg_3_i_13
+    ram_reg_3_1_i_14
        (.I0(axi_b_we[3]),
         .I1(raw_b_we[3]),
         .I2(mode_pin),
         .I3(axi_b_din[31]),
         .I4(raw_b_din[31]),
-        .O(ram_reg_3_i_13_n_0));
+        .O(ram_reg_3_1_i_14_n_0));
   LUT5 #(
     .INIT(32'hCAC00A00)) 
-    ram_reg_3_i_14
+    ram_reg_3_1_i_15
        (.I0(axi_b_we[3]),
         .I1(raw_b_we[3]),
         .I2(mode_pin),
         .I3(axi_b_din[30]),
         .I4(raw_b_din[30]),
-        .O(ram_reg_3_i_14_n_0));
+        .O(ram_reg_3_1_i_15_n_0));
   LUT5 #(
     .INIT(32'hCAC00A00)) 
-    ram_reg_3_i_15
+    ram_reg_3_1_i_16
        (.I0(axi_b_we[3]),
         .I1(raw_b_we[3]),
         .I2(mode_pin),
         .I3(axi_b_din[29]),
         .I4(raw_b_din[29]),
-        .O(ram_reg_3_i_15_n_0));
+        .O(ram_reg_3_1_i_16_n_0));
   LUT5 #(
     .INIT(32'hCAC00A00)) 
-    ram_reg_3_i_16
+    ram_reg_3_1_i_17
        (.I0(axi_b_we[3]),
         .I1(raw_b_we[3]),
         .I2(mode_pin),
         .I3(axi_b_din[28]),
         .I4(raw_b_din[28]),
-        .O(ram_reg_3_i_16_n_0));
-  LUT5 #(
-    .INIT(32'hCAC00A00)) 
-    ram_reg_3_i_17
-       (.I0(axi_b_we[3]),
-        .I1(raw_b_we[3]),
-        .I2(mode_pin),
-        .I3(axi_b_din[27]),
-        .I4(raw_b_din[27]),
-        .O(ram_reg_3_i_17_n_0));
-  LUT5 #(
-    .INIT(32'hCAC00A00)) 
-    ram_reg_3_i_18
-       (.I0(axi_b_we[3]),
-        .I1(raw_b_we[3]),
-        .I2(mode_pin),
-        .I3(axi_b_din[26]),
-        .I4(raw_b_din[26]),
-        .O(ram_reg_3_i_18_n_0));
-  LUT5 #(
-    .INIT(32'hCAC00A00)) 
-    ram_reg_3_i_19
-       (.I0(axi_b_we[3]),
-        .I1(raw_b_we[3]),
-        .I2(mode_pin),
-        .I3(axi_b_din[25]),
-        .I4(raw_b_din[25]),
-        .O(ram_reg_3_i_19_n_0));
-  LUT3 #(
-    .INIT(8'hAC)) 
-    ram_reg_3_i_2
-       (.I0(raw_b_addr[10]),
-        .I1(axi_b_addr[10]),
-        .I2(mode_pin),
-        .O(port_b_addr[10]));
-  LUT5 #(
-    .INIT(32'hCAC00A00)) 
-    ram_reg_3_i_20
-       (.I0(axi_b_we[3]),
-        .I1(raw_b_we[3]),
-        .I2(mode_pin),
-        .I3(axi_b_din[24]),
-        .I4(raw_b_din[24]),
-        .O(ram_reg_3_i_20_n_0));
+        .O(ram_reg_3_1_i_17_n_0));
   LUT5 #(
     .INIT(32'hCCA000A0)) 
-    ram_reg_3_i_21
+    ram_reg_3_1_i_18
        (.I0(axi_b_we[3]),
         .I1(raw_b_we[3]),
         .I2(axi_b_en),
@@ -1254,53 +1574,60 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
         .O(p_3_in[24]));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_3_i_3
+    ram_reg_3_1_i_2
+       (.I0(raw_b_addr[11]),
+        .I1(axi_b_addr[11]),
+        .I2(mode_pin),
+        .O(port_b_addr[11]));
+  LUT3 #(
+    .INIT(8'hAC)) 
+    ram_reg_3_1_i_3
+       (.I0(raw_b_addr[10]),
+        .I1(axi_b_addr[10]),
+        .I2(mode_pin),
+        .O(port_b_addr[10]));
+  LUT3 #(
+    .INIT(8'hAC)) 
+    ram_reg_3_1_i_4
        (.I0(raw_b_addr[9]),
         .I1(axi_b_addr[9]),
         .I2(mode_pin),
         .O(port_b_addr[9]));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_3_i_4
+    ram_reg_3_1_i_5
        (.I0(raw_b_addr[8]),
         .I1(axi_b_addr[8]),
         .I2(mode_pin),
         .O(port_b_addr[8]));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_3_i_5
+    ram_reg_3_1_i_6
        (.I0(raw_b_addr[7]),
         .I1(axi_b_addr[7]),
         .I2(mode_pin),
         .O(port_b_addr[7]));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_3_i_6
+    ram_reg_3_1_i_7
        (.I0(raw_b_addr[6]),
         .I1(axi_b_addr[6]),
         .I2(mode_pin),
         .O(port_b_addr[6]));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_3_i_7
+    ram_reg_3_1_i_8
        (.I0(raw_b_addr[5]),
         .I1(axi_b_addr[5]),
         .I2(mode_pin),
         .O(port_b_addr[5]));
   LUT3 #(
     .INIT(8'hAC)) 
-    ram_reg_3_i_8
+    ram_reg_3_1_i_9
        (.I0(raw_b_addr[4]),
         .I1(axi_b_addr[4]),
         .I2(mode_pin),
         .O(port_b_addr[4]));
-  LUT3 #(
-    .INIT(8'hAC)) 
-    ram_reg_3_i_9
-       (.I0(raw_b_addr[3]),
-        .I1(axi_b_addr[3]),
-        .I2(mode_pin),
-        .O(port_b_addr[3]));
   (* SOFT_HLUTNM = "soft_lutpair0" *) 
   LUT3 #(
     .INIT(8'hB8)) 
@@ -1313,7 +1640,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[10]_INST_0 
-       (.I0(ram_reg_1_0[2]),
+       (.I0(ram_reg_1_0_0[2]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_10_sn_1),
         .O(raw_b_dout[10]));
@@ -1321,7 +1648,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[11]_INST_0 
-       (.I0(ram_reg_1_0[3]),
+       (.I0(ram_reg_1_0_0[3]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_11_sn_1),
         .O(raw_b_dout[11]));
@@ -1329,7 +1656,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[12]_INST_0 
-       (.I0(ram_reg_1_0[4]),
+       (.I0(ram_reg_1_1_0[0]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_12_sn_1),
         .O(raw_b_dout[12]));
@@ -1337,7 +1664,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[13]_INST_0 
-       (.I0(ram_reg_1_0[5]),
+       (.I0(ram_reg_1_1_0[1]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_13_sn_1),
         .O(raw_b_dout[13]));
@@ -1345,7 +1672,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[14]_INST_0 
-       (.I0(ram_reg_1_0[6]),
+       (.I0(ram_reg_1_1_0[2]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_14_sn_1),
         .O(raw_b_dout[14]));
@@ -1353,7 +1680,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[15]_INST_0 
-       (.I0(ram_reg_1_0[7]),
+       (.I0(ram_reg_1_1_0[3]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_15_sn_1),
         .O(raw_b_dout[15]));
@@ -1361,7 +1688,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[16]_INST_0 
-       (.I0(ram_reg_2_0[0]),
+       (.I0(ram_reg_2_0_0[0]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_16_sn_1),
         .O(raw_b_dout[16]));
@@ -1369,7 +1696,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[17]_INST_0 
-       (.I0(ram_reg_2_0[1]),
+       (.I0(ram_reg_2_0_0[1]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_17_sn_1),
         .O(raw_b_dout[17]));
@@ -1377,7 +1704,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[18]_INST_0 
-       (.I0(ram_reg_2_0[2]),
+       (.I0(ram_reg_2_0_0[2]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_18_sn_1),
         .O(raw_b_dout[18]));
@@ -1385,7 +1712,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[19]_INST_0 
-       (.I0(ram_reg_2_0[3]),
+       (.I0(ram_reg_2_0_0[3]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_19_sn_1),
         .O(raw_b_dout[19]));
@@ -1401,7 +1728,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[20]_INST_0 
-       (.I0(ram_reg_2_0[4]),
+       (.I0(ram_reg_2_1_0[0]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_20_sn_1),
         .O(raw_b_dout[20]));
@@ -1409,7 +1736,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[21]_INST_0 
-       (.I0(ram_reg_2_0[5]),
+       (.I0(ram_reg_2_1_0[1]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_21_sn_1),
         .O(raw_b_dout[21]));
@@ -1417,7 +1744,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[22]_INST_0 
-       (.I0(ram_reg_2_0[6]),
+       (.I0(ram_reg_2_1_0[2]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_22_sn_1),
         .O(raw_b_dout[22]));
@@ -1425,7 +1752,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[23]_INST_0 
-       (.I0(ram_reg_2_0[7]),
+       (.I0(ram_reg_2_1_0[3]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_23_sn_1),
         .O(raw_b_dout[23]));
@@ -1433,7 +1760,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[24]_INST_0 
-       (.I0(ram_reg_3_0[0]),
+       (.I0(ram_reg_3_0_0[0]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_24_sn_1),
         .O(raw_b_dout[24]));
@@ -1441,7 +1768,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[25]_INST_0 
-       (.I0(ram_reg_3_0[1]),
+       (.I0(ram_reg_3_0_0[1]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_25_sn_1),
         .O(raw_b_dout[25]));
@@ -1449,7 +1776,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[26]_INST_0 
-       (.I0(ram_reg_3_0[2]),
+       (.I0(ram_reg_3_0_0[2]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_26_sn_1),
         .O(raw_b_dout[26]));
@@ -1457,7 +1784,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[27]_INST_0 
-       (.I0(ram_reg_3_0[3]),
+       (.I0(ram_reg_3_0_0[3]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_27_sn_1),
         .O(raw_b_dout[27]));
@@ -1465,7 +1792,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[28]_INST_0 
-       (.I0(ram_reg_3_0[4]),
+       (.I0(ram_reg_3_1_0[0]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_28_sn_1),
         .O(raw_b_dout[28]));
@@ -1473,7 +1800,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[29]_INST_0 
-       (.I0(ram_reg_3_0[5]),
+       (.I0(ram_reg_3_1_0[1]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_29_sn_1),
         .O(raw_b_dout[29]));
@@ -1489,7 +1816,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[30]_INST_0 
-       (.I0(ram_reg_3_0[6]),
+       (.I0(ram_reg_3_1_0[2]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_30_sn_1),
         .O(raw_b_dout[30]));
@@ -1497,7 +1824,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[31]_INST_0 
-       (.I0(ram_reg_3_0[7]),
+       (.I0(ram_reg_3_1_0[3]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_31_sn_1),
         .O(raw_b_dout[31]));
@@ -1513,7 +1840,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[4]_INST_0 
-       (.I0(DOADO[4]),
+       (.I0(ram_reg_0_1_0[0]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_4_sn_1),
         .O(raw_b_dout[4]));
@@ -1521,7 +1848,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[5]_INST_0 
-       (.I0(DOADO[5]),
+       (.I0(ram_reg_0_1_0[1]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_5_sn_1),
         .O(raw_b_dout[5]));
@@ -1529,7 +1856,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[6]_INST_0 
-       (.I0(DOADO[6]),
+       (.I0(ram_reg_0_1_0[2]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_6_sn_1),
         .O(raw_b_dout[6]));
@@ -1537,7 +1864,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[7]_INST_0 
-       (.I0(DOADO[7]),
+       (.I0(ram_reg_0_1_0[3]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_7_sn_1),
         .O(raw_b_dout[7]));
@@ -1545,7 +1872,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[8]_INST_0 
-       (.I0(ram_reg_1_0[0]),
+       (.I0(ram_reg_1_0_0[0]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_8_sn_1),
         .O(raw_b_dout[8]));
@@ -1553,7 +1880,7 @@ module design_1_muxed_dual_port_ram_0_0_muxed_dual_port_ram
   LUT3 #(
     .INIT(8'hB8)) 
     \raw_b_dout[9]_INST_0 
-       (.I0(ram_reg_1_0[1]),
+       (.I0(ram_reg_1_0_0[1]),
         .I1(raw_b_dout_0_sn_1),
         .I2(raw_b_dout_9_sn_1),
         .O(raw_b_dout[9]));

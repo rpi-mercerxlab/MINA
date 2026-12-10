@@ -2,7 +2,7 @@
 // Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
-// Date        : Mon Nov 16 09:45:34 2026
+// Date        : Thu Dec 10 16:48:35 2026
 // Host        : ryan-21k8s14n00 running 64-bit EndeavourOS Linux
 // Command     : write_verilog -force -mode synth_stub
 //               /home/ryanb/Documents/MINA/hw/custom_ip/MINA_proj/MINA_proj.gen/sources_1/bd/design_1/ip/design_1_axi_uart_bootloader_1_0/design_1_axi_uart_bootloader_1_0_stub.v
@@ -14,7 +14,7 @@
 // This empty module with port declaration file causes synthesis tools to infer a black box for IP.
 // The synthesis directives are for Synopsys Synplify support to prevent IO buffer insertion.
 // Please paste the declaration into a Verilog source file or add the file as an additional source.
-(* CHECK_LICENSE_TYPE = "design_1_axi_uart_bootloader_1_0,axi_uart_bootloader_wrapper,{}" *) (* CORE_GENERATION_INFO = "design_1_axi_uart_bootloader_1_0,axi_uart_bootloader_wrapper,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=axi_uart_bootloader_wrapper,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,CLK_FREQ=100000000,BAUD_RATE=115200,AXI_ADDR_WIDTH=32,FIFO_DEPTH=16,BRAM_ADDR_WIDTH=14,NPU_HOST_ADDR_WIDTH=16}" *) (* DowngradeIPIdentifiedWarnings = "yes" *) 
+(* CHECK_LICENSE_TYPE = "design_1_axi_uart_bootloader_1_0,axi_uart_bootloader_wrapper,{}" *) (* CORE_GENERATION_INFO = "design_1_axi_uart_bootloader_1_0,axi_uart_bootloader_wrapper,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=axi_uart_bootloader_wrapper,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,CLK_FREQ=100000000,BAUD_RATE=115200,AXI_ADDR_WIDTH=32,FIFO_DEPTH=16,BRAM_ADDR_WIDTH=13,NPU_HOST_ADDR_WIDTH=16}" *) (* DowngradeIPIdentifiedWarnings = "yes" *) 
 (* IP_DEFINITION_SOURCE = "module_ref" *) (* X_CORE_INFO = "axi_uart_bootloader_wrapper,Vivado 2025.2" *) 
 module design_1_axi_uart_bootloader_1_0(s_axi_aclk, s_axi_aresetn, boot_mode, uart_rx, 
   uart_tx, uart_irq, s_axi_awaddr, s_axi_awvalid, s_axi_awready, s_axi_wdata, s_axi_wstrb, 
@@ -23,7 +23,7 @@ module design_1_axi_uart_bootloader_1_0(s_axi_aclk, s_axi_aresetn, boot_mode, ua
   bram_we, bram_addr, bram_din, npu_boot_active, npu_ready, npu_instr_we, npu_instr_addr, 
   npu_instr_din, npu_weight_we, npu_weight_addr, npu_weight_din, npu_scratchpad_we, 
   npu_scratchpad_addr, npu_scratchpad_din)
-/* synthesis syn_black_box black_box_pad_pin="s_axi_aresetn,boot_mode,uart_rx,uart_tx,uart_irq,s_axi_awaddr[31:0],s_axi_awvalid,s_axi_awready,s_axi_wdata[31:0],s_axi_wstrb[3:0],s_axi_wvalid,s_axi_wready,s_axi_bresp[1:0],s_axi_bvalid,s_axi_bready,s_axi_araddr[31:0],s_axi_arvalid,s_axi_arready,s_axi_rdata[31:0],s_axi_rresp[1:0],s_axi_rvalid,s_axi_rready,bram_en,bram_we[3:0],bram_addr[13:0],bram_din[31:0],npu_boot_active,npu_ready,npu_instr_we,npu_instr_addr[9:0],npu_instr_din[35:0],npu_weight_we,npu_weight_addr[15:0],npu_weight_din[31:0],npu_scratchpad_we,npu_scratchpad_addr[15:0],npu_scratchpad_din[31:0]" */
+/* synthesis syn_black_box black_box_pad_pin="s_axi_aresetn,boot_mode,uart_rx,uart_tx,uart_irq,s_axi_awaddr[31:0],s_axi_awvalid,s_axi_awready,s_axi_wdata[31:0],s_axi_wstrb[3:0],s_axi_wvalid,s_axi_wready,s_axi_bresp[1:0],s_axi_bvalid,s_axi_bready,s_axi_araddr[31:0],s_axi_arvalid,s_axi_arready,s_axi_rdata[31:0],s_axi_rresp[1:0],s_axi_rvalid,s_axi_rready,bram_en,bram_we[3:0],bram_addr[12:0],bram_din[31:0],npu_boot_active,npu_ready,npu_instr_we,npu_instr_addr[9:0],npu_instr_din[35:0],npu_weight_we,npu_weight_addr[15:0],npu_weight_din[31:0],npu_scratchpad_we,npu_scratchpad_addr[15:0],npu_scratchpad_din[31:0]" */
 /* synthesis syn_force_seq_prim="s_axi_aclk" */;
   (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 s_axi_aclk CLK" *) (* X_INTERFACE_MODE = "slave" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axi_aclk, ASSOCIATED_BUSIF s_axi, ASSOCIATED_RESET s_axi_aresetn, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN /clk_wiz_0_clk_out1, INSERT_VIP 0" *) input s_axi_aclk /* synthesis syn_isclock = 1 */;
   (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 s_axi_aresetn RST" *) (* X_INTERFACE_MODE = "slave" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axi_aresetn, POLARITY ACTIVE_LOW, INSERT_VIP 0" *) input s_axi_aresetn;
@@ -50,7 +50,7 @@ module design_1_axi_uart_bootloader_1_0(s_axi_aclk, s_axi_aresetn, boot_mode, ua
   (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 s_axi RREADY" *) input s_axi_rready;
   output bram_en;
   output [3:0]bram_we;
-  output [13:0]bram_addr;
+  output [12:0]bram_addr;
   output [31:0]bram_din;
   output npu_boot_active;
   input npu_ready;

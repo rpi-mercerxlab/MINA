@@ -1,0 +1,167 @@
+; MINA chess MLP: 784 -> 32 -> 32 -> 32 -> 16 -> 8 -> 1
+; Generate numeric DRN_R operands with render_chess_mlp.py.
+; All addresses are vector indices, not byte or CPU word offsets.
+; Input base 0. The signed output is at vector 904, lane 0.
+; Each tile uses eight consecutive vectors. The input uses batch row 0.
+; Weight tiles for a layer are stored by output tile, then input tile.
+; Use symmetric INT8 weights: round(W / (max(abs(W)) / 127)).
+; DRN_R gain is quant_mult / 2^(12 + shift_amt).
+; The final layer pads seven weight columns with zeros.
+; r0 = zero, r1 = A pointer, r2 = W pointer, r3 = C pointer,
+; r4 = exclusive A limit, r5 = exclusive C limit.
+
+; Layer 1: (8 x 784) * (784 x 32)
+; A [0..783], W [0..3135], C [784..815]
+L1_INIT:
+    ADDI      r2, r0, 0
+    ADDI      r3, r0, 784
+    ADDI      r4, r0, 784
+    ADDI      r5, r0, 816
+
+L1_OUTER:
+    BEQ       r3, r5, L2_INIT
+    RST
+    ADDI      r1, r0, 0
+
+L1_INNER:
+    BEQ       r1, r4, L1_DRAIN
+    DRV_R     0b00, r1, r2
+    ADDI      r1, r1, 8
+    ADDI      r2, r2, 8
+    J         L1_INNER
+
+L1_DRAIN:
+    DRN_R     0b01, 449, 0, r3
+    ADDI      r3, r3, 8
+    J         L1_OUTER
+
+; Layer 2: (8 x 32) * (32 x 32)
+; A [784..815], W [3136..3263], C [816..847]
+L2_INIT:
+    ADDI      r2, r0, 3136
+    ADDI      r3, r0, 816
+    ADDI      r4, r0, 816
+    ADDI      r5, r0, 848
+
+L2_OUTER:
+    BEQ       r3, r5, L3_INIT
+    RST
+    ADDI      r1, r0, 784
+
+L2_INNER:
+    BEQ       r1, r4, L2_DRAIN
+    DRV_R     0b00, r1, r2
+    ADDI      r1, r1, 8
+    ADDI      r2, r2, 8
+    J         L2_INNER
+
+L2_DRAIN:
+    DRN_R     0b01, 421, 4, r3
+    ADDI      r3, r3, 8
+    J         L2_OUTER
+
+; Layer 3: (8 x 32) * (32 x 32)
+; A [816..847], W [3264..3391], C [848..879]
+L3_INIT:
+    ADDI      r2, r0, 3264
+    ADDI      r3, r0, 848
+    ADDI      r4, r0, 848
+    ADDI      r5, r0, 880
+
+L3_OUTER:
+    BEQ       r3, r5, L4_INIT
+    RST
+    ADDI      r1, r0, 816
+
+L3_INNER:
+    BEQ       r1, r4, L3_DRAIN
+    DRV_R     0b00, r1, r2
+    ADDI      r1, r1, 8
+    ADDI      r2, r2, 8
+    J         L3_INNER
+
+L3_DRAIN:
+    DRN_R     0b01, 442, 4, r3
+    ADDI      r3, r3, 8
+    J         L3_OUTER
+
+; Layer 4: (8 x 32) * (32 x 16)
+; A [848..879], W [3392..3455], C [880..895]
+L4_INIT:
+    ADDI      r2, r0, 3392
+    ADDI      r3, r0, 880
+    ADDI      r4, r0, 880
+    ADDI      r5, r0, 896
+
+L4_OUTER:
+    BEQ       r3, r5, L5_INIT
+    RST
+    ADDI      r1, r0, 848
+
+L4_INNER:
+    BEQ       r1, r4, L4_DRAIN
+    DRV_R     0b00, r1, r2
+    ADDI      r1, r1, 8
+    ADDI      r2, r2, 8
+    J         L4_INNER
+
+L4_DRAIN:
+    DRN_R     0b01, 428, 4, r3
+    ADDI      r3, r3, 8
+    J         L4_OUTER
+
+; Layer 5: (8 x 16) * (16 x 8)
+; A [880..895], W [3456..3471], C [896..903]
+L5_INIT:
+    ADDI      r2, r0, 3456
+    ADDI      r3, r0, 896
+    ADDI      r4, r0, 896
+    ADDI      r5, r0, 904
+
+L5_OUTER:
+    BEQ       r3, r5, L6_INIT
+    RST
+    ADDI      r1, r0, 880
+
+L5_INNER:
+    BEQ       r1, r4, L5_DRAIN
+    DRV_R     0b00, r1, r2
+    ADDI      r1, r1, 8
+    ADDI      r2, r2, 8
+    J         L5_INNER
+
+L5_DRAIN:
+    DRN_R     0b01, 319, 4, r3
+    ADDI      r3, r3, 8
+    J         L5_OUTER
+
+; Layer 6: (8 x 8) * (8 x 1) (one score padded to eight columns)
+; A [896..903], W [3472..3479], C [904..911]
+L6_INIT:
+    ADDI      r2, r0, 3472
+    ADDI      r3, r0, 904
+    ADDI      r4, r0, 904
+    ADDI      r5, r0, 912
+
+L6_OUTER:
+    BEQ       r3, r5, DONE
+    RST
+    ADDI      r1, r0, 896
+
+L6_INNER:
+    BEQ       r1, r4, L6_DRAIN
+    DRV_R     0b00, r1, r2
+    ADDI      r1, r1, 8
+    ADDI      r2, r2, 8
+    J         L6_INNER
+
+L6_DRAIN:
+    DRN_R     0b00, 297, 4, r3
+    ADDI      r3, r3, 8
+    J         L6_OUTER
+
+DONE:
+    TRG_INT
+
+HANG:
+    J         HANG

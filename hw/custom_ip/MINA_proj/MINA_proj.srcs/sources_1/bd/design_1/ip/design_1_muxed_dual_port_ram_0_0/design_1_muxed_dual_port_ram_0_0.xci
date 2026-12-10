@@ -9,12 +9,12 @@
     "parameters": {
       "component_parameters": {
         "DATA_WIDTH": [ { "value": "32", "resolve_type": "user", "format": "long", "usage": "all" } ],
-        "ADDR_WIDTH": [ { "value": "12", "value_src": "user", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "ADDR_WIDTH": [ { "value": "13", "value_src": "user", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "Component_Name": [ { "value": "design_1_muxed_dual_port_ram_0_0", "resolve_type": "user", "usage": "all" } ]
       },
       "model_parameters": {
         "DATA_WIDTH": [ { "value": "32", "resolve_type": "generated", "format": "long", "usage": "all" } ],
-        "ADDR_WIDTH": [ { "value": "12", "resolve_type": "generated", "format": "long", "usage": "all" } ]
+        "ADDR_WIDTH": [ { "value": "13", "resolve_type": "generated", "format": "long", "usage": "all" } ]
       },
       "project_parameters": {
         "ARCHITECTURE": [ { "value": "spartan7", "resolve_type": "generated", "usage": "all" } ],
@@ -46,17 +46,17 @@
         "mode_pin": [ { "direction": "in" } ],
         "axi_a_en": [ { "direction": "in" } ],
         "axi_a_we": [ { "direction": "in", "size_left": "3", "size_right": "0" } ],
-        "axi_a_addr": [ { "direction": "in", "size_left": "11", "size_right": "0" } ],
+        "axi_a_addr": [ { "direction": "in", "size_left": "12", "size_right": "0" } ],
         "axi_a_din": [ { "direction": "in", "size_left": "31", "size_right": "0" } ],
         "axi_a_dout": [ { "direction": "out", "size_left": "31", "size_right": "0" } ],
         "axi_b_en": [ { "direction": "in" } ],
         "axi_b_we": [ { "direction": "in", "size_left": "3", "size_right": "0" } ],
-        "axi_b_addr": [ { "direction": "in", "size_left": "11", "size_right": "0" } ],
+        "axi_b_addr": [ { "direction": "in", "size_left": "12", "size_right": "0" } ],
         "axi_b_din": [ { "direction": "in", "size_left": "31", "size_right": "0" } ],
         "axi_b_dout": [ { "direction": "out", "size_left": "31", "size_right": "0" } ],
         "raw_b_en": [ { "direction": "in" } ],
         "raw_b_we": [ { "direction": "in", "size_left": "3", "size_right": "0" } ],
-        "raw_b_addr": [ { "direction": "in", "size_left": "11", "size_right": "0" } ],
+        "raw_b_addr": [ { "direction": "in", "size_left": "12", "size_right": "0" } ],
         "raw_b_din": [ { "direction": "in", "size_left": "31", "size_right": "0" } ],
         "raw_b_dout": [ { "direction": "out", "size_left": "31", "size_right": "0" } ]
       },
@@ -82,5 +82,5 @@
       }
     }
   },
-  "checksum": "7662e000"
+  "checksum": "788e8999"
 }

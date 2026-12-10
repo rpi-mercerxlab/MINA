@@ -1,0 +1,71 @@
+#include "MINA_score.h"
+#include "drivers.h"
+#include "game_control.h"
+
+#include <stdint.h>
+
+#define MINA_CHESS_LOGS
+#define MINA_SCORE
+
+enum {
+  CMD_UPDATE_BOARD = 0x33,
+  CMD_START_GAME = 0x44,
+  START_PAYLOAD_SIZE = 3,
+  UPDATE_PAYLOAD_SIZE = 7,
+  CHESS_INPUT_VECTOR = 0,
+  CHESS_OUTPUT_VECTOR = 904,
+};
+
+typedef struct {
+  uint8_t command;
+  unsigned received;
+  uint8_t payload[UPDATE_PAYLOAD_SIZE];
+} uart_command;
+
+static void receive_command_byte(uart_command *rx, uint8_t byte) {
+  if (rx->command == 0) {
+    if (byte == CMD_START_GAME || byte == CMD_UPDATE_BOARD) {
+      rx->command = byte;
+      rx->received = 0;
+    }
+    return;
+  }
+
+  rx->payload[rx->received++] = byte;
+  const unsigned payload_size =
+      rx->command == CMD_START_GAME ? START_PAYLOAD_SIZE : UPDATE_PAYLOAD_SIZE;
+  if (rx->received < payload_size)
+    return;
+
+  /* Both clock fields are unsigned 16-bit little-endian seconds. */
+  const uint8_t *payload = rx->payload;
+  const int seconds = (int)payload[0] | ((int)payload[1] << 8);
+  if (rx->command == CMD_START_GAME) {
+    const uint8_t engine_is_white = payload[2];
+    if (engine_is_white <= 1u)
+      start_game(engine_is_white == 1u, seconds);
+  } else {
+    const opponent_move move = {
+        .piece_rank_from = payload[2],
+        .piece_file_from = payload[3],
+        .piece_rank_to = payload[4],
+        .piece_file_to = payload[5],
+    };
+    update_game_state(move, seconds, payload[6]);
+  }
+  rx->command = 0;
+}
+
+int main(void) {
+  init_interrupts();
+  uart_init();
+  MINA_score_init(CHESS_INPUT_VECTOR, CHESS_OUTPUT_VECTOR);
+
+  uart_command rx = {0};
+  for (;;) {
+    char byte;
+    if (uart_try_getc(&byte))
+      receive_command_byte(&rx, (uint8_t)byte);
+    control_loop();
+  }
+}

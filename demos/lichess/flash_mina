@@ -1,0 +1,6 @@
+mina-flasher /dev/ttyUSB1 -npu \
+  --host-addr-width 13 \
+  --weights ./weights.bin \
+  --instructions npu_code.bin
+
+mina-flasher /dev/ttyUSB1 ./build/firmware.bin

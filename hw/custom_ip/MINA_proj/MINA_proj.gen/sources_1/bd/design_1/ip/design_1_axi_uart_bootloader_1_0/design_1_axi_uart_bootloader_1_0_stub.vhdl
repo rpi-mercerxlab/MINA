@@ -2,7 +2,7 @@
 -- Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
--- Date        : Mon Nov 16 09:45:34 2026
+-- Date        : Thu Dec 10 16:48:35 2026
 -- Host        : ryan-21k8s14n00 running 64-bit EndeavourOS Linux
 -- Command     : write_vhdl -force -mode synth_stub
 --               /home/ryanb/Documents/MINA/hw/custom_ip/MINA_proj/MINA_proj.gen/sources_1/bd/design_1/ip/design_1_axi_uart_bootloader_1_0/design_1_axi_uart_bootloader_1_0_stub.vhdl
@@ -40,7 +40,7 @@ entity design_1_axi_uart_bootloader_1_0 is
     s_axi_rready : in STD_LOGIC;
     bram_en : out STD_LOGIC;
     bram_we : out STD_LOGIC_VECTOR ( 3 downto 0 );
-    bram_addr : out STD_LOGIC_VECTOR ( 13 downto 0 );
+    bram_addr : out STD_LOGIC_VECTOR ( 12 downto 0 );
     bram_din : out STD_LOGIC_VECTOR ( 31 downto 0 );
     npu_boot_active : out STD_LOGIC;
     npu_ready : in STD_LOGIC;
@@ -58,7 +58,7 @@ entity design_1_axi_uart_bootloader_1_0 is
   attribute CHECK_LICENSE_TYPE : string;
   attribute CHECK_LICENSE_TYPE of design_1_axi_uart_bootloader_1_0 : entity is "design_1_axi_uart_bootloader_1_0,axi_uart_bootloader_wrapper,{}";
   attribute CORE_GENERATION_INFO : string;
-  attribute CORE_GENERATION_INFO of design_1_axi_uart_bootloader_1_0 : entity is "design_1_axi_uart_bootloader_1_0,axi_uart_bootloader_wrapper,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=axi_uart_bootloader_wrapper,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,CLK_FREQ=100000000,BAUD_RATE=115200,AXI_ADDR_WIDTH=32,FIFO_DEPTH=16,BRAM_ADDR_WIDTH=14,NPU_HOST_ADDR_WIDTH=16}";
+  attribute CORE_GENERATION_INFO of design_1_axi_uart_bootloader_1_0 : entity is "design_1_axi_uart_bootloader_1_0,axi_uart_bootloader_wrapper,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=axi_uart_bootloader_wrapper,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,CLK_FREQ=100000000,BAUD_RATE=115200,AXI_ADDR_WIDTH=32,FIFO_DEPTH=16,BRAM_ADDR_WIDTH=13,NPU_HOST_ADDR_WIDTH=16}";
   attribute DowngradeIPIdentifiedWarnings : string;
   attribute DowngradeIPIdentifiedWarnings of design_1_axi_uart_bootloader_1_0 : entity is "yes";
   attribute IP_DEFINITION_SOURCE : string;
@@ -69,7 +69,7 @@ architecture stub of design_1_axi_uart_bootloader_1_0 is
   attribute syn_black_box : boolean;
   attribute black_box_pad_pin : string;
   attribute syn_black_box of stub : architecture is true;
-  attribute black_box_pad_pin of stub : architecture is "s_axi_aclk,s_axi_aresetn,boot_mode,uart_rx,uart_tx,uart_irq,s_axi_awaddr[31:0],s_axi_awvalid,s_axi_awready,s_axi_wdata[31:0],s_axi_wstrb[3:0],s_axi_wvalid,s_axi_wready,s_axi_bresp[1:0],s_axi_bvalid,s_axi_bready,s_axi_araddr[31:0],s_axi_arvalid,s_axi_arready,s_axi_rdata[31:0],s_axi_rresp[1:0],s_axi_rvalid,s_axi_rready,bram_en,bram_we[3:0],bram_addr[13:0],bram_din[31:0],npu_boot_active,npu_ready,npu_instr_we,npu_instr_addr[9:0],npu_instr_din[35:0],npu_weight_we,npu_weight_addr[15:0],npu_weight_din[31:0],npu_scratchpad_we,npu_scratchpad_addr[15:0],npu_scratchpad_din[31:0]";
+  attribute black_box_pad_pin of stub : architecture is "s_axi_aclk,s_axi_aresetn,boot_mode,uart_rx,uart_tx,uart_irq,s_axi_awaddr[31:0],s_axi_awvalid,s_axi_awready,s_axi_wdata[31:0],s_axi_wstrb[3:0],s_axi_wvalid,s_axi_wready,s_axi_bresp[1:0],s_axi_bvalid,s_axi_bready,s_axi_araddr[31:0],s_axi_arvalid,s_axi_arready,s_axi_rdata[31:0],s_axi_rresp[1:0],s_axi_rvalid,s_axi_rready,bram_en,bram_we[3:0],bram_addr[12:0],bram_din[31:0],npu_boot_active,npu_ready,npu_instr_we,npu_instr_addr[9:0],npu_instr_din[35:0],npu_weight_we,npu_weight_addr[15:0],npu_weight_din[31:0],npu_scratchpad_we,npu_scratchpad_addr[15:0],npu_scratchpad_din[31:0]";
   attribute X_INTERFACE_INFO : string;
   attribute X_INTERFACE_INFO of s_axi_aclk : signal is "xilinx.com:signal:clock:1.0 s_axi_aclk CLK";
   attribute X_INTERFACE_MODE : string;

@@ -52,7 +52,7 @@
 
 (* X_CORE_INFO = "muxed_dual_port_ram,Vivado 2025.2" *)
 (* CHECK_LICENSE_TYPE = "design_1_muxed_dual_port_ram_0_0,muxed_dual_port_ram,{}" *)
-(* CORE_GENERATION_INFO = "design_1_muxed_dual_port_ram_0_0,muxed_dual_port_ram,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=muxed_dual_port_ram,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,DATA_WIDTH=32,ADDR_WIDTH=12}" *)
+(* CORE_GENERATION_INFO = "design_1_muxed_dual_port_ram_0_0,muxed_dual_port_ram,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=module_ref,x_ipName=muxed_dual_port_ram,x_ipVersion=1.0,x_ipCoreRevision=1,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,DATA_WIDTH=32,ADDR_WIDTH=13}" *)
 (* IP_DEFINITION_SOURCE = "module_ref" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
 module design_1_muxed_dual_port_ram_0_0 (
@@ -82,23 +82,23 @@ input wire clk;
 input wire mode_pin;
 input wire axi_a_en;
 input wire [3 : 0] axi_a_we;
-input wire [11 : 0] axi_a_addr;
+input wire [12 : 0] axi_a_addr;
 input wire [31 : 0] axi_a_din;
 output wire [31 : 0] axi_a_dout;
 input wire axi_b_en;
 input wire [3 : 0] axi_b_we;
-input wire [11 : 0] axi_b_addr;
+input wire [12 : 0] axi_b_addr;
 input wire [31 : 0] axi_b_din;
 output wire [31 : 0] axi_b_dout;
 input wire raw_b_en;
 input wire [3 : 0] raw_b_we;
-input wire [11 : 0] raw_b_addr;
+input wire [12 : 0] raw_b_addr;
 input wire [31 : 0] raw_b_din;
 output wire [31 : 0] raw_b_dout;
 
   muxed_dual_port_ram #(
     .DATA_WIDTH(32),
-    .ADDR_WIDTH(12)
+    .ADDR_WIDTH(13)
   ) inst (
     .clk(clk),
     .mode_pin(mode_pin),
