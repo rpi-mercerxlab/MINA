@@ -12,9 +12,9 @@ void init_timers() {
 }
 
 uint64_t read_time() {
-  uint32_t lo = *TIMER_COMP_PART1;
+  uint32_t lo = *TIMER_CLK_PART1;
 
-  uint32_t hi = *TIMER_COMP_PART2;
+  uint32_t hi = *TIMER_CLK_PART2;
 
   return (((uint64_t)hi) << 32) | lo;
 }

@@ -38,8 +38,8 @@ class design_1_xlslice_0_1_core : public sc_module
     }
    
     public: 
-        sc_in< sc_bv<14 > >   Din;
-        sc_out< sc_bv <12 > >  Dout;
+        sc_in< sc_bv<15 > >   Din;
+        sc_out< sc_bv <13 > >  Dout;
 
 };
 

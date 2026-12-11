@@ -69,7 +69,7 @@ module design_1_axi_bram_ctrl_0_1 (
   input bit_as_bool s_axi_aclk,
   input bit_as_bool s_axi_aresetn,
   input bit [0 : 0] s_axi_awid,
-  input bit [13 : 0] s_axi_awaddr,
+  input bit [14 : 0] s_axi_awaddr,
   input bit [7 : 0] s_axi_awlen,
   input bit [2 : 0] s_axi_awsize,
   input bit [1 : 0] s_axi_awburst,
@@ -88,7 +88,7 @@ module design_1_axi_bram_ctrl_0_1 (
   output bit_as_bool s_axi_bvalid,
   input bit_as_bool s_axi_bready,
   input bit [0 : 0] s_axi_arid,
-  input bit [13 : 0] s_axi_araddr,
+  input bit [14 : 0] s_axi_araddr,
   input bit [7 : 0] s_axi_arlen,
   input bit [2 : 0] s_axi_arsize,
   input bit [1 : 0] s_axi_arburst,
@@ -107,7 +107,7 @@ module design_1_axi_bram_ctrl_0_1 (
   output bit_as_bool bram_clk_a,
   output bit_as_bool bram_en_a,
   output bit [3 : 0] bram_we_a,
-  output bit [13 : 0] bram_addr_a,
+  output bit [14 : 0] bram_addr_a,
   output bit [31 : 0] bram_wrdata_a,
   input bit [31 : 0] bram_rddata_a
 );
@@ -122,7 +122,7 @@ module design_1_axi_bram_ctrl_0_1 (s_axi_aclk,s_axi_aresetn,s_axi_awid,s_axi_awa
   input bit s_axi_aclk;
   input bit s_axi_aresetn;
   input bit [0 : 0] s_axi_awid;
-  input bit [13 : 0] s_axi_awaddr;
+  input bit [14 : 0] s_axi_awaddr;
   input bit [7 : 0] s_axi_awlen;
   input bit [2 : 0] s_axi_awsize;
   input bit [1 : 0] s_axi_awburst;
@@ -141,7 +141,7 @@ module design_1_axi_bram_ctrl_0_1 (s_axi_aclk,s_axi_aresetn,s_axi_awid,s_axi_awa
   output wire s_axi_bvalid;
   input bit s_axi_bready;
   input bit [0 : 0] s_axi_arid;
-  input bit [13 : 0] s_axi_araddr;
+  input bit [14 : 0] s_axi_araddr;
   input bit [7 : 0] s_axi_arlen;
   input bit [2 : 0] s_axi_arsize;
   input bit [1 : 0] s_axi_arburst;
@@ -160,7 +160,7 @@ module design_1_axi_bram_ctrl_0_1 (s_axi_aclk,s_axi_aresetn,s_axi_awid,s_axi_awa
   output wire bram_clk_a;
   output wire bram_en_a;
   output wire [3 : 0] bram_we_a;
-  output wire [13 : 0] bram_addr_a;
+  output wire [14 : 0] bram_addr_a;
   output wire [31 : 0] bram_wrdata_a;
   input bit [31 : 0] bram_rddata_a;
 endmodule

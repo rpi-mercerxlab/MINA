@@ -3,9 +3,7 @@
 #include <limits.h>
 #include <string.h>
 
-#ifdef MINA_CHESS_LOGS
-#include "uart.h"
-#endif
+#define MINA_CHESS_LOGS
 
 enum { STABLE_DEPTHS = 4 };
 
@@ -135,9 +133,7 @@ static uint32_t log_next_depth_ms(void) {
 }
 
 static void log_turn_finished(search_stop_reason reason,
-                              alpha_beta_result result,
-                              uint3 *UART_TX_FIFO = (uint8_t)c;
-                              2_t forecast_ms) {
+                              alpha_beta_result result, uint32_t forecast_ms) {
   static const char *const reasons[] = {
       [STOP_DEADLINE] = "out_of_time",
       [STOP_STABLE_MOVE] = "stable_move",

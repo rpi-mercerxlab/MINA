@@ -10,13 +10,13 @@
       "component_parameters": {
         "Component_Name": [ { "value": "design_1_xlslice_0_0", "resolve_type": "user", "usage": "all" } ],
         "DIN_TO": [ { "value": "2", "value_src": "user", "resolve_type": "user", "format": "long", "usage": "all" } ],
-        "DIN_FROM": [ { "value": "13", "value_src": "user", "resolve_type": "user", "format": "long", "usage": "all" } ],
-        "DIN_WIDTH": [ { "value": "14", "value_src": "user", "resolve_type": "user", "format": "long", "usage": "all" } ],
-        "DOUT_WIDTH": [ { "value": "12", "resolve_type": "user", "format": "long", "usage": "all" } ]
+        "DIN_FROM": [ { "value": "14", "value_src": "user", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "DIN_WIDTH": [ { "value": "15", "value_src": "user", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "DOUT_WIDTH": [ { "value": "13", "resolve_type": "user", "format": "long", "usage": "all" } ]
       },
       "model_parameters": {
-        "DIN_WIDTH": [ { "value": "14", "resolve_type": "generated", "format": "long", "usage": "all" } ],
-        "DIN_FROM": [ { "value": "13", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "DIN_WIDTH": [ { "value": "15", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "DIN_FROM": [ { "value": "14", "resolve_type": "generated", "format": "long", "usage": "all" } ],
         "DIN_TO": [ { "value": "2", "resolve_type": "generated", "format": "long", "usage": "all" } ]
       },
       "project_parameters": {
@@ -45,10 +45,10 @@
     },
     "boundary": {
       "ports": {
-        "Din": [ { "direction": "in", "size_left": "13", "size_right": "0" } ],
-        "Dout": [ { "direction": "out", "size_left": "11", "size_right": "0" } ]
+        "Din": [ { "direction": "in", "size_left": "14", "size_right": "0" } ],
+        "Dout": [ { "direction": "out", "size_left": "12", "size_right": "0" } ]
       }
     }
   },
-  "checksum": "113dfeb1"
+  "checksum": "675c6279"
 }

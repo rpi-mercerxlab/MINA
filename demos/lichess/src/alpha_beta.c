@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define MINA_SCORE
+
 hash_map hm = {0};
 
 static size_t hash_map_bucket(uint64_t hash) {

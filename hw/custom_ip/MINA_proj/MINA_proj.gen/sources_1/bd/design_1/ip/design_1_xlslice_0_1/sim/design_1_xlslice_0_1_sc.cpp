@@ -61,8 +61,8 @@ design_1_xlslice_0_1_sc::design_1_xlslice_0_1_sc(const sc_core::sc_module_name& 
 
   // initialize module
     xsc::common_cpp::properties model_param_props;
-    model_param_props.addLong("DIN_WIDTH", "14");
-    model_param_props.addLong("DIN_FROM", "13");
+    model_param_props.addLong("DIN_WIDTH", "15");
+    model_param_props.addLong("DIN_FROM", "14");
     model_param_props.addLong("DIN_TO", "2");
     model_param_props.addString("COMPONENT_NAME", "design_1_xlslice_0_1");
 

@@ -52,19 +52,19 @@
 
 (* X_CORE_INFO = "xlslice_v1_0_5_xlslice,Vivado 2025.2" *)
 (* CHECK_LICENSE_TYPE = "design_1_xlslice_0_1,xlslice_v1_0_5_xlslice,{}" *)
-(* CORE_GENERATION_INFO = "design_1_xlslice_0_1,xlslice_v1_0_5_xlslice,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=xlslice,x_ipVersion=1.0,x_ipCoreRevision=5,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,DIN_WIDTH=14,DIN_FROM=13,DIN_TO=2}" *)
+(* CORE_GENERATION_INFO = "design_1_xlslice_0_1,xlslice_v1_0_5_xlslice,{x_ipProduct=Vivado 2025.2,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=xlslice,x_ipVersion=1.0,x_ipCoreRevision=5,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,DIN_WIDTH=15,DIN_FROM=14,DIN_TO=2}" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
 module design_1_xlslice_0_1 (
   Din,
   Dout
 );
 
-input wire [13 : 0] Din;
-output wire [11 : 0] Dout;
+input wire [14 : 0] Din;
+output wire [12 : 0] Dout;
 
   xlslice_v1_0_5_xlslice #(
-    .DIN_WIDTH(14),
-    .DIN_FROM(13),
+    .DIN_WIDTH(15),
+    .DIN_FROM(14),
     .DIN_TO(2)
   ) inst (
     .Din(Din),

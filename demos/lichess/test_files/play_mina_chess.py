@@ -11,7 +11,6 @@ import serial
 from chess_window import Activity, ChessWindow
 from host_game import HostGame, NANOSECONDS
 
-
 UPDATE_BOARD = 0x33
 START_GAME = 0x44
 GAME_STARTED = 0x45
@@ -83,12 +82,18 @@ class SerialEngine:
     def play_opponent(self, move, clock_seconds):
         if not self.active or self.awaiting_start or self.bot_turn:
             raise RuntimeError("MINA is not ready to receive a player move.")
-        payload = bytes((
-            chess.square_rank(move.from_square), chess.square_file(move.from_square),
-            chess.square_rank(move.to_square), chess.square_file(move.to_square),
-            move.promotion or 0,
-        ))
-        self._send(bytes([UPDATE_BOARD]) + clock_seconds.to_bytes(2, "little") + payload)
+        payload = bytes(
+            (
+                chess.square_rank(move.from_square),
+                chess.square_file(move.from_square),
+                chess.square_rank(move.to_square),
+                chess.square_file(move.to_square),
+                move.promotion or 0,
+            )
+        )
+        self._send(
+            bytes([UPDATE_BOARD]) + clock_seconds.to_bytes(2, "little") + payload
+        )
         self.bot_turn = True
         self.turn_started = self.now()
         self.activity = Activity.SEARCHING
@@ -105,7 +110,9 @@ class SerialEngine:
         for byte in data:
             self._receive_byte(byte)
         if self.awaiting_start and self.now() - self.requested_at >= START_TIMEOUT_NS:
-            raise RuntimeError("MINA did not acknowledge the game start. Check the firmware and serial port.")
+            raise RuntimeError(
+                "MINA did not acknowledge the game start. Check the firmware and serial port."
+            )
 
     def pump(self, _slice_ms=None):
         move, self.pending_move = self.pending_move, None
@@ -210,11 +217,15 @@ class SerialGame(HostGame):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", required=True, help="serial device, e.g. /dev/ttyUSB0")
+    parser.add_argument(
+        "--port", required=True, help="serial device, e.g. /dev/ttyUSB0"
+    )
     parser.add_argument("--baud", type=int, default=115200)
     args = parser.parse_args()
     try:
-        with serial.Serial(args.port, args.baud, timeout=0, write_timeout=0.25) as connection:
+        with serial.Serial(
+            args.port, args.baud, timeout=0, write_timeout=0.25
+        ) as connection:
             root = tk.Tk()
             game = SerialGame(SerialEngine(connection))
             ChessWindow(root, game, args.port)

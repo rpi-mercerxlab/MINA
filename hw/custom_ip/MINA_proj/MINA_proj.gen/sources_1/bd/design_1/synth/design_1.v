@@ -2,7 +2,7 @@
 //Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
-//Date        : Thu Dec 10 16:49:55 2026
+//Date        : Thu Dec 10 18:53:47 2026
 //Host        : ryan-21k8s14n00 running 64-bit EndeavourOS Linux
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -1065,7 +1065,7 @@ module instr_ram_imp_1811FLP
   wire S_AXI_INST_rready;
   wire [1:0]S_AXI_INST_rresp;
   wire S_AXI_INST_rvalid;
-  wire [13:0]axi_bram_ctrl_0_bram_addr_a;
+  wire [14:0]axi_bram_ctrl_0_bram_addr_a;
   wire axi_bram_ctrl_0_bram_en_a;
   wire [3:0]axi_bram_ctrl_0_bram_we_a;
   wire [31:0]axi_bram_ctrl_0_bram_wrdata_a;
@@ -1084,8 +1084,8 @@ module instr_ram_imp_1811FLP
   wire [3:0]ram_we;
   wire s_axi_aclk;
   wire s_axi_aresetn;
-  wire [11:0]xlslice_0_Dout;
-  wire [11:0]xlslice_1_Dout;
+  wire [12:0]xlslice_0_Dout;
+  wire [12:0]xlslice_1_Dout;
 
   design_1_axi_bram_ctrl_0_1 axi_bram_ctrl_0
        (.bram_addr_a(axi_bram_ctrl_0_bram_addr_a),
@@ -1094,7 +1094,7 @@ module instr_ram_imp_1811FLP
         .bram_we_a(axi_bram_ctrl_0_bram_we_a),
         .bram_wrdata_a(axi_bram_ctrl_0_bram_wrdata_a),
         .s_axi_aclk(s_axi_aclk),
-        .s_axi_araddr(S_AXI_INST_araddr[13:0]),
+        .s_axi_araddr(S_AXI_INST_araddr[14:0]),
         .s_axi_arburst(S_AXI_INST_arburst),
         .s_axi_arcache(S_AXI_INST_arcache),
         .s_axi_aresetn(s_axi_aresetn),
@@ -1105,7 +1105,7 @@ module instr_ram_imp_1811FLP
         .s_axi_arready(S_AXI_INST_arready),
         .s_axi_arsize(S_AXI_INST_arsize),
         .s_axi_arvalid(S_AXI_INST_arvalid),
-        .s_axi_awaddr({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .s_axi_awaddr({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
         .s_axi_awburst({1'b0,1'b1}),
         .s_axi_awcache({1'b0,1'b0,1'b1,1'b1}),
         .s_axi_awid(1'b0),
@@ -1165,12 +1165,12 @@ module instr_ram_imp_1811FLP
         .s_axi_wstrb(S_AXI_DATA_wstrb),
         .s_axi_wvalid(S_AXI_DATA_wvalid));
   design_1_muxed_dual_port_ram_0_0 muxed_dual_port_ram_0
-       (.axi_a_addr({1'b0,xlslice_0_Dout}),
+       (.axi_a_addr(xlslice_0_Dout),
         .axi_a_din(axi_bram_ctrl_0_bram_wrdata_a),
         .axi_a_dout(muxed_dual_port_ram_0_axi_a_dout),
         .axi_a_en(axi_bram_ctrl_0_bram_en_a),
         .axi_a_we(axi_bram_ctrl_0_bram_we_a),
-        .axi_b_addr({1'b0,xlslice_1_Dout}),
+        .axi_b_addr(xlslice_1_Dout),
         .axi_b_din(axi_bram_ctrl_1_bram_wrdata_a),
         .axi_b_dout(muxed_dual_port_ram_0_axi_b_dout),
         .axi_b_en(axi_bram_ctrl_1_bram_en_a),
@@ -1186,7 +1186,7 @@ module instr_ram_imp_1811FLP
        (.Din(axi_bram_ctrl_0_bram_addr_a),
         .Dout(xlslice_0_Dout));
   design_1_xlslice_0_1 xlslice_1
-       (.Din(axi_bram_ctrl_1_bram_addr_a[13:0]),
+       (.Din(axi_bram_ctrl_1_bram_addr_a),
         .Dout(xlslice_1_Dout));
 endmodule
 

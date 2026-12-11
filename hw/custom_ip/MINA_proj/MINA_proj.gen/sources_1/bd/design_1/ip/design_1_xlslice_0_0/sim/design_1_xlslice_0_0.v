@@ -58,12 +58,12 @@ module design_1_xlslice_0_0 (
   Dout
 );
 
-input wire [13 : 0] Din;
-output wire [11 : 0] Dout;
+input wire [14 : 0] Din;
+output wire [12 : 0] Dout;
 
   xlslice_v1_0_5_xlslice #(
-    .DIN_WIDTH(14),
-    .DIN_FROM(13),
+    .DIN_WIDTH(15),
+    .DIN_FROM(14),
     .DIN_TO(2)
   ) inst (
     .Din(Din),

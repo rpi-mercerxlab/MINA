@@ -11,14 +11,14 @@
 
 #define TIMER_BASE 0x20001000
 
-#define TIMER_CLK_PART1 ((volatile uint32_t *)(PLIC_BASE + 0x00))
-#define TIMER_CLK_PART2 ((volatile uint32_t *)(PLIC_BASE + 0x04))
-#define TIMER_COMP_PART1 ((volatile uint32_t *)(PLIC_BASE + 0x08))
-#define TIMER_COMP_PART2 ((volatile uint32_t *)(PLIC_BASE + 0x0C))
+#define TIMER_CLK_PART1 ((volatile uint32_t *)(TIMER_BASE + 0x00))
+#define TIMER_CLK_PART2 ((volatile uint32_t *)(TIMER_BASE + 0x04))
+#define TIMER_COMP_PART1 ((volatile uint32_t *)(TIMER_BASE + 0x08))
+#define TIMER_COMP_PART2 ((volatile uint32_t *)(TIMER_BASE + 0x0C))
 
 #define MIE_MTIE (1 << 7)
 
-#define CLK_RATE 100 * (10 ^ 6) / 1000 // Clks per ms
+#define CLK_RATE (100000000u / 1000u) // Clock ticks per ms at 100 MHz
 
 #define TIMER_TO_MS(X) (X / CLK_RATE)
 

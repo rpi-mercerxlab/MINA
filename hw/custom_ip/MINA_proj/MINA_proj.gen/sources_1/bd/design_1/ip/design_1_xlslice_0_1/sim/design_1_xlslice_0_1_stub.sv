@@ -66,8 +66,8 @@ typedef bit bit_as_bool;
 
 (* SC_MODULE_EXPORT *)
 module design_1_xlslice_0_1 (
-  input bit [13 : 0] Din,
-  output bit [11 : 0] Dout
+  input bit [14 : 0] Din,
+  output bit [12 : 0] Dout
 );
 endmodule
 `endif
@@ -77,7 +77,7 @@ endmodule
 module design_1_xlslice_0_1 (Din,Dout)
 (* integer foreign = "SystemC";
 *);
-  input bit [13 : 0] Din;
-  output wire [11 : 0] Dout;
+  input bit [14 : 0] Din;
+  output wire [12 : 0] Dout;
 endmodule
 `endif

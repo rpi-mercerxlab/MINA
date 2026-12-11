@@ -80,8 +80,8 @@ public:
 
   // module pin-to-pin RTL interface
 
-  sc_core::sc_in< sc_dt::sc_bv<14> > Din;
-  sc_core::sc_out< sc_dt::sc_bv<12> > Dout;
+  sc_core::sc_in< sc_dt::sc_bv<15> > Din;
+  sc_core::sc_out< sc_dt::sc_bv<13> > Dout;
 
   // Dummy Signals for IP Ports
 
@@ -109,8 +109,8 @@ public:
 
   // module pin-to-pin RTL interface
 
-  sc_core::sc_in< sc_dt::sc_bv<14> > Din;
-  sc_core::sc_out< sc_dt::sc_bv<12> > Dout;
+  sc_core::sc_in< sc_dt::sc_bv<15> > Din;
+  sc_core::sc_out< sc_dt::sc_bv<13> > Dout;
 
   // Dummy Signals for IP Ports
 
@@ -138,8 +138,8 @@ public:
 
   // module pin-to-pin RTL interface
 
-  sc_core::sc_in< sc_dt::sc_bv<14> > Din;
-  sc_core::sc_out< sc_dt::sc_bv<12> > Dout;
+  sc_core::sc_in< sc_dt::sc_bv<15> > Din;
+  sc_core::sc_out< sc_dt::sc_bv<13> > Dout;
 
   // Dummy Signals for IP Ports
 
@@ -167,8 +167,8 @@ public:
 
   // module pin-to-pin RTL interface
 
-  sc_core::sc_in< sc_dt::sc_bv<14> > Din;
-  sc_core::sc_out< sc_dt::sc_bv<12> > Dout;
+  sc_core::sc_in< sc_dt::sc_bv<15> > Din;
+  sc_core::sc_out< sc_dt::sc_bv<13> > Dout;
 
   // Dummy Signals for IP Ports
 
@@ -200,8 +200,8 @@ public:
 
   // module pin-to-pin RTL interface
 
-  sc_core::sc_in< sc_dt::sc_bv<14> > Din;
-  sc_core::sc_out< sc_dt::sc_bv<12> > Dout;
+  sc_core::sc_in< sc_dt::sc_bv<15> > Din;
+  sc_core::sc_out< sc_dt::sc_bv<13> > Dout;
 
   // Dummy Signals for IP Ports
 
