@@ -46,10 +46,15 @@ SECTIONS
     _sbss = .;         
     *(.sbss .sbss.*)
     *(.bss .bss.*)
+    *(COMMON)
     . = ALIGN(8);
     _ebss = .;         
   } >CPU_RAM
 
   /* 4. Define the top of the stack at the very end of the larger CPU_RAM */
+  _stack_size = 8k;
   PROVIDE( _stack_top = ORIGIN(CPU_RAM) + LENGTH(CPU_RAM) );
+  _heap_start = ALIGN(_ebss, 16);
+  _heap_limit = _stack_top - _stack_size;
+  ASSERT(_heap_start <= _heap_limit, "CPU_RAM static data overlaps the reserved stack")
 }
